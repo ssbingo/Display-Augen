@@ -94,7 +94,7 @@ static void appareil(JsonDocument& d, const char* nom, const char* cle) {
   d["avty_t"] = BASE + "/dispo";
   JsonObject dev = d["dev"].to<JsonObject>();
   dev["ids"].to<JsonArray>().add("gloweyes_" + ID);
-  dev["name"] = nomAppareil(); dev["mdl"] = String(CREATURES[PR.creature].nom) + " " + CARTE_NOM; dev["mf"] = CREDIT_AUTEUR; dev["sw"] = VERSION_RENNE;
+  dev["name"] = nomAppareil(); dev["mdl"] = String("Display-Augen ") + CARTE_NOM;   // DA: Figur statt Kreatur dev["mf"] = CREDIT_AUTEUR; dev["sw"] = VERSION_RENNE;
 }
 
 static void effacerAncien(const char* type, const char* cle) {        // entité de l'ancien nom GlowDeer (avant 1.5)
@@ -135,8 +135,12 @@ void etatMaj() { if (!mqtt.connected()) return; JsonDocument d; remplirMaj(d.to<
 void publierPassage(bool p) { if (mqtt.connected()) mqtt.publish((BASE + "/passage").c_str(), p ? "ON" : "OFF", true); }
 void publierBatterie(int mV) { if (mqtt.connected() && mV > 0) mqtt.publish((BASE + "/batterie").c_str(), String(mV / 1000.f, 2).c_str(), true); }
 
+void daFigureAnnoncer();                                               // DA: da_figure_web.h
+bool daFigureRecu(const String& sujet, const String& v);
+
 static void recu(char* sujet, byte* data, unsigned int n) {
   String s(sujet), v((const char*)data, n);
+  if (daFigureRecu(s, v)) return;                                      // DA: Augenstellung, Lidfarbe
   if (s.endsWith("/cligner")) { cligner(); return; }
   if (s.endsWith("/clin")) { clinDoeil(); return; }
   if (s.endsWith("/maj/installer")) { majDemander(); return; }
@@ -187,6 +191,7 @@ static void connecterMQTT() {
   for (const char* t : {"/yeux/set", "/nez/set", "/cligner", "/clin", "/anim/+/set", "/prog/set", "/maj/installer"})
     mqtt.subscribe((BASE + t).c_str());
   etatYeux(); etatNez(); etatAnim(); etatProg(); etatMaj(); publierBatterie(vbat_mV());
+  daFigureAnnoncer();                                                  // DA: Augenstellung, Lidfarbe
 }
 
 // ------------------------------------------------------------------ démarrage et boucle

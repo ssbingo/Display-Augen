@@ -63,6 +63,15 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
   „die Figur / the figure / la figurine“), im Deutschen „Figur“ statt „Kreatur“. Die Rentier-/Hasen-Profile des Originals
   sind nur Beispiele.
 
+## Figurenprofil (src/da_figure.h, src/da_figure_web.h)
+
+- Statt fester Kreaturen (Rentier, Hase) hat jedes Gerät ein Profil: **Augenstellung** (`face`: seitlich = rechtes Auge
+  gespiegelt, Blick zur Nase; vorne = gleicher Blick) und **Lidfarbe** (`paup`, Lidrand = 69 % davon). NVS: `da_fig_face`,
+  `da_fig_paup`; ohne Eintrag werden die Werte der alten Kreatur übernommen.
+- Befehle: `POST /figure`, MQTT select „Augenstellung“ und text „Lidfarbe“; Status in `/etat` → `figure`.
+- Die App zeigt ein neutrales Gesicht (`logoFig`) in Lid-, Augen- und Nasenfarbe; Texte nennen den Gerätenamen.
+- Neue figurenbezogene Eigenschaften gehören in dieses Profil, nicht in eine neue feste Figurenliste.
+
 ## WLAN-Einrichtung (src/da_wlan.h)
 
 - Erste Einrichtung über den eigenen Hotspot; Passwort pro Gerät, zufällig erzeugt, im NVS (`da_pa_mdp`), auf den Augen
@@ -82,6 +91,8 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 
 ## Arbeitsweise
 
+- Jede Änderung auf eigenem Branch mit Pull Request; **Claude merged seine PRs selbst** (`gh pr merge <n> --merge`),
+  sobald `pio run -e xiao_s3` und die passenden Tests grün sind. Releases (Tags) nur auf Anweisung.
 - Kommunikation mit dem Nutzer auf Deutsch; Code-Kommentare in eigenen Dateien auf Deutsch.
 - Neue Hardware-Fakten oder Entscheidungen des Nutzers ins Gedächtnis übernehmen und dieses Regelwerk aktualisieren,
   wenn der Nutzer eine neue Regel festlegt.
