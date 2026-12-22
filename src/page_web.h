@@ -342,9 +342,9 @@ batExt:'An einer Powerbank',batHint:'Hält {c} immer wach, sonst schaltet sich d
 moods:{calme:'Ruhig',normal:'Normal',vif:'Lebhaft'},
 cr:{renne:['das Rentier','Das Rentier'],lapin:['der Hase','Der Hase']}};
 const T={de:T_DE,en:T_EN,fr:T_FR}[LG];
-const EN={brun:'brown',noisette:'hazel',vert:'green',bleu:'blue',gris:'grey',violet:'violet',rose:'pink',or:'gold',personnalisée:'custom',
+const EN={brun:'brown',noisette:'hazel',vert:'green',bleu:'blue',gris:'grey',violet:'violet',rose:'pink',or:'gold',noir:'black',personnalisée:'custom',
 fixe:'steady',pulsation:'pulse',clignote:'blink',scintille:'flicker','arc-en-ciel':'rainbow'};
-const DE={brun:'braun',noisette:'haselnuss',vert:'grün',bleu:'blau',gris:'grau',violet:'violett',rose:'rosa',or:'gold',personnalisée:'eigene',
+const DE={brun:'braun',noisette:'haselnuss',vert:'grün',bleu:'blau',gris:'grau',violet:'violett',rose:'rosa',or:'gold',noir:'schwarz',personnalisée:'eigene',
 fixe:'fest',pulsation:'pulsieren',clignote:'blinken',scintille:'flackern','arc-en-ciel':'Regenbogen'};   // DA
 const nm=s=>FR?s:((LG=='de'?DE:EN)[s]||s),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // icônes (traits 24 x 24)

@@ -32,11 +32,15 @@ static uint32_t tCalc0 = 0;
 #define NOM_RESEAU "gloweyes"
 #define SENS_G 1
 #define SENS_D -1
+#define PIN_PIR 8          // da_sensoren.h: Pins und GPIO-Aufrufe ohne Wirkung
+#define PIN_VBAT 1
+#define INPUT_PULLDOWN 0
+static void pinMode(int, int) {}
 #include "textures_oeil.h"
 #include "teil1.inc"
 #include "teil2.inc"
 #include "teil3.inc"
-static void couleurYeux(uint8_t* c) { c[0] = TEINTE_RGB[0][3]; c[1] = TEINTE_RGB[0][4]; c[2] = TEINTE_RGB[0][5]; }
+static void couleurYeux(uint8_t* c) { const int t = getenv("TEINTE") ? atoi(getenv("TEINTE")) : 0; for (int i = 0; i < 3; i++) c[i] = TEINTE_RGB[t][3 + i]; }
 #define micros() (T_MS*1000)
 #include "kawaii.h"
 
@@ -58,7 +62,7 @@ int main(int argc, char** argv) {
   memcpy(daFig.paup, CREATURES[0].paup, 3); memcpy(daFig.bord, CREATURES[0].bord, 3);
   if (argc > 9) { unsigned v = strtoul(argv[9] + 1, nullptr, 16); daFig.paup[0] = v >> 16; daFig.paup[1] = v >> 8; daFig.paup[2] = v;
     for (int i = 0; i < 3; i++) daFig.bord[i] = daFig.paup[i] * 69 / 100; }
-  preparerStyle2(); appliquerTeinte(TEINTE_RGB[0]);
+  preparerStyle2(); appliquerTeinte(TEINTE_RGB[getenv("TEINTE") ? atoi(getenv("TEINTE")) : 0]);   // TEINTE=8: noir
   DM.cur[0] = DA_EXPR[ex][0]; DM.cur[1] = DA_EXPR[ex][1]; DM.prochain = 1u << 31; DM.expr = ex;
   // Ruhestellung des Lids wie in loop(): daMimik
   const float repos = daMimik(0, 0);

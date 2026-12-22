@@ -4580,8 +4580,8 @@ static const uint8_t IRIS_F[51984] = {
 166,165,163,158,153,149,148,150,155,162,169,174,176,175,171,165,158,153,149,146,145,144,143,143
 };
 
-#define NB_TEINTES 8
-static const char* const TEINTE_NOM[NB_TEINTES] = {"brun", "noisette", "vert", "bleu", "gris", "violet", "rose", "or"};
+#define NB_TEINTES 9   // DA: + "noir" (fast schwarze Iris, z. B. für Schneemann-Figuren)
+static const char* const TEINTE_NOM[NB_TEINTES] = {"brun", "noisette", "vert", "bleu", "gris", "violet", "rose", "or", "noir"};
 static const uint8_t TEINTE_RGB[NB_TEINTES][9] = {
   {12, 9, 8, 72, 44, 26, 118, 78, 44},
   {14, 10, 6, 96, 70, 30, 150, 120, 60},
@@ -4590,7 +4590,8 @@ static const uint8_t TEINTE_RGB[NB_TEINTES][9] = {
   {14, 16, 20, 80, 92, 104, 140, 150, 160},
   {18, 8, 30, 96, 50, 150, 150, 100, 200},
   {30, 8, 20, 170, 60, 110, 230, 130, 170},
-  {20, 14, 4, 140, 100, 30, 220, 170, 70}
+  {20, 14, 4, 140, 100, 30, 220, 170, 70},
+  {2, 2, 3, 16, 14, 14, 40, 36, 36}   // DA: noir – Rand, Mitte, Krause; die eigene Farbwahl kann das nicht (hellt auf)
 };
 
 static const uint8_t CORNEE_M[51984] = {
