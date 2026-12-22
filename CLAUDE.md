@@ -71,6 +71,14 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 - Befehle: `POST /figure`, MQTT select „Augenstellung“ und text „Lidfarbe“; Status in `/etat` → `figure`.
 - Die App zeigt ein neutrales Gesicht (`logoFig`) in Lid-, Augen- und Nasenfarbe; Texte nennen den Gerätenamen.
 - Neue figurenbezogene Eigenschaften gehören in dieses Profil, nicht in eine neue feste Figurenliste.
+- **Augenbrauen & Mimik** (`brauen`, NVS `da_fig_brauen`, Standard aus; App-Schalter, MQTT switch „Augenbrauen“):
+  Logik in `src/da_mimik.h`. Ausdrücke neutral/froh/besorgt/skeptisch/verträumt (Tabelle `DaExpr`), Brauen folgen
+  dem Blick, Lid sitzt mit Brauen etwas tiefer. Blinzeln beim Blickwechsel: `daProbaClignSaccade()` (große Sprünge 75 %).
+  Unterschiedliche Lider/Brauen links und rechts zwingen zum getrennten Zeichnen beider Augen (FPS prüfen).
+  `DA_BRAUE_INNEN_G` (Richtung des inneren Brauenendes bei Augen vorne) ist noch an echter Hardware zu prüfen.
+- Werkzeuge ohne Hardware: `outils_da/vorschau/vorschau.sh` (echter Zeichencode auf dem PC → PNG),
+  `outils_da/test_app/test_app.sh` (App gegen nachgebautes Gerät, Chromium + playwright-core). Bei Änderungen am
+  Zeichnen bzw. an der App laufen lassen.
 
 ## WLAN-Einrichtung (src/da_wlan.h)
 

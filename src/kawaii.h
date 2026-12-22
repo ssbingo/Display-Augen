@@ -128,6 +128,7 @@ static void IRAM_ATTR bandeKawaii(uint16_t* buf, int oy, int fin) {
       ligne[x] = pk(r, g, b);
     }
   }
+  daBrauenBande(buf, oy, fin);                                         // DA: Brauen (da_mimik.h)
 }
 
 // Prépare une image (un œil) : sens comme le rendu réaliste (l'avant, vers le nez, est à -x quand sens > 0)
@@ -173,14 +174,17 @@ void dessinerKawaii(float t) {
   tCalc0 = micros();
   const bool content = E.sourire > 0.55f;
   const float bas = 0.25f * E.paupiere + 0.4f * E.sourire;
-  if (E.clin > 0) {                                                    // clin d'œil : l'œil gauche se ferme en « ^ », cœur à droite
-    preparerKawaii(SENS_G, max(E.paupiere, E.clin), bas + 0.3f * E.clin, content || E.clin > 0.6f, false);
+  if (E.clin > 0 || daBrauenSepare()) {                               // clin d'œil : l'œil gauche se ferme en « ^ », cœur à droite
+    preparerKawaii(SENS_G, daHaut(0, max(E.paupiere, E.clin)), bas + 0.3f * E.clin, content || E.clin > 0.6f, false);
+    daBrauenOeil(0, SENS_G);                                           // DA: Brauen (da_mimik.h)
     envoyerImage(SENS_G, &ecranG, false, bandeKawaii);
     tCalc0 = micros();
-    preparerKawaii(sensD(), E.paupiere, bas, content, E.clin > 0.15f);
+    preparerKawaii(sensD(), daHaut(1, E.paupiere), bas, content, E.clin > 0.15f);
+    daBrauenOeil(1, sensD());                                          // DA
     envoyerImage(sensD(), &ecranD, false, bandeKawaii);
   } else {
     preparerKawaii(SENS_G, E.paupiere, bas, content, false);
+    daBrauenOeil(0, SENS_G);                                           // DA
     envoyerImage(SENS_G, &ecranG, true, bandeKawaii);
   }
 }

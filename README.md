@@ -17,6 +17,8 @@
 >
 > **Figures:** not limited to the reindeer. Each device has a figure profile (eye position: sides or front; eyelid
 > colour) set live in the app or in Home Assistant; the app shows a neutral face in the figure's colours.
+> Optional eyebrows with changing expressions and blinking on larger gaze changes (switch "Eyebrows" in the app or in
+> Home Assistant).
 >
 > Changes in this fork are marked `// DA:` in the original files or live in `src/da_*` files.
 > Releases of this repository contain only this modified firmware. The original description follows.

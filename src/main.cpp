@@ -167,6 +167,7 @@ const char* nomAppareil() { return PR.nom.c_str(); }
 #include "da_figure.h"   // DA: Figurenprofil (Augenstellung, Lidfarbe) statt fester Kreaturen
 bool yeuxDeFace() { return daFig.face; }                               // DA: aus dem Figurenprofil
 static int sensD() { return yeuxDeFace() ? SENS_G : SENS_D; }          // sens de l'œil droit selon la créature
+#include "da_mimik.h"    // DA: Augenbrauen, Mimik, Blinzeln bei Blickwechseln
 String nomReseau() {                                                   // « Mon Renne » -> monrenne (http://monrenne.local)
   String s; for (char c : PR.nom) { if (isalnum(c)) s += (char)tolower(c); }
   return s.length() ? s : String(NOM_RESEAU);
@@ -219,7 +220,7 @@ void majRegard2(float t) {
     float amp = hypotf(cx - E.gx, cy - E.gy);
     R2.dx = E.gx; R2.dy = E.gy; R2.cx = cx; R2.cy = cy; R2.t0 = t; R2.duree = 0.02f + 0.0066f * amp;
     R2.prochain = t + R2.duree + hasard(0.35f, 2.6f) * 100 / A.vivacite; R2.micro = t + R2.duree + hasard(0.15f, 0.5f);
-    if (hasard(0, 1) < 0.18f && E.clign < 0) E.prochainClign = millis();
+    if (hasard(0, 1) < daProbaClignSaccade(amp) && E.clign < 0) E.prochainClign = millis();   // DA: je weiter der Blicksprung, desto eher
     if (hasard(0, 1) < 0.3f) R2.pupC = hasard(40, 54);
   }
   float u = constrain((t - R2.t0) / R2.duree, 0.f, 1.f);
@@ -371,7 +372,7 @@ static void envoyerImage(int sens, LGFX_Device* ecran, bool lesDeux, void (*calc
 }                                     // finCommun() l'attend avant tout autre usage du bus (image suivante, veille)
 
 static Cadre cadreR;
-static void bandeRealiste(uint16_t* buf, int oy, int fin) { calculerBande(buf, oy, fin, cadreR); }
+static void bandeRealiste(uint16_t* buf, int oy, int fin) { calculerBande(buf, oy, fin, cadreR); daBrauenBande(buf, oy, fin); }   // DA: Brauen
 
 void dessinerRealiste(float t, int sens, LGFX_Device* ecran, float haut, float bas, bool lesDeux = false) {
   tCalc0 = micros();
@@ -394,10 +395,12 @@ void dessinerRealiste(float t, int sens, LGFX_Device* ecran, float haut, float b
 void dessiner(uint32_t t) {
   if (A.style > 0) { dessinerKawaii(t / 1000.f); return; }
   const float bas = 0.25f * E.paupiere + 0.5f * E.sourire;            // clin d'œil : œil gauche seulement, la joue remonte
-  if (E.clin > 0) {
-    dessinerRealiste(t / 1000.f, SENS_G, &ecranG, max(E.paupiere, E.clin), bas + 0.3f * E.clin);
-    dessinerRealiste(t / 1000.f, sensD(), &ecranD, E.paupiere, bas);
-  } else dessinerRealiste(t / 1000.f, SENS_G, &ecranG, E.paupiere, bas, true);     // même image, en miroir
+  if (E.clin > 0 || daBrauenSepare()) {                               // DA: getrennt auch für Brauen (da_mimik.h)
+    daBrauenOeil(0, SENS_G);
+    dessinerRealiste(t / 1000.f, SENS_G, &ecranG, daHaut(0, max(E.paupiere, E.clin)), bas + 0.3f * E.clin);
+    daBrauenOeil(1, sensD());
+    dessinerRealiste(t / 1000.f, sensD(), &ecranD, daHaut(1, E.paupiere), bas);
+  } else { daBrauenOeil(0, SENS_G); dessinerRealiste(t / 1000.f, SENS_G, &ecranG, E.paupiere, bas, true); }   // même image, en miroir
 }
 
 void luminosite(uint8_t v) { ledcWrite(PIN_BL, v); }
@@ -624,7 +627,7 @@ void loop() {
   if (!yeuxVisibles()) return;
   majArcEnCiel(t);
   majRegard2(t / 1000.f);
-  majPaupieres(t, repos);
+  majPaupieres(t, daMimik(t, repos));                                  // DA: Mimik (Brauen, Lidstellung)
   if (E.clinEnCours) {                                                 // clin d'œil : 120 ms fermeture, 180 ms tenu, 220 ms ouverture
     uint32_t d = t - E.tClin;
     if (d < 120) E.clin = lisse(d / 120.f); else if (d < 300) E.clin = 1;

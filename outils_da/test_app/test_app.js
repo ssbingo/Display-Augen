@@ -1,0 +1,180 @@
+// Test der App (src/page_web.h) gegen ein nachgebautes Gerät, das /etat, /scan, /reseau und /figure wie die Firmware beantwortet.
+// Aufruf: outils_da/test_app/test_app.sh (zieht die Seite aus page_web.h und startet Chromium ohne Fenster)
+const http = require('http');
+const fs = require('fs');
+const { chromium } = require(process.env.PW_CORE);
+
+const html = fs.readFileSync(process.argv[2], 'utf8');
+let scen = 'ok', etat, offlineBis = 0, reseauPosts = [], figurPosts = [], angefragt = [];
+
+function frisch() {
+  offlineBis = 0;
+  etat = {
+    nom: 'GlowEyes', creature: 'renne', creatures: ['renne'], hote_local: 'gloweyes', langue: '', styles: ['réaliste', 'manga', 'chibi'],
+    version: '1.9-da.2', credit: 'GlowEyes by 3DPrint My Idea', carte: 'xiao_s3', depot: 'ssbingo/Display-Augen',
+    yeux: { state: 'ON', brightness: 190, color: { r: 120, g: 70, b: 30 }, color_mode: 'rgb', effect: 'brun' },
+    nez: { state: 'ON', brightness: 140, color: { r: 255, g: 12, b: 0 }, color_mode: 'rgb', effect: 'pulsation' },
+    anim: { caractere: 1, caractere_nom: 'normal', style: 0, style_nom: 'réaliste' },
+    prog: { actif: false, tz: 'CET-1CEST,M3.5.0,M10.5.0/3', heure: 0, voulu: -1, max: 6, plages: [] },
+    reseau: { ssid: '', mdp_ok: false, connecte: false, ip: '', hote: '', port: 1883, util: '', mqmdp_ok: false, mqtt: false, bat_ext: true },
+    maj: { derniere: '', notes: '', erreur: '', dispo: false, en_cours: false },
+    teintes: [{ n: 'brun', c: [120, 70, 30] }, { n: 'bleu', c: [40, 90, 160] }],
+    effets: ['fixe', 'pulsation', 'clignote', 'scintille', 'arc-en-ciel'],
+    pa_min: 0, pa: true, da: { sta: 'aucun', raison: 0, pa: true, pa_arret_s: -1 },
+    figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7' },
+  };
+}
+
+const srv = http.createServer((req, res) => {
+  if (Date.now() < offlineBis && req.url !== '/') { req.socket.destroy(); return; }   // Neustart
+  angefragt.push(req.url);
+  if (req.url === '/') { res.writeHead(200, { 'Content-Type': 'text/html' }); res.end(html); return; }
+  if (req.url === '/etat') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(etat)); return; }
+  if (req.url === '/scan') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(['HeimNetz', 'Nachbar'])); return; }
+  if (req.url === '/reseau' && req.method === 'POST') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const o = JSON.parse(b); reseauPosts.push(o);
+      res.writeHead(200, { 'Content-Type': 'text/plain' }); res.end('OK');
+      offlineBis = Date.now() + 3000;                                                // Gerät startet neu
+      etat.reseau.ssid = o.ssid;
+      if (scen === 'ok') { etat.da = { sta: 'ok', raison: 0, pa: true, pa_arret_s: 95 }; etat.reseau.connecte = true; etat.reseau.ip = '192.168.1.57'; }
+      else if (scen === 'mdp') etat.da = { sta: 'mdp', raison: 15, pa: true, pa_arret_s: -1 };
+      else if (scen === 'reseau') etat.da = { sta: 'reseau', raison: 201, pa: true, pa_arret_s: -1 };
+    });
+    return;
+  }
+  if (req.url === '/figure' && req.method === 'POST') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const o = JSON.parse(b); figurPosts.push(o);
+      if ('face' in o) { etat.figure.face = o.face; etat.figure.stellung = o.face ? 'vorne' : 'seitlich'; }
+      if ('brauen' in o) etat.figure.brauen = o.brauen;
+      if (o.paup) etat.figure.paup = '#' + [o.paup.r, o.paup.g, o.paup.b].map(v => v.toString(16).padStart(2, '0')).join('');
+      res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(etat));
+    });
+    return;
+  }
+  if (req.method === 'POST') { res.writeHead(204); res.end(); return; }
+  res.writeHead(404); res.end();
+});
+
+const fehler = [];
+const pruefe = (ok, was) => { console.log((ok ? 'OK    ' : 'FEHLER') + ' ' + was); if (!ok) fehler.push(was); };
+
+(async () => {
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const url = `http://127.0.0.1:${srv.address().port}/`;
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+  const neu = async (lang) => {
+    const ctx = await browser.newContext({ locale: 'en-US' });                       // Handy auf Englisch: Standard muss trotzdem Deutsch sein
+    const p = await ctx.newPage();
+    p.on('pageerror', e => pruefe(false, 'JS-Fehler: ' + e.message));
+    if (lang) await p.addInitScript(l => localStorage.setItem('lang', l), lang);
+    await p.goto(url); return p;
+  };
+  const text = (p, sel) => p.locator(sel).innerText();
+  const sichtbar = (p, sel) => p.locator(sel).isVisible();
+
+  // 1. Neues Gerät, Standard Deutsch, Einrichtung erfolgreich
+  frisch(); scen = 'ok';
+  let p = await neu();
+  await p.waitForSelector('#setup', { state: 'visible' });
+  pruefe(await text(p, '#suT') === 'WLAN einrichten', 'Einrichtungsseite auf Deutsch (Handy auf Englisch)');
+  pruefe(!(await sichtbar(p, 'main')) && !(await sichtbar(p, 'nav')), 'App dahinter ausgeblendet');
+  await p.waitForFunction(() => document.querySelectorAll('#suList option').length >= 3);
+  const opts = await p.locator('#suList option').allInnerTexts();
+  pruefe(opts.includes('HeimNetz') && opts.some(o => o.startsWith('Anderes')), 'WLAN-Liste aus /scan + verstecktes WLAN: ' + opts.join(' | '));
+  pruefe((await text(p, '#suIntro')).includes('GlowEyes verbindet sich'), 'Gerätename im Einleitungstext');
+  await p.selectOption('#suList', 'HeimNetz'); await p.fill('#suPass', 'geheim123'); await p.click('#suGo');
+  await p.waitForFunction(() => document.getElementById('suText').innerText.includes('startet neu'));
+  pruefe(true, 'Wartemeldung nach „Verbinden“');
+  pruefe(JSON.stringify(reseauPosts.at(-1)) === '{"ssid":"HeimNetz","mdp":"geheim123"}', 'POST /reseau mit WLAN und Passwort');
+  await p.reload();                                                                  // Neuladen während des Wartens
+  await p.waitForFunction(() => document.getElementById('suText').innerText.includes('Verbunden mit'), null, { timeout: 25000 });
+  const ok = await text(p, '#suText');
+  pruefe(ok.includes('http://gloweyes.local') && ok.includes('192.168.1.57') && ok.includes('95 Sekunden'), 'Erfolg mit Adresse und Hotspot-Abschaltzeit (auch nach Neuladen)');
+  await p.click('#suBtns button');
+  pruefe(await sichtbar(p, 'main') && !(await sichtbar(p, '#setup')), '„Weiter zur App“ zeigt die App');
+  pruefe((await p.locator('nav').innerText()).includes('Einstellungen'), 'App-Reiter auf Deutsch');
+  pruefe((await p.locator('#lang button.on').innerText()) === 'Deutsch', 'Sprachwahl: Deutsch aktiv');
+  await p.context().close();
+
+  // 2. Falsches Passwort, dann erneut versuchen
+  frisch(); scen = 'mdp';
+  p = await neu();
+  await p.waitForFunction(() => document.querySelectorAll('#suList option').length >= 3);
+  await p.selectOption('#suList', 'HeimNetz'); await p.fill('#suPass', 'falsch'); await p.click('#suGo');
+  await p.waitForFunction(() => document.getElementById('suText').innerText.includes('falsch'), null, { timeout: 25000 });
+  pruefe((await text(p, '#suText')).includes('Das Passwort für HeimNetz ist falsch'), 'Meldung falsches Passwort');
+  await p.locator('#suBtns button', { hasText: 'Nochmal versuchen' }).click();
+  await p.waitForFunction(() => document.querySelectorAll('#suList option').length >= 3);
+  pruefe(await sichtbar(p, '#suForm') && (await p.inputValue('#suList')) === 'HeimNetz' && (await p.inputValue('#suPass')) === '', 'Erneut versuchen: Formular, WLAN vorausgewählt, Passwort leer');
+  await p.context().close();
+
+  // 3. Netz nicht gefunden, verstecktes WLAN, Französisch
+  frisch(); scen = 'reseau';
+  p = await neu('fr');
+  await p.waitForFunction(() => document.querySelectorAll('#suList option').length >= 3);
+  pruefe(await text(p, '#suT') === 'Configurer le WiFi', 'Französisch wählbar');
+  await p.selectOption('#suList', '\u0000');
+  pruefe(await sichtbar(p, '#suOtherF'), 'Feld für verstecktes WLAN erscheint');
+  await p.fill('#suOther', 'Versteckt'); await p.fill('#suPass', 'x'); await p.click('#suGo');
+  await p.waitForFunction(() => document.getElementById('suText').innerText.includes('introuvable'), null, { timeout: 25000 });
+  pruefe((await text(p, '#suText')).includes('Versteckt'), 'Meldung WLAN nicht gefunden (verstecktes WLAN)');
+  await p.context().close();
+
+  // 4. Ohne WLAN weiter, bleibt nach Neuladen; Englisch
+  frisch(); scen = 'ok';
+  p = await neu('en');
+  await p.waitForSelector('#setup', { state: 'visible' });
+  pruefe(await text(p, '#suT') === 'Set up WiFi', 'Englisch wählbar');
+  await p.click('#suSkip');
+  await p.reload(); await p.waitForTimeout(1500);
+  pruefe(await sichtbar(p, 'main') && !(await sichtbar(p, '#setup')), '„Ohne WLAN weiter“ bleibt nach Neuladen');
+  await p.context().close();
+
+  // 5. Gerät antwortet nach dem Speichern nicht mehr (Zeitüberschreitung)
+  frisch(); scen = 'ok';
+  p = await neu();
+  await p.waitForFunction(() => document.querySelectorAll('#suList option').length >= 3);
+  await p.addInitScript(() => { const n = Date.now; Date.now = () => n() + 130000; });   // nach Neuladen: 130 s später
+  offlineBis = Date.now() + 3600e3;
+  await p.selectOption('#suList', 'HeimNetz'); await p.click('#suGo');
+  await p.reload();
+  await p.waitForFunction(() => document.getElementById('suText').innerText.includes('antwortet nicht'), null, { timeout: 15000 });
+  pruefe(true, 'Zeitüberschreitung: „antwortet nicht“ mit Nochmal versuchen');
+  await p.context().close();
+
+  // 6. Figurenprofil: Augenstellung, Lidfarbe, neutrales Gesicht, Texte mit dem Namen
+  frisch(); etat.reseau.ssid = 'HeimNetz'; etat.reseau.connecte = true; etat.da.sta = 'ok'; etat.nom = 'Wichtel'; angefragt = [];
+  p = await neu();
+  await p.waitForSelector('main', { state: 'visible' });
+  await p.locator('nav button').nth(3).click();
+  pruefe((await text(p, '#figStL')) === 'Augenstellung' && (await p.locator('#figSt button.on').innerText()) === 'Seitlich', 'Augenstellung „Seitlich“ aktiv');
+  pruefe((await text(p, '#figStN')).includes('gespiegelt'), 'Erklärung zur seitlichen Stellung');
+  pruefe(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--skin').trim()) === '#cdb6a7', 'Lidfarbe als --skin gesetzt');
+  pruefe(await p.locator('#logo .lid').count() === 2 && await p.locator('#logo image').count() === 0, 'Neutrales Gesicht: zwei Augen mit Lid, kein Bild');
+  await p.locator('#figSt button', { hasText: 'Vorne' }).click();
+  await p.waitForFunction(() => document.querySelector('#figSt button.on')?.innerText === 'Vorne');
+  pruefe(JSON.stringify(figurPosts.at(-1)) === '{"face":true}', 'POST /figure {face:true}');
+  pruefe((await text(p, '#figStN')).includes('dieselbe Richtung'), 'Erklärung wechselt auf vorne');
+  const lids = await p.locator('#figLid .tile small').allInnerTexts();
+  pruefe(lids.join(',') === 'Haut,Weiß,Beige,Braun,Grau,Schwarz,Eigene', 'Lidfarben-Auswahl: ' + lids.join(','));
+  pruefe(await p.locator('#figLid .tile.on small').innerText() === 'Haut', 'Aktuelle Lidfarbe „Haut“ markiert');
+  await p.locator('#figLid .tile', { hasText: 'Schwarz' }).click();
+  await p.waitForFunction(() => getComputedStyle(document.documentElement).getPropertyValue('--skin').trim() === '#221e20');
+  pruefe(JSON.stringify(figurPosts.at(-1)) === '{"paup":{"r":34,"g":30,"b":32}}', 'POST /figure Lidfarbe Schwarz, Gesicht färbt sich um');
+  pruefe((await text(p, 'h2[data-t="who"]')) === 'Figur und Name', 'Karte heißt „Figur und Name“');
+  pruefe((await text(p, '#batHint')).includes('Wichtel'), 'Texte nennen den Namen der Figur statt „das Rentier“');
+  pruefe(!angefragt.some(u => u.includes('renne')), 'kein Abruf des Rentier-Bildes');
+  pruefe((await text(p, '#figBrL')) === 'Augenbrauen & Mimik' && !(await p.isChecked('#figBr')), 'Schalter „Augenbrauen & Mimik“, aus');
+  await p.locator('#figBr + span').click();
+  await p.waitForFunction(() => document.getElementById('figBr').checked);
+  pruefe(JSON.stringify(figurPosts.at(-1)) === '{"brauen":true}', 'POST /figure {brauen:true}');
+  await p.waitForTimeout(5500);
+  pruefe(await p.isChecked('#figBr'), 'Schalter bleibt nach Statusabfrage an');
+  await p.context().close();
+
+  await browser.close(); srv.close();
+  console.log(fehler.length ? `\n${fehler.length} FEHLER` : '\nalle Prüfungen OK');
+  process.exit(fehler.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });
