@@ -12,7 +12,7 @@ bestückt JLCPCB, Buchsenleisten und Stecker werden von Hand gelötet.
 | `fertigung/da_traeger_gerber_jlcpcb.zip` | Gerber- und Bohrdaten |
 | `fertigung/da_traeger_bom_jlcpcb.csv` | Stückliste mit LCSC-Nummern (JLCPCB „Basic Parts“) |
 | `fertigung/da_traeger_cpl_jlcpcb.csv` | Bestückungsliste (Positionen, Drehung) |
-| `doku/` | Schaltplan als PDF, Ansichten oben, unten, seitlich, Bohrbild der Befestigungslöcher (`befestigung.png/.pdf/.svg`) |
+| `doku/` | Schaltplan als PDF, Ansichten oben, unten, seitlich, Bohrbild der Befestigungslöcher (`befestigung.png/.pdf/.svg`), Bestückungszeichnung (`bestueckung.png`), 1:1-Ausdruck (`platine_1zu1.pdf`) |
 
 ## Anschlüsse
 
@@ -69,6 +69,8 @@ oder in Home Assistant eingeschaltet, Standard ist aus.
 - Im reinen Akkubetrieb ist +5V spannungslos, die Nase (WS2812B) bleibt dann dunkel.
 
 ## Bestücken
+
+![Bestückung](doku/bestueckung.png)
 
 JLCPCB (SMD-Bestückung oben): Gerber-ZIP hochladen, „PCB Assembly“ wählen, BOM und CPL hochladen. Alle
 Einstellungen stehen in [`fertigung/BESTELLEN.md`](fertigung/BESTELLEN.md), ein 1:1-Ausdruck zum Gegenhalten in
