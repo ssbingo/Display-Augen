@@ -64,9 +64,32 @@ oder in Home Assistant eingeschaltet, Standard ist aus.
 - 5 V an J3 laufen über D1 (SS14) zum 5V-Pin des XIAO. Seeed verlangt diese Diode, weil der 5V-Pin direkt an
   VBUS hängt: Ohne sie würde bei gestecktem USB-Kabel in den Computer zurückgespeist.
 - Die rote Betriebs-LED D2 hängt an 3,3 V (2,2 kΩ, etwa 0,7 mA) und leuchtet bei jeder Stromquelle.
-- Akku: BAT+ und BAT− liegen beim XIAO nur als Pads auf der Unterseite. Ein kurzes Kabel mit XH-Stecker von dort an
-  J7 stecken, den Akku an J5. Geladen wird der Akku vom XIAO, sobald 5 V oder USB anliegen.
+- Akku: Details im nächsten Abschnitt. Geladen wird der Akku vom XIAO, sobald 5 V an J3 oder USB anliegen.
 - Im reinen Akkubetrieb ist +5V spannungslos, die Nase (WS2812B) bleibt dann dunkel.
+
+## Akku anschließen (J5 und J7)
+
+Beide Stecker hängen auf der Platine parallel (BAT+ und GND):
+
+- **J5 AKKU**: hier steckt der LiPo-Akku (1 Zelle, 3,7 V, JST-XH). Am Plus hängt der Spannungsteiler 220k/220k,
+  über den der XIAO an D0 die Akkuspannung misst (Akkumessung in der App).
+- **J7 XIAO BAT**: Verbindung zum Lader des XIAO.
+
+Warum ein Kabel nötig ist: BAT+ und BAT− sind beim XIAO ESP32-S3 vorhanden, aber nur als kleine Lötpads **mitten auf
+der Unterseite** des Moduls, nicht an den 14 Randpins. In die Buchsenleisten gehen nur D0–D10, 5V, GND und 3V3.
+Die Mittelpads (BAT+, BAT−, dazu MTDO, MTDI, EN, MTMS, MTCK, D+, D− und das Thermal Pad) haben keine Verbindung
+zur Trägerplatine. Der XIAO sitzt außerdem etwa 8,5 mm über der Platine.
+
+So wird es verdrahtet:
+
+1. An BAT+ und BAT− auf der XIAO-Unterseite je eine kurze, dünne Litze anlöten (Polarität nach dem Aufdruck bzw.
+   dem Seeed-Pinout prüfen). Am besten, bevor der XIAO in die Buchsenleisten gesteckt wird.
+2. Die Litzen zwischen den Buchsenleisten nach außen führen und einen 2-poligen JST-XH-Stecker crimpen:
+   BAT+ an Pin 1 (+), BAT− an Pin 2 (−), wie auf der Platine neben J7 beschriftet.
+3. Den Stecker in J7 „XIAO BAT“ stecken, den Akku in J5 „AKKU“.
+
+Damit fließt der Akkustrom J5 → Platine → J7 → XIAO. Ohne Akku bleiben J5 und J7 leer. Wird der Akku direkt an
+den XIAO gelötet, läuft die Figur auch, nur ohne Akkumessung.
 
 ## Bestücken
 
