@@ -237,6 +237,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <button class="btn main" id="whoSave" data-t="saveRestart" style="margin:0"></button></div></div>
 <div class="f"><label id="figStL"></label><div class="seg" id="figSt"></div><div class="note" id="figStN"></div></div>
 <div class="f"><label id="figLidL"></label><div class="grid" id="figLid"></div></div>
+<div class="top" style="margin-top:14px"><div><h2 id="figBrL" style="font-size:16px"></h2><small id="figBrN"></small></div><label class="tog"><input type="checkbox" id="figBr"><span></span></label></div>
 </div>
 
 <div class="card">
@@ -525,16 +526,20 @@ x.onerror=()=>{busy--;toast(T.fail+T.off,1)};x.open('POST','/maj');x.send(fd)};
 const DF={
 de:{st:'Augenstellung',side:'Seitlich',front:'Vorne',sideN:'Augen links und rechts am Kopf: das rechte Auge ist gespiegelt, beide schauen gemeinsam zur Nase hin.',
 frontN:'Beide Augen vorn im Gesicht: sie schauen gemeinsam in dieselbe Richtung.',lid:'Lidfarbe (Farbe um die Augen)',
-lids:['Haut','Weiß','Beige','Braun','Grau','Schwarz']},
+lids:['Haut','Weiß','Beige','Braun','Grau','Schwarz'],
+br:'Augenbrauen & Mimik',brN:'Brauen auf dem Display, wechselnde Ausdrücke (froh, besorgt, skeptisch, verträumt). Das Oberlid sitzt dafür etwas tiefer.'},
 en:{st:'Eye position',side:'Sides',front:'Front',sideN:'Eyes on the left and right of the head: the right eye is mirrored, both look towards the nose together.',
 frontN:'Both eyes at the front of the face: they look in the same direction together.',lid:'Eyelid colour (colour around the eyes)',
-lids:['Skin','White','Beige','Brown','Grey','Black']},
+lids:['Skin','White','Beige','Brown','Grey','Black'],
+br:'Eyebrows & expressions',brN:'Eyebrows on the display, changing expressions (happy, worried, sceptical, dreamy). The upper eyelid sits a little lower to make room.'},
 fr:{st:'Position des yeux',side:'Sur les côtés',front:'Devant',sideN:'Yeux à gauche et à droite de la tête : l\'œil droit est en miroir, les deux regardent ensemble vers le nez.',
 frontN:'Les deux yeux devant : ils regardent ensemble dans la même direction.',lid:'Couleur des paupières (autour des yeux)',
-lids:['Peau','Blanc','Beige','Brun','Gris','Noir']}}[LG];
+lids:['Peau','Blanc','Beige','Brun','Gris','Noir'],
+br:'Sourcils et expressions',brN:'Sourcils sur l\'écran, expressions changeantes (joyeux, inquiet, sceptique, rêveur). La paupière du haut descend un peu pour leur faire de la place.'}}[LG];
 const LIDS=[[205,182,167],[238,232,226],[222,198,156],[122,84,56],[128,128,132],[34,30,32]];
-$('figStL').textContent=DF.st;$('figLidL').textContent=DF.lid;
-function drawFig(){const f=S.figure;if(!f)return;const lc=rgb(f.paup);
+$('figStL').textContent=DF.st;$('figLidL').textContent=DF.lid;$('figBrL').textContent=DF.br;$('figBrN').textContent=DF.brN;
+$('figBr').onchange=e=>post('/figure',{brauen:e.target.checked});
+function drawFig(){const f=S.figure;if(!f)return;const lc=rgb(f.paup);$('figBr').checked=!!f.brauen;
 document.documentElement.style.setProperty('--skin',f.paup);
 if(K.lf!==(K.lf=f.face))logoFig(f.face);
 const sb=$('figSt');if(K.fs!==(K.fs=f.face)){sb.innerHTML='';[[false,DF.side],[true,DF.front]].forEach(([v,l])=>{const b=el('button',f.face==v?'on':'',l);
