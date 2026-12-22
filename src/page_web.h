@@ -281,7 +281,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <div id="toast"></div>
 <script>
 // DA: Sprache der App: Standard Deutsch, Englisch und Französisch wählbar (localStorage 'lang')
-const LG=['de','en','fr'].includes(localStorage.getItem('lang'))?localStorage.getItem('lang'):'de',FR=LG=='fr';
+const LG=['de','en','fr'].includes(localStorage.getItem('lang'))?localStorage.getItem('lang'):'de',FR=LG=='fr',DP=FR?' : ':': '; /* DA: Doppelpunkt je Sprache (fr mit Leerzeichen davor) */
 const T_FR={eyes:'Yeux',nose:'Nez',color:'Couleur',bright:'Luminosité',blink:'Cligner',wink:"Clin d'œil",effect:'Effet',custom:'Perso',rainbow:'Arc-en-ciel',
 mood:'Caractère',styleL:'Style',stl:{'réaliste':'Réaliste',manga:'Manga',chibi:'Chibi'},who:'Figurine et nom',crea:'Figurine',nomL:'Nom (et WiFi)',wifi:'WiFi de la maison',
 crs:{renne:'Renne',lapin:'Lapin'},on:'Connecté',off:'Hors ligne',lit:'Allumés',unlit:'Éteints',litN:'Allumé',unlitN:'Éteint',
@@ -489,7 +489,7 @@ if(K.r!==(K.r=JSON.stringify([r.ssid,r.hote,r.port,r.util]))){$('ssid').value=r.
 $('wpass').placeholder=r.mdp_ok?T.kept:'';$('mpass').placeholder=r.mqmdp_ok?T.kept:''}
 $('batExt').checked=!!r.bat_ext}
 function drawUpd(){const m=S.maj,b=$('updBtn');$('verNum').textContent=S.version;
-const vs=$('verState');vs.className=m.dispo?'new':(m.derniere?'ok':'');vs.textContent=m.dispo?`${T.avail} : ${m.derniere}`:(m.derniere?'✓ '+T.uptodate:'');
+const vs=$('verState');vs.className=m.dispo?'new':(m.derniere?'ok':'');vs.textContent=m.dispo?T.avail+DP+m.derniere:(m.derniere?'✓ '+T.uptodate:'');
 let s='';if(m.dispo&&m.notes)s+=`<div class="chg">${m.notes.replace(/</g,'&lt;')}</div>`;if(m.erreur)s+=`<div class="note" style="color:var(--bad)">${m.erreur}</div>`;
 if(!S.reseau.connecte)s+=`<div class="note">${T.needNet}</div>`;if(m.en_cours)s+=`<div class="note">${T.updating}</div>`;$('updState').innerHTML=s;
 b.innerHTML=m.dispo?svg('dl')+T.install+m.derniere:svg('search')+T.check;b.classList.toggle('main',!!m.dispo);b.disabled=!S.reseau.connecte||m.en_cours}
@@ -515,7 +515,7 @@ $('mqSave').onclick=()=>saveNet({hote:$('mhost').value.trim(),port:+$('mport').v
 $('whoSave').onclick=()=>{const n=$('nomIn').value.trim();if(n)saveNet({nom:n})};   // DA: ohne Kreatur
 $('netForget').onclick=()=>saveNet({ssid:''});
 $('batExt').onchange=e=>saveNet({bat_ext:e.target.checked});
-$('updBtn').onclick=async()=>{if(!S.maj.dispo){await post('/maj/verifier');toast(S.maj.dispo?T.avail+' : '+S.maj.derniere:(S.maj.erreur?T.fail+S.maj.erreur:'✓ '+T.uptodate),!!S.maj.erreur);return}
+$('updBtn').onclick=async()=>{if(!S.maj.dispo){await post('/maj/verifier');toast(S.maj.dispo?T.avail+DP+S.maj.derniere:(S.maj.erreur?T.fail+S.maj.erreur:'✓ '+T.uptodate),!!S.maj.erreur);return}
 await post('/maj/installer');$('bar').style.display='block';$('bar').classList.add('ind');toast(tx(T.updating));busy++;setTimeout(()=>location.reload(),60000)};
 $('maj').onchange=e=>{const f=e.target.files[0];if(!f)return;const fd=new FormData();fd.append('f',f,f.name);
 const x=new XMLHttpRequest(),bar=$('bar');bar.style.display='block';bar.classList.remove('ind');toast(tx(T.updating));busy++;
