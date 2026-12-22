@@ -164,7 +164,8 @@ static const Creature CREATURES[] = {{"renne", {TX_PAUP}, {TX_PAUP_BORD}, false}
 static const int NB_CREATURES = 2;
 struct { uint8_t creature = CREATURE; String nom = PA_NOM; } PR;
 const char* nomAppareil() { return PR.nom.c_str(); }
-bool yeuxDeFace() { return CREATURES[PR.creature % NB_CREATURES].face; }
+#include "da_figure.h"   // DA: Figurenprofil (Augenstellung, Lidfarbe) statt fester Kreaturen
+bool yeuxDeFace() { return daFig.face; }                               // DA: aus dem Figurenprofil
 static int sensD() { return yeuxDeFace() ? SENS_G : SENS_D; }          // sens de l'œil droit selon la créature
 String nomReseau() {                                                   // « Mon Renne » -> monrenne (http://monrenne.local)
   String s; for (char c : PR.nom) { if (isalnum(c)) s += (char)tolower(c); }
@@ -173,7 +174,7 @@ String nomReseau() {                                                   // « Mon
 
 void preparerStyle2() {
   for (int x = 0; x < 240; x++) { float dx = x + 0.5f - 120; PROF4[x] = lroundf(4 * (RB - sqrtf(RB * RB - dx * dx))); }
-  const Creature& cr = CREATURES[PR.creature % NB_CREATURES];
+  const DaFigure& cr = daFig;                                          // DA: Lidfarbe aus dem Figurenprofil
   const float P[3] = {(float)cr.paup[0], (float)cr.paup[1], (float)cr.paup[2]}, PB[3] = {(float)cr.bord[0], (float)cr.bord[1], (float)cr.bord[2]};
   for (int q = 0; q < LID_N; q++) {
     float dd = (q - 4) / 4.f;
@@ -476,12 +477,14 @@ void sauver() {
 #include "programme.h"     // plages horaires
 #include "reseau.h"        // WiFi maison, MQTT, NTP
 #include "maj.h"           // mise à jour en ligne (GitHub)
+#include "da_figure_web.h" // DA: Befehle für das Figurenprofil (App, Home Assistant)
 #include "da_wlan.h"       // DA: Einrichtung über Hotspot, Hotspot nur als Notfall, Zugangsdaten auf den Augen
 #include "web.h"           // point d'accès GlowEyes + appli web
 
 void charger() {
   prefs.begin("renne", false);
   reseauCharger(); programmeCharger();
+  daFigureCharger(prefs);                                              // DA: Figurenprofil (braucht PR.creature für die Übernahme)
   langue = prefs.getUChar("langue", 0) % 4;                         // DA: 3 = de
   choisirCaractere(prefs.getUChar("carac", CARACTERE)); A.style = prefs.getUChar("style", STYLE_YEUX) % NB_STYLES;
   if (!prefs.isKey("teinte")) return;                                  // premier démarrage : valeurs de config.h

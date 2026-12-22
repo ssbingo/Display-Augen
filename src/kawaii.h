@@ -132,7 +132,7 @@ static void IRAM_ATTR bandeKawaii(uint16_t* buf, int oy, int fin) {
 
 // Prépare une image (un œil) : sens comme le rendu réaliste (l'avant, vers le nez, est à -x quand sens > 0)
 static void preparerKawaii(int sens, float haut, float bas, bool content, bool coeur) {
-  const Creature& cr = CREATURES[PR.creature % NB_CREATURES];
+  const DaFigure& cr = daFig;                                          // DA: Lidfarbe aus dem Figurenprofil
   K.chibi = A.style == 2; K.content = content; K.coeur = coeur; K.sens = sens;
   memcpy(K.paup, cr.paup, 3);
   const uint8_t cil[3] = {40, 26, 30}; memcpy(K.cil, cil, 3);

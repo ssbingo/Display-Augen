@@ -12,7 +12,6 @@ static constexpr char PAGE_WEB[] PROGMEM = R"=====(<!DOCTYPE html>
 :root{color-scheme:dark;--bg:#0b0f1e;--bg2:#1d1944;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--line:rgba(255,255,255,.09);
 --txt:#f4f2fb;--dim:#9b99ba;--acc:#ff5a47;--acc2:#ffc65c;--ok:#4fd18b;--bad:#ff7a6b;--skin:#9a6440;
 --e0:#d8a070;--e1:#8a4a20;--e2:#2c160a;--nose:#ff0c00;--nosef:#5a3a2a}
-body.lapin{--bg:#0d181b;--bg2:#1c3438;--acc:#ff6fae;--acc2:#a8f0c6;--skin:#efe6dc}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{color:var(--txt);font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;
@@ -233,9 +232,11 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 
 <div class="card">
 <div class="top"><span class="ic" data-i="paw"></span><div><h2 data-t="who"></h2></div></div>
-<div class="two"><div class="f"><label data-t="crea"></label><select id="crea"></select></div>
-<div class="f"><label data-t="nomL"></label><input type="text" id="nomIn" maxlength="24" autocomplete="off"></div></div>
-<div class="btns"><button class="btn main" id="whoSave" data-t="saveRestart"></button></div>
+<!-- DA: Figurenprofil statt Kreaturenwahl -->
+<div class="f"><label data-t="nomL"></label><div class="two"><input type="text" id="nomIn" maxlength="24" autocomplete="off" style="flex:3">
+<button class="btn main" id="whoSave" data-t="saveRestart" style="margin:0"></button></div></div>
+<div class="f"><label id="figStL"></label><div class="seg" id="figSt"></div><div class="note" id="figStN"></div></div>
+<div class="f"><label id="figLidL"></label><div class="grid" id="figLid"></div></div>
 </div>
 
 <div class="card">
@@ -281,7 +282,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 // DA: Sprache der App: Standard Deutsch, Englisch und Französisch wählbar (localStorage 'lang')
 const LG=['de','en','fr'].includes(localStorage.getItem('lang'))?localStorage.getItem('lang'):'de',FR=LG=='fr';
 const T_FR={eyes:'Yeux',nose:'Nez',color:'Couleur',bright:'Luminosité',blink:'Cligner',wink:"Clin d'œil",effect:'Effet',custom:'Perso',rainbow:'Arc-en-ciel',
-mood:'Caractère',styleL:'Style',stl:{'réaliste':'Réaliste',manga:'Manga',chibi:'Chibi'},who:'Créature et nom',crea:'Créature',nomL:'Nom (et WiFi)',wifi:'WiFi de la maison',
+mood:'Caractère',styleL:'Style',stl:{'réaliste':'Réaliste',manga:'Manga',chibi:'Chibi'},who:'Figurine et nom',crea:'Figurine',nomL:'Nom (et WiFi)',wifi:'WiFi de la maison',
 crs:{renne:'Renne',lapin:'Lapin'},on:'Connecté',off:'Hors ligne',lit:'Allumés',unlit:'Éteints',litN:'Allumé',unlitN:'Éteint',
 tabs:['Yeux','Nez','Horaires','Réglages'],prog:"Heures d'allumage",progOn:"Allumé pendant les plages ci-dessous, éteint en dehors. Entre deux, tu peux toujours l'allumer ou l'éteindre à la main.",
 nowOn:'En ce moment : dans une plage, allumé',nowOff:'En ce moment : hors plage, éteint',progOff:"Programmation coupée : allumage et extinction à la main seulement.",progNone:'Aucune plage : ajoute-en une pour programmer.',add:'Ajouter',tz:'Fuseau horaire',
@@ -298,7 +299,7 @@ batExt:'Sur batterie externe',batHint:'Garde {c} toujours éveillé, sinon la ba
 moods:{calme:'Calme',normal:'Normal',vif:'Vif'},
 cr:{renne:['le renne','Le renne'],lapin:['le lapin','Le lapin']}}
 ,T_EN={eyes:'Eyes',nose:'Nose',color:'Colour',bright:'Brightness',blink:'Blink',wink:'Wink',effect:'Effect',custom:'Custom',rainbow:'Rainbow',
-mood:'Mood',styleL:'Style',stl:{'réaliste':'Realistic',manga:'Manga',chibi:'Chibi'},who:'Creature and name',crea:'Creature',nomL:'Name (and WiFi)',wifi:'Home WiFi',
+mood:'Mood',styleL:'Style',stl:{'réaliste':'Realistic',manga:'Manga',chibi:'Chibi'},who:'Figure and name',crea:'Figure',nomL:'Name (and WiFi)',wifi:'Home WiFi',
 crs:{renne:'Reindeer',lapin:'Bunny'},on:'Connected',off:'Offline',lit:'On',unlit:'Off',litN:'On',unlitN:'Off',
 tabs:['Eyes','Nose','Schedule','Settings'],prog:'On hours',progOn:'On during the time slots below, off the rest of the time. In between, you can still switch it on or off by hand.',
 nowOn:'Right now: inside a slot, on',nowOff:'Right now: outside the slots, off',progOff:'Schedule off: switched on and off by hand only.',progNone:'No time slot yet: add one to set a schedule.',add:'Add',tz:'Time zone',
@@ -397,26 +398,18 @@ function eyeVars(c){const r=document.documentElement.style;r.setProperty('--e0',
 function eyeColor(y){clearInterval(arcT);arcT=null;
 if(y.effect=='arc-en-ciel'){const f=()=>eyeVars(hue(Date.now()%20000/20000).map(v=>v*150/255));f();arcT=setInterval(f,90)}
 else eyeVars([y.color.r,y.color.g,y.color.b])}
-// logo : la créature, ses yeux et son nez en direct ; un toucher la fait cligner
-function eye(x){return`<circle cx="${x}" cy="62" r="11" fill="#fbf6ee"/><circle cx="${x+2}" cy="63" r="7.5" fill="url(#ir)"/>
-<circle cx="${x+2}" cy="63" r="3.6" fill="#0a0a12"/><circle cx="${x+4.5}" cy="59.5" r="2.2" fill="#fff"/>
-<ellipse class="lid" cx="${x}" cy="62" rx="12" ry="12" fill="var(--skin)"/>`}
-function eyeR(x,y){return`<circle cx="${x}" cy="${y}" r="54" fill="url(#ir)" stroke="var(--e2)" stroke-width="5"/><circle cx="${x}" cy="${y}" r="25" fill="#0a0a12"/>
-<circle cx="${x-17}" cy="${y-20}" r="15" fill="#fff"/><circle cx="${x+19}" cy="${y+22}" r="7" fill="#fff" opacity=".9"/>
-<ellipse class="lid" cx="${x}" cy="${y}" rx="60" ry="60" fill="#fdeac3"/>`}
-function logo(cr){const L=cr=='lapin',g=$('logo');g.setAttribute('viewBox',L?'0 0 120 120':'0 0 890 931');
+// DA: neutrales Gesicht für alle Figuren: Kopf in Lidfarbe, zwei runde Displays, Nase; Blick je nach Augenstellung
+function eyeD(x,dx){return`<circle cx="${x}" cy="56" r="19" fill="#0b0b12"/><circle cx="${x}" cy="56" r="16.5" fill="#fbf6ee"/>
+<circle cx="${x+dx}" cy="57" r="10" fill="url(#ir)"/><circle cx="${x+dx}" cy="57" r="4.8" fill="#0a0a12"/><circle cx="${x+dx+3.5}" cy="53" r="2.6" fill="#fff"/>
+<ellipse class="lid" cx="${x}" cy="56" rx="17.5" ry="17.5" fill="var(--skin)"/>`}
+function logoFig(face){const g=$('logo'),d=face?0:3.5;g.setAttribute('viewBox','0 0 120 120');
 g.innerHTML=`<defs><radialGradient id="ir"><stop offset="0" style="stop-color:var(--e0)"/><stop offset=".55" style="stop-color:var(--e1)"/><stop offset="1" style="stop-color:var(--e2)"/></radialGradient>
 <radialGradient id="glow"><stop offset="0" style="stop-color:var(--nose)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--nose)" stop-opacity="0"/></radialGradient>
-<radialGradient id="nzr" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>`+
-(L?`<g fill="#f1ebe4"><ellipse cx="44" cy="26" rx="10" ry="26" transform="rotate(-12 44 26)"/><ellipse cx="76" cy="26" rx="10" ry="26" transform="rotate(12 76 26)"/></g>
-<g fill="#f7b6cd"><ellipse cx="44" cy="28" rx="5" ry="18" transform="rotate(-12 44 28)"/><ellipse cx="76" cy="28" rx="5" ry="18" transform="rotate(12 76 28)"/></g>
-<ellipse cx="60" cy="72" rx="40" ry="36" fill="#f1ebe4"/><ellipse cx="60" cy="92" rx="20" ry="13" fill="#fff"/>
-<circle cx="60" cy="86" r="16" fill="url(#glow)" class="ng"/><path d="M54 84h12l-6 6z" fill="var(--nosef)"/>
-<g stroke="#c9bfb4" stroke-width="1.5" stroke-linecap="round"><path d="M40 90H24M40 95l-14 4M80 90h16M80 95l14 4"/></g><g class="eyes">${eye(43)+eye(77)}</g>`
-:`<image href="/renne.webp" width="890" height="931"/>
-<circle cx="449" cy="653" r="160" fill="url(#glow)" class="ng"/><ellipse cx="449" cy="653" rx="88" ry="59" fill="var(--nosef)"/>
-<ellipse cx="449" cy="653" rx="88" ry="59" fill="url(#nzr)"/><ellipse cx="420" cy="626" rx="28" ry="13" fill="#fff" opacity=".75" transform="rotate(-12 420 626)"/>
-<g class="eyes">${eyeR(317,562)+eyeR(583,563)}</g>`);g.onclick=()=>{g.classList.remove('blink');void g.offsetWidth;g.classList.add('blink');post('/cligner')}}
+<radialGradient id="hd" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+<rect x="5" y="12" width="110" height="100" rx="48" fill="var(--skin)"/><rect x="5" y="12" width="110" height="100" rx="48" fill="url(#hd)"/>
+<circle cx="60" cy="88" r="17" fill="url(#glow)" class="ng"/><ellipse cx="60" cy="87" rx="7.5" ry="5.5" fill="var(--nosef)"/>
+<g class="eyes">${eyeD(36,d)+eyeD(84,-d)}</g>`;g.onclick=()=>{g.classList.remove('blink');void g.offsetWidth;g.classList.add('blink');post('/cligner')}}
+// DA: logo() (Rentier-Foto / Hase), eye(), eyeR() entfernt: ersetzt durch logoFig()
 // aperçus des trois styles, dans la couleur des yeux
 function preview(k,i){const p='p'+i,cl=`<clipPath id="${p}c"><circle cx="30" cy="30" r="28"/></clipPath>`,
 st=o=>`<stop offset="${o[0]}" style="stop-color:${o[1]}"/>`;
@@ -441,8 +434,8 @@ const bd=el('i','badge');bd.innerHTML=svg('pipette');s.appendChild(bd);l.appendC
 const i=document.createElement('input');i.type='color';i.value=hex(cur);i.onchange=()=>cb(rgb(i.value));l.appendChild(i);box.appendChild(l)}
 function fill(e){e.style.setProperty('--p',(e.value-e.min)*100/(e.max-e.min)+'%')}
 function draw(){
-if(!K.cr){K.cr=1;const c=S.creature||'renne';document.body.classList.add(c);CR=T.cr[c]||CRX;const cs=$('crea');(S.creatures||[c]).forEach((k,i)=>{const o=el('option','',T.crs[k]||k);o.value=i;o.selected=k==c;cs.appendChild(o)});if(cs.options.length<2)cs.parentNode.style.display='none';
-$('nomIn').value=S.nom;logo(c);$('name').textContent=S.nom;document.title=S.nom;
+if(!K.cr){K.cr=1;CR=[S.nom,S.nom];   // DA: Figur statt Kreatur: Texte nennen den Namen, neutrales Gesicht (drawFig)
+$('nomIn').value=S.nom;$('name').textContent=S.nom;document.title=S.nom;
 $('netNote').textContent=tx(T.netNote);$('batHint').textContent=tx(T.batHint)}
 const y=S.yeux,n=S.nez,yc=[y.color.r,y.color.g,y.color.b],nc=[n.color.r,n.color.g,n.color.b],yOn=y.state=='ON',nOn=n.state=='ON';
 let st=`<span class="dot ok"></span>${T.on}`;
@@ -473,7 +466,7 @@ picker(nb,nc,!known,'glow',c=>post('/nez',{color:{r:c[0],g:c[1],b:c[2]}}))}
 for(const[id,v]of[['noseLum',n.brightness],['eyesLum',y.brightness]]){const e=$(id);if(!slide[id]){e.value=v;fill(e)}$(id+'V').textContent=Math.round(e.value/2.55)+' %'}
 const fx=$('fx');if(K.f!==(K.f=n.effect)){fx.innerHTML='';S.effets.forEach(e=>{const b=el('button','chip'+(n.effect==e?' on':''));
 b.innerHTML=`<i class="fx fx-${e}"></i>${cap(nm(e))}`;b.onclick=()=>{fx.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');post('/nez',{effect:e})};fx.appendChild(b)})}
-drawProg();drawNet();drawUpd();$('foot').textContent=`GlowEyes ${S.version} · ${S.carte}`}
+drawProg();drawNet();drawUpd();drawFig();/* DA: drawFig */$('foot').textContent=`GlowEyes ${S.version} · ${S.carte}`}
 function drawProg(){const p=S.prog;$('progOn').checked=p.actif;
 $('progNow').textContent=!p.actif?T.progOff:!p.plages.length?T.progNone:p.voulu==1?'● '+T.nowOn:p.voulu==0?'○ '+T.nowOff:'';
 const d=p.heure?new Date(p.heure*1000):null;
@@ -518,7 +511,7 @@ async function saveNet(o){busy++;try{await fetch('/reseau',{method:'POST',header
 document.body.classList.add('wait');setTimeout(()=>{busy=0;location.reload()},9000)}catch(e){busy--;toast(T.off,1)}}
 $('netSave').onclick=()=>{const s=$('ssid').value.trim();if(s)suStart(s,$('wpass').value);else saveNet({ssid:''})};   // DA: mit Ergebnisanzeige
 $('mqSave').onclick=()=>saveNet({hote:$('mhost').value.trim(),port:+$('mport').value||1883,util:$('muser').value.trim(),mqmdp:$('mpass').value});
-$('whoSave').onclick=()=>{const n=$('nomIn').value.trim();if(n)saveNet({nom:n,creature:+$('crea').value})};
+$('whoSave').onclick=()=>{const n=$('nomIn').value.trim();if(n)saveNet({nom:n})};   // DA: ohne Kreatur
 $('netForget').onclick=()=>saveNet({ssid:''});
 $('batExt').onchange=e=>saveNet({bat_ext:e.target.checked});
 $('updBtn').onclick=async()=>{if(!S.maj.dispo){await post('/maj/verifier');toast(S.maj.dispo?T.avail+' : '+S.maj.derniere:(S.maj.erreur?T.fail+S.maj.erreur:'✓ '+T.uptodate),!!S.maj.erreur);return}
@@ -528,6 +521,27 @@ const x=new XMLHttpRequest(),bar=$('bar');bar.style.display='block';bar.classLis
 x.upload.onprogress=p=>bar.firstChild.style.width=(100*p.loaded/p.total)+'%';
 x.onload=()=>{if(x.responseText=='OK'){toast(T.done);setTimeout(()=>location.reload(),9000)}else{busy--;toast(T.fail+x.responseText,1)}};
 x.onerror=()=>{busy--;toast(T.fail+T.off,1)};x.open('POST','/maj');x.send(fd)};
+// DA: Figurenprofil (da_figure.h): Augenstellung und Lidfarbe, wirken sofort (POST /figure)
+const DF={
+de:{st:'Augenstellung',side:'Seitlich',front:'Vorne',sideN:'Augen links und rechts am Kopf: das rechte Auge ist gespiegelt, beide schauen gemeinsam zur Nase hin.',
+frontN:'Beide Augen vorn im Gesicht: sie schauen gemeinsam in dieselbe Richtung.',lid:'Lidfarbe (Farbe um die Augen)',
+lids:['Haut','Weiß','Beige','Braun','Grau','Schwarz']},
+en:{st:'Eye position',side:'Sides',front:'Front',sideN:'Eyes on the left and right of the head: the right eye is mirrored, both look towards the nose together.',
+frontN:'Both eyes at the front of the face: they look in the same direction together.',lid:'Eyelid colour (colour around the eyes)',
+lids:['Skin','White','Beige','Brown','Grey','Black']},
+fr:{st:'Position des yeux',side:'Sur les côtés',front:'Devant',sideN:'Yeux à gauche et à droite de la tête : l\'œil droit est en miroir, les deux regardent ensemble vers le nez.',
+frontN:'Les deux yeux devant : ils regardent ensemble dans la même direction.',lid:'Couleur des paupières (autour des yeux)',
+lids:['Peau','Blanc','Beige','Brun','Gris','Noir']}}[LG];
+const LIDS=[[205,182,167],[238,232,226],[222,198,156],[122,84,56],[128,128,132],[34,30,32]];
+$('figStL').textContent=DF.st;$('figLidL').textContent=DF.lid;
+function drawFig(){const f=S.figure;if(!f)return;const lc=rgb(f.paup);
+document.documentElement.style.setProperty('--skin',f.paup);
+if(K.lf!==(K.lf=f.face))logoFig(f.face);
+const sb=$('figSt');if(K.fs!==(K.fs=f.face)){sb.innerHTML='';[[false,DF.side],[true,DF.front]].forEach(([v,l])=>{const b=el('button',f.face==v?'on':'',l);
+b.onclick=()=>post('/figure',{face:v});sb.appendChild(b)});$('figStN').textContent=f.face?DF.frontN:DF.sideN}
+const lb=$('figLid');if(K.fl!==(K.fl=f.paup)){lb.innerHTML='';let known=false;
+LIDS.forEach((c,i)=>{const on=same(c,lc);known=known||on;const s=tile(lb,'glow','',DF.lids[i],on,()=>post('/figure',{paup:{r:c[0],g:c[1],b:c[2]}}));s.style.background=hex(c);s.style.setProperty('--g','transparent')});
+picker(lb,lc,!known,'glow',c=>post('/figure',{paup:{r:c[0],g:c[1],b:c[2]}}))}}
 // DA: Einrichtung des Heim-WLANs über den Hotspot (da_wlan.h). Ablauf: WLAN wählen → /reseau → Neustart →
 // Ergebnis aus /etat → da.sta (ok | mdp | reseau | echec | connexion). Der Wartezustand übersteht ein Neuladen (sessionStorage).
 const DT={

@@ -15,6 +15,9 @@
 > hotspot switches off and only comes back if home WiFi stays unreachable for 5 minutes. The original fixed password
 > `gloweyes` is no longer used.
 >
+> **Figures:** not limited to the reindeer. Each device has a figure profile (eye position: sides or front; eyelid
+> colour) set live in the app or in Home Assistant; the app shows a neutral face in the figure's colours.
+>
 > Changes in this fork are marked `// DA:` in the original files or live in `src/da_*` files.
 > Releases of this repository contain only this modified firmware. The original description follows.
 
