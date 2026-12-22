@@ -22,7 +22,7 @@ bestückt JLCPCB, Buchsenleisten und Stecker werden von Hand gelötet.
 | J2 DISPLAY R | VCC (3,3 V), GND, SCL, SDA, DC, CS, RST, BLK | rechtes Auge, CS = D2 |
 | J3 5V IN | +5 V, GND | Stromversorgung, über Schottky-Diode D1 |
 | J6 NASE | +5 V, DIN, GND | WS2812B, Daten von D6 über 330 Ω |
-| J4 PIR | 3,3 V, OUT, GND | Bewegungsmelder AM312 an D7 |
+| J4 PIR | 3,3 V, OUT, GND | Bewegungsmelder (z. B. AM312, SR602) an D9 |
 | J5 AKKU | BAT+, GND | LiPo 1S, Spannungsteiler 220k/220k an D0 |
 | J7 XIAO BAT | BAT+, GND | Kabel zu den BAT-Pads auf der XIAO-Unterseite |
 
@@ -31,8 +31,12 @@ Rückseite. Die Reihenfolge an J1/J2 folgt der Beschriftung der GC9A01-Module (V
 Vor dem Crimpen mit dem eigenen Display vergleichen: Manche Module haben eine andere Reihenfolge.
 
 Belegung wie in `src/config.h` (Block `CARTE_XIAO_S3`): SCK D8, MOSI D10, DC D3, RST D4, CS D1/D2, BLK D5,
-Nase D6, PIR D7, Akkumessung D0. Bewegungsmelder und Akkumessung sind in der Firmware noch aus
-(`PIN_PIR` / `PIN_VBAT` = −1). Wer sie nutzt, setzt dort 44 bzw. 1.
+Nase D6, PIR D9, Akkumessung D0. Der PIR liegt auf D9 (GPIO8), weil nur GPIO0–21 den ESP32-S3 aus dem
+Tiefschlaf wecken können (D7 = GPIO44 kann das nicht). Bewegungsmelder und Akkumessung sind in der Firmware
+eingebaut (`PIN_PIR` 8, `PIN_VBAT` 1 in `src/da_config.h`) und werden in der App unter Einstellungen → Sensoren
+oder in Home Assistant eingeschaltet, Standard ist aus.
+
+Beim SR602 ist die Pinfolge am Modul (−, +, OUT) anders als an J4: nach Beschriftung crimpen, nicht 1:1.
 
 ## Strom
 

@@ -2647,9 +2647,27 @@
 		)
 		(uuid "328287fc-a3c3-5f26-8039-25ca42c7ac42")
 	)
-	(no_connect
-		(at 140.97 91.44)
-		(uuid "61cc0143-eee8-5fd4-b417-6fec05103ff4")
+	(wire
+		(pts
+			(xy 140.97 91.44)
+			(xy 143.51 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3ac886d-ba69-5403-8893-5ce7d431054b")
+	)
+	(label "PIR"
+		(at 143.51 91.44 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "90e6aa71-5c5a-5109-a5a5-329f82601c14")
 	)
 	(wire
 		(pts
@@ -2673,27 +2691,9 @@
 		)
 		(uuid "a6867268-4682-5ae7-909b-6c361f8d7e5e")
 	)
-	(wire
-		(pts
-			(xy 140.97 96.52)
-			(xy 143.51 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5289aea-5bc9-5a9c-ad8f-651bd403aa16")
-	)
-	(label "PIR"
-		(at 143.51 96.52 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b6da9355-8a50-59db-9cb4-7a4579774fd5")
+	(no_connect
+		(at 140.97 96.52)
+		(uuid "ac27512a-ac08-53a6-841e-ffcda85fe408")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x08")
@@ -5576,7 +5576,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Bewegungsmelder AM312 (VCC, OUT, GND)"
+		(property "Description" "Bewegungsmelder, z. B. AM312 oder SR602 (VCC, OUT, GND)"
 			(at 243.84 139.7 0)
 			(effects
 				(font
@@ -6498,7 +6498,7 @@
 		)
 		(uuid "027b4253-206e-5db9-b3e2-2f2ea1979155")
 	)
-	(text "Pins wie src/config.h (CARTE_XIAO_S3): SCK D8, MOSI D10, DC D3, RST D4, CS_L D1, CS_R D2, BLK D5, Nase D6, PIR D7, Akku D0"
+	(text "Pins wie src/config.h (CARTE_XIAO_S3): SCK D8, MOSI D10, DC D3, RST D4, CS_L D1, CS_R D2, BLK D5, Nase D6, PIR D9, Akku D0"
 		(exclude_from_sim no)
 		(at 25.4 27.94 0)
 		(effects

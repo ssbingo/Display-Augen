@@ -45,10 +45,11 @@ static void envoyerEtat() {
     JsonArray c = o["c"].to<JsonArray>(); for (int k = 3; k < 6; k++) c.add(TEINTE_RGB[i][k]);
   }
   JsonArray e = d["effets"].to<JsonArray>(); for (int i = 0; i < NB_NEZ_EFFETS; i++) e.add(NEZ_EFFETS[i]);
-  if (PIN_VBAT >= 0) d["batterie"] = vbat_mV();
+  if (daAkkuAktiv()) d["batterie"] = vbat_mV();                       // DA: nur wenn in der App eingeschaltet
   d["ips"] = roundf(imagesParSeconde * 10) / 10; d["memoire"] = ESP.getFreeHeap(); d["bloc"] = heap_caps_get_largest_free_block(MALLOC_CAP_8BIT);   // diagnostic : RAM libre
   d["pa_min"] = batterieExterne() ? 0 : PA_DUREE_MIN; d["pa"] = paOn;
   daRemplirEtat(d["da"].to<JsonObject>());
+  daRemplirSensoren(d["sensoren"].to<JsonObject>());                 // DA: Bewegungsmelder, Akkumessung
   daRemplirFigure(d["figure"].to<JsonObject>());                      // DA: Figurenprofil                            // DA: Status der WLAN-Einrichtung
   String out; serializeJson(d, out);
   srv.sendHeader("Cache-Control", "no-store");
@@ -96,6 +97,7 @@ static void demarrerServeur() {
   srv.on("/nez", HTTP_POST, [] { commande(commandeNez); });
   srv.on("/anim", HTTP_POST, [] { commande(commandeAnim); });
   srv.on("/figure", HTTP_POST, [] { commande(daCommandeFigure); });  // DA: Figurenprofil
+  srv.on("/sensoren", HTTP_POST, [] { commande(daCommandeSensoren); });  // DA: Bewegungsmelder, Akkumessung
   srv.on("/prog", HTTP_POST, [] { commande(commandeProg); });
   srv.on("/heure", HTTP_POST, [] { JsonDocument d; if (!lire(d)) return; reglerHeure((time_t)d["t"].as<uint32_t>()); envoyerEtat(); });
   srv.on("/langue", HTTP_POST, [] {                                   // {"l": "fr" | "en" | "de"} : langue du téléphone, pour l'écran de test

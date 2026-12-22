@@ -1,11 +1,11 @@
-// Test der App (src/page_web.h) gegen ein nachgebautes Gerät, das /etat, /scan, /reseau und /figure wie die Firmware beantwortet.
+// Test der App (src/page_web.h) gegen ein nachgebautes Gerät, das /etat, /scan, /reseau, /figure und /sensoren wie die Firmware beantwortet.
 // Aufruf: outils_da/test_app/test_app.sh (zieht die Seite aus page_web.h und startet Chromium ohne Fenster)
 const http = require('http');
 const fs = require('fs');
 const { chromium } = require(process.env.PW_CORE);
 
 const html = fs.readFileSync(process.argv[2], 'utf8');
-let scen = 'ok', etat, offlineBis = 0, reseauPosts = [], figurPosts = [], angefragt = [];
+let scen = 'ok', etat, offlineBis = 0, reseauPosts = [], figurPosts = [], sensorPosts = [], angefragt = [];
 
 function frisch() {
   offlineBis = 0;
@@ -22,6 +22,7 @@ function frisch() {
     effets: ['fixe', 'pulsation', 'clignote', 'scintille', 'arc-en-ciel'],
     pa_min: 0, pa: true, da: { sta: 'aucun', raison: 0, pa: true, pa_arret_s: -1 },
     figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7' },
+    sensoren: { pir: false, akku: false, pir_pin: 8, akku_pin: 1 },
   };
 }
 
@@ -49,6 +50,15 @@ const srv = http.createServer((req, res) => {
       if ('face' in o) { etat.figure.face = o.face; etat.figure.stellung = o.face ? 'vorne' : 'seitlich'; }
       if ('brauen' in o) etat.figure.brauen = o.brauen;
       if (o.paup) etat.figure.paup = '#' + [o.paup.r, o.paup.g, o.paup.b].map(v => v.toString(16).padStart(2, '0')).join('');
+      res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(etat));
+    });
+    return;
+  }
+  if (req.url === '/sensoren' && req.method === 'POST') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const o = JSON.parse(b); sensorPosts.push(o);
+      if ('pir' in o) etat.sensoren.pir = o.pir;
+      if ('akku' in o) { etat.sensoren.akku = o.akku; if (o.akku) etat.batterie = 3920; else delete etat.batterie; }
       res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(etat));
     });
     return;
@@ -172,6 +182,34 @@ const pruefe = (ok, was) => { console.log((ok ? 'OK    ' : 'FEHLER') + ' ' + was
   pruefe(JSON.stringify(figurPosts.at(-1)) === '{"brauen":true}', 'POST /figure {brauen:true}');
   await p.waitForTimeout(5500);
   pruefe(await p.isChecked('#figBr'), 'Schalter bleibt nach Statusabfrage an');
+  await p.context().close();
+
+  // 7. Sensoren: Bewegungsmelder und Akkumessung schaltbar, Karte nur mit Pins
+  frisch(); etat.reseau.ssid = 'HeimNetz'; etat.reseau.connecte = true; etat.da.sta = 'ok'; etat.nom = 'Wichtel';
+  p = await neu();
+  await p.waitForSelector('main', { state: 'visible' });
+  await p.locator('nav button').nth(3).click();
+  pruefe(await p.isVisible('#sensCard') && (await text(p, '#sensT')) === 'Sensoren', 'Karte „Sensoren“ sichtbar');
+  pruefe((await text(p, '#pirL')) === 'Bewegungsmelder' && !(await p.isChecked('#pirOn')), 'Schalter Bewegungsmelder, aus');
+  pruefe((await text(p, '#pirN')).includes('Wichtel') && (await text(p, '#akkuN')).includes('3,4 V'), 'Hinweise nennen Figur und Abschaltschwelle');
+  await p.locator('#pirOn + span').click();
+  await p.waitForFunction(() => document.getElementById('pirOn').checked);
+  pruefe(JSON.stringify(sensorPosts.at(-1)) === '{"pir":true}', 'POST /sensoren {pir:true}');
+  await p.locator('#akkuOn + span').click();
+  await p.waitForFunction(() => document.getElementById('akkuOn').checked);
+  pruefe(JSON.stringify(sensorPosts.at(-1)) === '{"akku":true}', 'POST /sensoren {akku:true}');
+  await p.waitForTimeout(5500);
+  pruefe(await p.isChecked('#pirOn') && await p.isChecked('#akkuOn'), 'Schalter bleiben nach Statusabfrage an');
+  await p.context().close();
+  frisch(); etat.reseau.ssid = 'HeimNetz'; etat.reseau.connecte = true; etat.da.sta = 'ok';
+  etat.sensoren = { pir: false, akku: false, pir_pin: -1, akku_pin: -1 };
+  p = await neu();
+  await p.waitForSelector('main', { state: 'visible' });
+  await p.locator('nav button').nth(3).click();
+  pruefe(!(await p.isVisible('#sensCard')), 'ohne Pins keine Sensor-Karte');
+  p.setDefaultTimeout(5000); await p.evaluate(() => { localStorage.setItem('lang', 'en'); }); await p.reload();
+  await p.waitForSelector('main', { state: 'visible' });
+  pruefe((await text(p, '#sensT')) === 'Sensors', 'Englisch: „Sensors“');
   await p.context().close();
 
   await browser.close(); srv.close();

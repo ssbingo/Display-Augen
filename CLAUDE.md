@@ -86,6 +86,15 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
   mit QR-Code angezeigt. Nie aus MAC/Chip-ID ableiten (MAC wird offen gesendet).
 - Heim-WLAN verbunden → Hotspot aus; Heim-WLAN 5 min weg → Hotspot als Notfall wieder an.
 
+## Sensoren (src/da_sensoren.h, src/da_sensoren_web.h)
+
+- Bewegungsmelder (PIR) und Akkumessung sind eingebaut, aber **standardmäßig aus** und in der App (Einstellungen →
+  Sensoren) bzw. per MQTT-Switch „Bewegungsmelder“/„Akkumessung“ schaltbar. NVS `da_pir`, `da_akku`;
+  Befehl `POST /sensoren {pir, akku}`; Status in `/etat` → `sensoren` (mit `pir_pin`/`akku_pin`, −1 = nicht vorgesehen,
+  dann blendet die App den Schalter aus). „Passage“/„Batterie“ werden in Home Assistant nur angemeldet, solange an.
+- XIAO S3: `PIN_PIR` 8 (D9), `PIN_VBAT` 1 (D0) in `src/da_config.h`. Der PIR muss auf GPIO0–21 liegen, sonst weckt er
+  den ESP32-S3 nicht aus dem Tiefschlaf (D7 = GPIO44 geht nicht).
+
 ## Trägerplatine (hardware/traegerplatine)
 
 - KiCad 9, 50 × 50 mm, XIAO steckbar (Seeed-Footprint `XIAO-ESP32-S3-DIP`, CC BY-SA 4.0, angepasst), alle Anschlüsse

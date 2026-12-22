@@ -143,7 +143,7 @@ def main():
                           eff(justify=['right', 'bottom']), ['uuid', Q(uid('flaglabel/' + netz))]])
     notizen = [
         ('Display-Augen – Trägerplatine für XIAO ESP32-S3 (50 x 50 mm)', 25.4, 22.86, 2.0),
-        ('Pins wie src/config.h (CARTE_XIAO_S3): SCK D8, MOSI D10, DC D3, RST D4, CS_L D1, CS_R D2, BLK D5, Nase D6, PIR D7, Akku D0', 25.4, 27.94, 1.27),
+        ('Pins wie src/config.h (CARTE_XIAO_S3): SCK D8, MOSI D10, DC D3, RST D4, CS_L D1, CS_R D2, BLK D5, Nase D6, PIR D9, Akku D0', 25.4, 27.94, 1.27),
         ('Akku: BAT+/BAT- liegen nur als Pads auf der XIAO-Unterseite -> Kabel von dort an J7; Akku an J5. Teiler 220k/220k -> D0 (PIN_VBAT 1)', 25.4, 31.75, 1.27),
         ('5 V über J3 nur durch D1 (Seeed: sonst Rückspeisung in den USB-Port). Im reinen Akkubetrieb ist +5V spannungslos (Nase dunkel)', 25.4, 35.56, 1.27),
         ('Footprint U1: Seeed Studio OPL_Kicad_Library (CC BY-SA 4.0), angepasst. Lizenz des Projekts: PolyForm Noncommercial 1.0.0', 25.4, 39.37, 1.27),
