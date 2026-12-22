@@ -75,7 +75,7 @@
 // Œil réaliste : iris texturé qui glisse sur un blanc d'œil fixe, reflets de cornée, paupières à bord arrondi.
 // Textures : outils/oeil_realiste.py puis outils/exporter_textures.py (régénère src/textures_oeil.h)
 #define ARC_YEUX_MS     20000      // mode arc-en-ciel des yeux : durée d'un tour de couleurs (ms)
-#define TEINTE_YEUX     0          // premier démarrage : 0 brun, 1 noisette, 2 vert, 3 bleu, 4 gris, 5 violet, 6 rose, 7 or
+#define TEINTE_YEUX     0          // premier démarrage : 0 brun, 1 noisette, 2 vert, 3 bleu, 4 gris, 5 violet, 6 rose, 7 or, 8 noir (DA:)
 #define STYLE_YEUX      0          // premier démarrage : 0 réaliste, 1 manga, 2 chibi
 #define CARACTERE       1          // premier démarrage : 0 calme, 1 normal, 2 vif (vivacité du regard et des clignements)
 

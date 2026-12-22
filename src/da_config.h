@@ -17,5 +17,5 @@
 #endif
 
 #ifndef VERSION_RENNE
-#define VERSION_RENNE   "1.9-da.6"
+#define VERSION_RENNE   "1.9-da.7"
 #endif
