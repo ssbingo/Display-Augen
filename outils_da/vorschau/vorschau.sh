@@ -17,13 +17,15 @@ for st in 0 1 2; do for e in 0 1 2 3 4; do ./vorschau $st 0 1 $e 0 0 0 "s${st}_e
 ./vorschau 0 0 0 0 0 0 0 ohne.ppm
 python3 -I - "$AUS" <<'PY'
 import sys, glob
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
+try: f = ImageFont.truetype('DejaVuSans.ttf', 13)
+except OSError: f = ImageFont.load_default()
 aus = sys.argv[1]; stile = ['realistisch', 'manga', 'chibi']; namen = ['neutral', 'froh', 'besorgt', 'skeptisch', 'verträumt']
 o = Image.new('RGB', (5 * 250 + 10, 3 * 272 + 10), (11, 15, 30)); d = ImageDraw.Draw(o)
 for s in range(3):
     for e in range(5):
         x, y = 10 + e * 250, 10 + s * 272
-        o.paste(Image.open(f's{s}_e{e}.ppm'), (x, y)); d.text((x + 4, y + 246), f'{stile[s]} – {namen[e]}', fill=(220, 220, 235))
+        o.paste(Image.open(f's{s}_e{e}.ppm'), (x, y)); d.text((x + 4, y + 246), f'{stile[s]} – {namen[e]}', fill=(220, 220, 235), font=f)
 o.save(f'{aus}/brauen.png'); Image.open('ohne.ppm').save(f'{aus}/ohne_brauen.png')
 print(f'{aus}/brauen.png')
 PY
