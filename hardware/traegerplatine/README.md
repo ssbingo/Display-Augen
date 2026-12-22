@@ -1,0 +1,102 @@
+# Trägerplatine für XIAO ESP32-S3 (Display-Augen)
+
+Platine 50 × 50 mm, zweilagig, 1,6 mm, vier M3-Löcher in den Ecken (4 mm vom Rand). Der Seeed Studio XIAO ESP32-S3
+wird auf zwei Buchsenleisten gesteckt, alle Anschlüsse sind steckbar (JST-XH, Raster 2,5 mm). Die SMD-Bauteile
+bestückt JLCPCB, Buchsenleisten und Stecker werden von Hand gelötet.
+
+![Oberseite](doku/platine_top.png)
+
+| Datei | Inhalt |
+|---|---|
+| `da_traeger.kicad_pro/_sch/_pcb` | KiCad-9-Projekt |
+| `fertigung/da_traeger_gerber_jlcpcb.zip` | Gerber- und Bohrdaten |
+| `fertigung/da_traeger_bom_jlcpcb.csv` | Stückliste mit LCSC-Nummern (JLCPCB „Basic Parts“) |
+| `fertigung/da_traeger_cpl_jlcpcb.csv` | Bestückungsliste (Positionen, Drehung) |
+| `doku/` | Schaltplan als PDF, Ansichten oben, unten, seitlich |
+
+## Anschlüsse
+
+| Stecker | Pins (1 → n) | Zweck |
+|---|---|---|
+| J1 DISPLAY L | VCC (3,3 V), GND, SCL, SDA, DC, CS, RST, BLK | linkes Auge, CS = D1 |
+| J2 DISPLAY R | VCC (3,3 V), GND, SCL, SDA, DC, CS, RST, BLK | rechtes Auge, CS = D2 |
+| J3 5V IN | +5 V, GND | Stromversorgung, über Schottky-Diode D1 |
+| J6 NASE | +5 V, DIN, GND | WS2812B, Daten von D6 über 330 Ω |
+| J4 PIR | 3,3 V, OUT, GND | Bewegungsmelder AM312 an D7 |
+| J5 AKKU | BAT+, GND | LiPo 1S, Spannungsteiler 220k/220k an D0 |
+| J7 XIAO BAT | BAT+, GND | Kabel zu den BAT-Pads auf der XIAO-Unterseite |
+
+Die Pinnamen stehen neben den Display-Steckern auf beiden Seiten der Platine, die der kleinen Stecker auf der
+Rückseite. Die Reihenfolge an J1/J2 folgt der Beschriftung der GC9A01-Module (VCC GND SCL SDA DC CS RST BLK).
+Vor dem Crimpen mit dem eigenen Display vergleichen: Manche Module haben eine andere Reihenfolge.
+
+Belegung wie in `src/config.h` (Block `CARTE_XIAO_S3`): SCK D8, MOSI D10, DC D3, RST D4, CS D1/D2, BLK D5,
+Nase D6, PIR D7, Akkumessung D0. Bewegungsmelder und Akkumessung sind in der Firmware noch aus
+(`PIN_PIR` / `PIN_VBAT` = −1). Wer sie nutzt, setzt dort 44 bzw. 1.
+
+## Strom
+
+- 5 V an J3 laufen über D1 (SS14) zum 5V-Pin des XIAO. Seeed verlangt diese Diode, weil der 5V-Pin direkt an
+  VBUS hängt: Ohne sie würde bei gestecktem USB-Kabel in den Computer zurückgespeist.
+- Die rote Betriebs-LED D2 hängt an 3,3 V (2,2 kΩ, etwa 0,7 mA) und leuchtet bei jeder Stromquelle.
+- Akku: BAT+ und BAT− liegen beim XIAO nur als Pads auf der Unterseite. Ein kurzes Kabel mit XH-Stecker von dort an
+  J7 stecken, den Akku an J5. Geladen wird der Akku vom XIAO, sobald 5 V oder USB anliegen.
+- Im reinen Akkubetrieb ist +5V spannungslos, die Nase (WS2812B) bleibt dann dunkel.
+
+## Bestücken
+
+JLCPCB (SMD-Bestückung oben): Gerber-ZIP hochladen, „PCB Assembly“ wählen, BOM und CPL hochladen. In der
+Bestückungsvorschau prüfen, dass der Kathodenstrich von D1 (SS14) und D2 (LED) zur Markierung im Bestückungsdruck
+zeigt. JLCPCB dreht manche Bauformen anders als KiCad.
+
+Von Hand löten:
+
+| Anzahl | Teil |
+|---|---|
+| 2 | Buchsenleiste 1 × 7, 2,54 mm, 8,5 mm hoch (für den XIAO, Reihenabstand 15,24 mm) |
+| 2 | JST B8B-XH-A (8-polig, stehend) |
+| 2 | JST B3B-XH-A (3-polig, stehend) |
+| 3 | JST B2B-XH-A (2-polig, stehend) |
+
+Tipp: Den XIAO mit Stiftleisten in die Buchsenleisten stecken und erst dann die Buchsenleisten einlöten, dann stehen
+sie gerade.
+
+## Befestigung
+
+Vier Schrauben M3 × 10 in Ruthex-Einpresshülsen M3 im gedruckten Teil der Figur. Die Platine hat 3,2-mm-Löcher und
+um jedes Loch einen kupferfreien Ring von 6,4 mm Durchmesser auf beiden Seiten (Schraubenkopf oben, Hülse unten).
+Die Schraube ragt durch die 1,6 mm dicke Platine etwa 8,4 mm ins Druckteil: Die Bohrung dort muss tiefer sein als die
+Hülse lang ist. Durchmesser der Bohrung für die Hülse nach Angabe von Ruthex.
+
+## Noch nicht am echten Board geprüft
+
+- Maße des gelieferten XIAO (AliExpress) gegen die Seeed-Zeichnung: 2,54 mm Raster, 15,24 mm Reihenabstand.
+  Vor der Bestellung einen 1:1-Ausdruck der Oberseite gegen das Board halten.
+- Pinreihenfolge der Display-Module (siehe oben).
+- Lage des 3D-Modells: per Rendering geprüft, nicht gegen echte Buchsenleisten gemessen.
+
+## Neu erzeugen
+
+Alles entsteht aus `werkzeug/bauteile.py` (Bauteile, Netze, Lage):
+
+```bash
+./bauen.sh /pfad/zu/freerouting.jar    # https://github.com/freerouting/freerouting/releases (getestet: 2.6.0)
+```
+
+Das Skript holt die Seeed-Dateien (`werkzeug/hole_seeed.sh`) und erzeugt Bibliothek, Schaltplan und Platine.
+Danach prüft es ERC und DRC samt Schaltplanabgleich. Die Leiterbahnen zieht Freerouting, Masseflächen und
+Stitching-Vias setzt `werkzeug/routen.py`. Zum Schluss entstehen die Fertigungsdaten und die Ansichten.
+Voraussetzungen: KiCad 9 mit Python-Modul `pcbnew`, Java 21 oder neuer.
+
+## Lizenz und Herkunft
+
+- Diese Platine ist Teil von Display-Augen und steht wie das ganze Repository unter der
+  **PolyForm Noncommercial License 1.0.0** (<https://polyformproject.org/licenses/noncommercial/1.0.0>, siehe
+  `LICENSE` im Hauptordner). Keine kommerzielle Nutzung: kein Verkauf von Platinen, Geräten oder Bausätzen.
+- XIAO-Footprint `bibliothek/Seeed_Studio_XIAO_Series.pretty/XIAO-ESP32-S3-DIP.kicad_mod`: Seeed Studio,
+  [OPL_Kicad_Library](https://github.com/Seeed-Studio/OPL_Kicad_Library) (Commit `b0035c51`), Lizenz
+  **CC BY-SA 4.0**. Angepasst: SMD-Zusatzpads und Verweise auf fremde 3D-Modelle entfernt, Bauteilart
+  Durchsteckmontage, eigenes 3D-Modell. Die angepasste Datei steht ebenfalls unter CC BY-SA 4.0.
+- 3D-Modell `XIAO-ESP32S3 v2.step`: von Seeed Studio, ohne Lizenzangabe. Deshalb nicht im Repository,
+  `werkzeug/hole_seeed.sh` lädt es von files.seeedstudio.com nach `3d/`.
+- Symbol `XIAO_ESP32S3` und alle übrigen Teile: eigene Arbeit bzw. KiCad-Standardbibliotheken.
