@@ -9,6 +9,12 @@
 >
 > Required Notice: Copyright (c) 2026 3DPrint My Idea (https://3dprintmyidea.fr)
 >
+> **First setup (this fork):** the app is in German by default (English and French selectable). On first power-up
+> the eyes show the hotspot name, a password generated for this device and a QR code to join. The setup page opens
+> by itself: pick your WiFi (2.4 GHz), enter its password, and the result is shown with the new address. Afterwards the
+> hotspot switches off and only comes back if home WiFi stays unreachable for 5 minutes. The original fixed password
+> `gloweyes` is no longer used.
+>
 > Changes in this fork are marked `// DA:` in the original files or live in `src/da_*` files.
 > Releases of this repository contain only this modified firmware. The original description follows.
 
