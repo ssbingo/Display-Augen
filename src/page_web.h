@@ -155,11 +155,27 @@ background:rgba(30,32,60,.95);border:1px solid var(--line);color:var(--txt);padd
 box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.3s;max-width:calc(100% - 40px);text-align:center;z-index:6;display:flex;gap:8px;align-items:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{border-color:var(--bad)}
 footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}footer .v{opacity:.6}footer a{color:var(--acc2);text-decoration:none;font-weight:600}.credit{margin-top:6px;line-height:1.6}
+/* DA: Einrichtungsseite (WLAN über den Hotspot) */
+#setup{display:none}body.setup #setup{display:block}body.setup main,body.setup nav{display:none}
+#setup .note a{color:var(--acc2)}#setup b{color:var(--txt)}#setup .big{font-size:15px;color:var(--txt);line-height:1.55}
 </style></head><body class="wait"><div class="wrap">
 <header>
 <svg id="logo" viewBox="0 0 120 120"></svg>
 <h1 id="name">GlowEyes</h1><div class="pill" id="status"><span class="dot"></span>…</div>
 </header>
+<!-- DA: Einrichtungsseite, solange kein Heim-WLAN eingerichtet ist (da_wlan.h) -->
+<section id="setup"><div class="card">
+<div class="top"><span class="ic" data-i="wifi"></span><div><h2 id="suT"></h2></div></div>
+<div id="suForm">
+<div class="note big" id="suIntro"></div>
+<div class="f"><label id="suNetL"></label><select id="suList"></select></div>
+<div class="f" id="suOtherF" hidden><label id="suOtherL"></label><input type="text" id="suOther" autocomplete="off"></div>
+<div class="f"><label id="suPassL"></label><input type="password" id="suPass" autocomplete="new-password"></div>
+<div class="btns"><button class="btn" id="suScan"></button><button class="btn main" id="suGo"></button></div>
+<div class="note"><a href="#" id="suSkip"></a></div>
+</div>
+<div id="suMsg" hidden><div class="note big" id="suText"></div><div class="btns" id="suBtns"></div></div>
+</div></section>
 <main>
 <section class="tab" id="t0">
 <div class="card">
@@ -212,7 +228,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <section class="tab" id="t3">
 <div class="card">
 <div class="top"><span class="ic" data-i="globe"></span><div><h2>Langue · Language</h2></div></div>
-<div class="seg" id="lang"><button data-l="fr">Français</button><button data-l="en">English</button></div>
+<div class="seg" id="lang"><button data-l="de">Deutsch</button><button data-l="en">English</button><button data-l="fr">Français</button></div>
 </div>
 
 <div class="card">
@@ -262,8 +278,9 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <nav id="nav"></nav>
 <div id="toast"></div>
 <script>
-const FR=(localStorage.getItem('lang')||navigator.language||'').startsWith('fr');
-const T=FR?{eyes:'Yeux',nose:'Nez',color:'Couleur',bright:'Luminosité',blink:'Cligner',wink:"Clin d'œil",effect:'Effet',custom:'Perso',rainbow:'Arc-en-ciel',
+// DA: Sprache der App: Standard Deutsch, Englisch und Französisch wählbar (localStorage 'lang')
+const LG=['de','en','fr'].includes(localStorage.getItem('lang'))?localStorage.getItem('lang'):'de',FR=LG=='fr';
+const T_FR={eyes:'Yeux',nose:'Nez',color:'Couleur',bright:'Luminosité',blink:'Cligner',wink:"Clin d'œil",effect:'Effet',custom:'Perso',rainbow:'Arc-en-ciel',
 mood:'Caractère',styleL:'Style',stl:{'réaliste':'Réaliste',manga:'Manga',chibi:'Chibi'},who:'Créature et nom',crea:'Créature',nomL:'Nom (et WiFi)',wifi:'WiFi de la maison',
 crs:{renne:'Renne',lapin:'Lapin'},on:'Connecté',off:'Hors ligne',lit:'Allumés',unlit:'Éteints',litN:'Allumé',unlitN:'Éteint',
 tabs:['Yeux','Nez','Horaires','Réglages'],prog:"Heures d'allumage",progOn:"Allumé pendant les plages ci-dessous, éteint en dehors. Entre deux, tu peux toujours l'allumer ou l'éteindre à la main.",
@@ -271,7 +288,7 @@ nowOn:'En ce moment : dans une plage, allumé',nowOff:'En ce moment : hors plage
 by:'Créé par',mwLike:'♥ Suivre et liker sur MakerWorld',save:'Enregistrer',saved:'Enregistré',from:'Allumé de',to:'jusqu\'à',del:'Supprimer',clock:'Il est ',unknown:'Heure inconnue',
 days:['L','M','M','J','V','S','D'],ssid:'Nom du WiFi',pass:'Mot de passe',
 host:'Adresse de Home Assistant (MQTT)',user:'Utilisateur',forget:'Oublier',saveRestart:'Enregistrer',
-netNote:"Avec le WiFi de la maison : heure exacte, mises à jour et Home Assistant. Le WiFi {n} reste disponible.",
+netNote:"Avec le WiFi de la maison : heure exacte, mises à jour et Home Assistant. Le WiFi {n} s'éteint ensuite et ne revient que si le WiFi de la maison reste injoignable.",
 haNote:'Les commandes apparaissent toutes seules dans Home Assistant (intégration MQTT).',
 kept:'inchangé',netOk:'Connecté à',netNo:'Pas de WiFi maison',netTry:'Connexion à',mqttOk:'Connecté',mqttNo:'Non connecté',mqttNone:'Non configuré',
 restart:'{C} redémarre…',upd:'Mise à jour',check:'Rechercher une mise à jour',install:'Installer la version ',upload:'Installer un fichier .bin',
@@ -280,7 +297,7 @@ updating:"Mise à jour en cours, suis l'avancement sur les yeux…",done:'Mis à
 batExt:'Sur batterie externe',batHint:'Garde {c} toujours éveillé, sinon la batterie se coupe toute seule.',
 moods:{calme:'Calme',normal:'Normal',vif:'Vif'},
 cr:{renne:['le renne','Le renne'],lapin:['le lapin','Le lapin']}}
-:{eyes:'Eyes',nose:'Nose',color:'Colour',bright:'Brightness',blink:'Blink',wink:'Wink',effect:'Effect',custom:'Custom',rainbow:'Rainbow',
+,T_EN={eyes:'Eyes',nose:'Nose',color:'Colour',bright:'Brightness',blink:'Blink',wink:'Wink',effect:'Effect',custom:'Custom',rainbow:'Rainbow',
 mood:'Mood',styleL:'Style',stl:{'réaliste':'Realistic',manga:'Manga',chibi:'Chibi'},who:'Creature and name',crea:'Creature',nomL:'Name (and WiFi)',wifi:'Home WiFi',
 crs:{renne:'Reindeer',lapin:'Bunny'},on:'Connected',off:'Offline',lit:'On',unlit:'Off',litN:'On',unlitN:'Off',
 tabs:['Eyes','Nose','Schedule','Settings'],prog:'On hours',progOn:'On during the time slots below, off the rest of the time. In between, you can still switch it on or off by hand.',
@@ -288,7 +305,7 @@ nowOn:'Right now: inside a slot, on',nowOff:'Right now: outside the slots, off',
 by:'Made by',mwLike:'♥ Follow and like on MakerWorld',save:'Save',saved:'Saved',from:'On from',to:'until',del:'Remove',clock:'It is ',unknown:'Time unknown',
 days:['M','T','W','T','F','S','S'],ssid:'WiFi name',pass:'Password',
 host:'Home Assistant address (MQTT)',user:'User',forget:'Forget',saveRestart:'Save',
-netNote:'With home WiFi: exact time, updates and Home Assistant. The {n} WiFi stays available.',
+netNote:'With home WiFi: exact time, updates and Home Assistant. The {n} WiFi then switches off and only comes back if home WiFi stays unreachable.',
 haNote:'Controls show up in Home Assistant by themselves (MQTT integration).',
 kept:'unchanged',netOk:'Connected to',netNo:'No home WiFi',netTry:'Connecting to',mqttOk:'Connected',mqttNo:'Not connected',mqttNone:'Not set up',
 restart:'{C} is restarting…',upd:'Update',check:'Check for updates',install:'Install version ',upload:'Install a .bin file',
@@ -297,9 +314,30 @@ updating:'Updating, watch the progress on the eyes…',done:'Updated, restarting
 batExt:'On a power bank',batHint:'Keeps {c} awake, otherwise the power bank switches itself off.',
 moods:{calme:'Calm',normal:'Normal',vif:'Lively'},
 cr:{renne:['the reindeer','The reindeer'],lapin:['the bunny','The bunny']}};
+// DA: deutsche Texte
+const T_DE={eyes:'Augen',nose:'Nase',color:'Farbe',bright:'Helligkeit',blink:'Blinzeln',wink:'Zwinkern',effect:'Effekt',custom:'Eigene',rainbow:'Regenbogen',
+mood:'Charakter',styleL:'Stil',stl:{'réaliste':'Realistisch',manga:'Manga',chibi:'Chibi'},who:'Figur und Name',crea:'Figur',nomL:'Name (und WLAN)',wifi:'Heim-WLAN',
+crs:{renne:'Rentier',lapin:'Hase'},on:'Verbunden',off:'Offline',lit:'An',unlit:'Aus',litN:'An',unlitN:'Aus',
+tabs:['Augen','Nase','Zeitplan','Einstellungen'],prog:'Einschaltzeiten',progOn:'An während der Zeitfenster unten, sonst aus. Dazwischen kannst du jederzeit von Hand ein- oder ausschalten.',
+nowOn:'Gerade: im Zeitfenster, an',nowOff:'Gerade: außerhalb der Zeitfenster, aus',progOff:'Zeitplan aus: nur Ein- und Ausschalten von Hand.',progNone:'Noch kein Zeitfenster: füge eins hinzu.',add:'Hinzufügen',tz:'Zeitzone',
+by:'Gemacht von',mwLike:'♥ Auf MakerWorld folgen und liken',save:'Speichern',saved:'Gespeichert',from:'An ab',to:'bis',del:'Entfernen',clock:'Es ist ',unknown:'Uhrzeit unbekannt',
+days:['M','D','M','D','F','S','S'],ssid:'WLAN-Name',pass:'Passwort',
+host:'Adresse von Home Assistant (MQTT)',user:'Benutzer',forget:'Vergessen',saveRestart:'Speichern',
+netNote:'Mit dem Heim-WLAN: genaue Uhrzeit, Updates und Home Assistant. Der Hotspot {n} geht danach aus und kommt nur zurück, wenn das WLAN länger nicht erreichbar ist.',
+haNote:'Die Steuerungen erscheinen von selbst in Home Assistant (MQTT-Integration).',
+kept:'unverändert',netOk:'Verbunden mit',netNo:'Kein Heim-WLAN',netTry:'Verbinde mit',mqttOk:'Verbunden',mqttNo:'Nicht verbunden',mqttNone:'Nicht eingerichtet',
+restart:'{C} startet neu…',upd:'Update',check:'Nach Updates suchen',install:'Version installieren: ',upload:'.bin-Datei installieren',
+uptodate:'Aktuell',avail:'Neue Version',needNet:'Für Updates wird das Heim-WLAN gebraucht.',
+updating:'Update läuft, den Fortschritt zeigen die Augen…',done:'Aktualisiert, Neustart…',fail:'Fehler: ',
+batExt:'An einer Powerbank',batHint:'Hält {c} immer wach, sonst schaltet sich die Powerbank von selbst ab.',
+moods:{calme:'Ruhig',normal:'Normal',vif:'Lebhaft'},
+cr:{renne:['das Rentier','Das Rentier'],lapin:['der Hase','Der Hase']}};
+const T={de:T_DE,en:T_EN,fr:T_FR}[LG];
 const EN={brun:'brown',noisette:'hazel',vert:'green',bleu:'blue',gris:'grey',violet:'violet',rose:'pink',or:'gold',personnalisée:'custom',
 fixe:'steady',pulsation:'pulse',clignote:'blink',scintille:'flicker','arc-en-ciel':'rainbow'};
-const nm=s=>FR?s:(EN[s]||s),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const DE={brun:'braun',noisette:'haselnuss',vert:'grün',bleu:'blau',gris:'grau',violet:'violett',rose:'rosa',or:'gold',personnalisée:'eigene',
+fixe:'fest',pulsation:'pulsieren',clignote:'blinken',scintille:'flackern','arc-en-ciel':'Regenbogen'};   // DA
+const nm=s=>FR?s:((LG=='de'?DE:EN)[s]||s),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // icônes (traits 24 x 24)
 const IC={eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 nose:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
@@ -328,7 +366,7 @@ const TZ=[['Europe (Paris, Bruxelles, Berlin…)','CET-1CEST,M3.5.0,M10.5.0/3'],
 ['Nouvelle-Calédonie','<+11>-11'],['Polynésie (Tahiti)','<-10>10'],['UTC','UTC0']];
 const $=id=>document.getElementById(id);
 let S=null,busy=0,PL=null,plDirty=false,CR=['',''],arcT=null;const K={},slide={},tmr={};
-const CRX=FR?['la créature','La créature']:['the creature','The creature'];
+const CRX={de:['die Figur','Die Figur'],en:['the creature','The creature'],fr:['la créature','La créature']}[LG];   // DA
 const tx=s=>s.replace('{c}',CR[0]).replace('{C}',CR[1]).replace('{n}',S?S.nom:'');
 const hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
 const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
@@ -342,9 +380,9 @@ let toastT;function toast(m,bad){const t=$('toast');t.textContent=m;t.className=
 function haptic(){if(navigator.vibrate)navigator.vibrate(8)}
 async function post(p,o){busy++;haptic();try{const r=await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:o?JSON.stringify(o):''});
 if(r.status==200&&(r.headers.get('Content-Type')||'').includes('json')){S=await r.json();draw()}}catch(e){toast(T.off,1)}busy--}
-function syncLang(){const l=FR?'fr':'en';if(S.langue!==l){S.langue=l;fetch('/langue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({l})}).catch(()=>{})}}
-async function load(){if(busy)return;try{const r=await fetch('/etat',{cache:'no-store'});S=await r.json();document.body.classList.remove('wait','offline');draw();syncClock();syncLang()}
-catch(e){document.body.classList.add('offline');$('status').innerHTML=`<span class="dot bad"></span>${T.off}`}}
+function syncLang(){const l=LG;if(S.langue!==l){S.langue=l;fetch('/langue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({l})}).catch(()=>{})}}
+async function load(){if(busy)return;try{const r=await fetch('/etat',{cache:'no-store'});S=await r.json();document.body.classList.remove('wait','offline');draw();syncClock();syncLang();daSetup()}
+catch(e){document.body.classList.add('offline');$('status').innerHTML=`<span class="dot bad"></span>${T.off}`;daSetup(1)}}   // DA: daSetup
 let synced=false;
 function syncClock(){if(synced)return;synced=true;const now=Math.floor(Date.now()/1000);
 if(!S.prog.heure||Math.abs(S.prog.heure-now)>90)post('/heure',{t:now})}
@@ -439,7 +477,7 @@ drawProg();drawNet();drawUpd();$('foot').textContent=`GlowEyes ${S.version} · $
 function drawProg(){const p=S.prog;$('progOn').checked=p.actif;
 $('progNow').textContent=!p.actif?T.progOff:!p.plages.length?T.progNone:p.voulu==1?'● '+T.nowOn:p.voulu==0?'○ '+T.nowOff:'';
 const d=p.heure?new Date(p.heure*1000):null;
-$('clock').textContent=d?T.clock+d.toLocaleString(FR?'fr-FR':'en-GB',{weekday:'long',hour:'2-digit',minute:'2-digit'}):T.unknown;
+$('clock').textContent=d?T.clock+d.toLocaleString({de:'de-DE',en:'en-GB',fr:'fr-FR'}[LG],{weekday:'long',hour:'2-digit',minute:'2-digit'}):T.unknown;
 if(!plDirty&&K.p!==(K.p=JSON.stringify(p.plages)+p.tz)){PL=p.plages.map(o=>({...o}));renderPL();$('tz').value=p.tz;
 if(![...$('tz').options].some(o=>o.value==p.tz)){const o=el('option','',p.tz);o.value=p.tz;$('tz').appendChild(o);$('tz').value=p.tz}}}
 function renderPL(){const box=$('plages');box.innerHTML='';PL.forEach((p,i)=>{const w=el('div','pl'),dy=el('div','days');
@@ -470,7 +508,7 @@ $('eyesOn').onchange=e=>post('/yeux',{state:e.target.checked?'ON':'OFF'});
 $('noseOn').onchange=e=>post('/nez',{state:e.target.checked?'ON':'OFF'});
 $('blink').onclick=()=>{post('/cligner');const g=$('logo');g.classList.remove('blink');void g.offsetWidth;g.classList.add('blink')};$('wink').onclick=()=>post('/clin');
 $('progOn').onchange=e=>post('/prog',{actif:e.target.checked});
-document.querySelectorAll('#lang button').forEach(b=>{b.classList.toggle('on',(b.dataset.l=='fr')==FR);b.onclick=()=>{localStorage.setItem('lang',b.dataset.l);location.reload()}});
+document.querySelectorAll('#lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l==LG);b.onclick=()=>{localStorage.setItem('lang',b.dataset.l);location.reload()}});
 $('plAdd').onclick=()=>{if(PL.length<(S.prog.max||4)){PL.push({j:127,d:16*60,f:23*60});plDirty=true;renderPL()}};
 $('progSave').onclick=async()=>{plDirty=false;K.p=null;await post('/prog',{actif:$('progOn').checked||PL.length>0,tz:$('tz').value,plages:PL});toast('✓ '+T.saved)};
 $('tz').onchange=async()=>{await post('/prog',{tz:$('tz').value});toast('✓ '+T.saved)};
@@ -478,7 +516,7 @@ $('scan').onclick=async()=>{$('scan').disabled=true;try{const l=await(await fetc
 l.forEach(s=>{const o=document.createElement('option');o.value=s;d.appendChild(o)});$('ssid').focus()}catch(e){}$('scan').disabled=false};
 async function saveNet(o){busy++;try{await fetch('/reseau',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});toast(tx(T.restart));
 document.body.classList.add('wait');setTimeout(()=>{busy=0;location.reload()},9000)}catch(e){busy--;toast(T.off,1)}}
-$('netSave').onclick=()=>saveNet({ssid:$('ssid').value.trim(),mdp:$('wpass').value});
+$('netSave').onclick=()=>{const s=$('ssid').value.trim();if(s)suStart(s,$('wpass').value);else saveNet({ssid:''})};   // DA: mit Ergebnisanzeige
 $('mqSave').onclick=()=>saveNet({hote:$('mhost').value.trim(),port:+$('mport').value||1883,util:$('muser').value.trim(),mqmdp:$('mpass').value});
 $('whoSave').onclick=()=>{const n=$('nomIn').value.trim();if(n)saveNet({nom:n,creature:+$('crea').value})};
 $('netForget').onclick=()=>saveNet({ssid:''});
@@ -490,5 +528,63 @@ const x=new XMLHttpRequest(),bar=$('bar');bar.style.display='block';bar.classLis
 x.upload.onprogress=p=>bar.firstChild.style.width=(100*p.loaded/p.total)+'%';
 x.onload=()=>{if(x.responseText=='OK'){toast(T.done);setTimeout(()=>location.reload(),9000)}else{busy--;toast(T.fail+x.responseText,1)}};
 x.onerror=()=>{busy--;toast(T.fail+T.off,1)};x.open('POST','/maj');x.send(fd)};
+// DA: Einrichtung des Heim-WLANs über den Hotspot (da_wlan.h). Ablauf: WLAN wählen → /reseau → Neustart →
+// Ergebnis aus /etat → da.sta (ok | mdp | reseau | echec | connexion). Der Wartezustand übersteht ein Neuladen (sessionStorage).
+const DT={
+de:{t:'WLAN einrichten',intro:'Wähle dein WLAN und gib das Passwort ein. {n} verbindet sich dann selbst. Der eigene Hotspot wird danach nur noch eingeschaltet, wenn dein WLAN länger nicht erreichbar ist.',
+net:'WLAN (nur 2,4 GHz)',other:'Anderes (verstecktes) WLAN…',otherL:'WLAN-Name',pass:'Passwort',scan:'Neu suchen',go:'Verbinden',scanning:'Suche WLANs…',none:'Keine WLANs gefunden',
+skip:'Ohne WLAN weiter (später unter Einstellungen)',wait:'Die Figur startet neu und verbindet sich mit <b>{s}</b>…<br><br>Bricht die Verbindung zum Handy ab, verbinde dich wieder mit dem WLAN <b>{n}</b> und öffne <b>http://192.168.4.1</b>.',
+ok:'Verbunden mit <b>{s}</b>.<br><br>Im Heim-WLAN erreichst du die App unter<br><b>http://{h}.local</b> oder <b>http://{ip}</b>',
+paOff:'<br><br>Der Hotspot {n} schaltet sich in etwa {x} Sekunden ab. Verbinde dein Handy dann wieder mit deinem WLAN.',paGone:'<br><br>Der Hotspot {n} ist aus. Verbinde dein Handy wieder mit deinem WLAN.',
+mdp:'Das Passwort für <b>{s}</b> ist falsch.',reseau:'Das WLAN <b>{s}</b> wurde nicht gefunden. Ist es in Reichweite und ein 2,4-GHz-Netz?',
+echec:'Die Verbindung zu <b>{s}</b> ist fehlgeschlagen (Code {k}).',timeout:'<b>{s}</b> antwortet nicht.',retry:'Nochmal versuchen',app:'Weiter zur App'},
+en:{t:'Set up WiFi',intro:'Pick your WiFi and enter its password. {n} then connects by itself. After that, its own hotspot only switches on if your WiFi stays unreachable.',
+net:'WiFi (2.4 GHz only)',other:'Other (hidden) WiFi…',otherL:'WiFi name',pass:'Password',scan:'Search again',go:'Connect',scanning:'Searching for WiFi…',none:'No WiFi found',
+skip:'Continue without WiFi (later in Settings)',wait:'The figure is restarting and connecting to <b>{s}</b>…<br><br>If your phone loses the connection, join the <b>{n}</b> WiFi again and open <b>http://192.168.4.1</b>.',
+ok:'Connected to <b>{s}</b>.<br><br>On your home WiFi, the app is at<br><b>http://{h}.local</b> or <b>http://{ip}</b>',
+paOff:'<br><br>The {n} hotspot switches off in about {x} seconds. Then reconnect your phone to your WiFi.',paGone:'<br><br>The {n} hotspot is off. Reconnect your phone to your WiFi.',
+mdp:'The password for <b>{s}</b> is wrong.',reseau:'The WiFi <b>{s}</b> was not found. Is it in range and a 2.4 GHz network?',
+echec:'Connecting to <b>{s}</b> failed (code {k}).',timeout:'<b>{s}</b> does not answer.',retry:'Try again',app:'Go to the app'},
+fr:{t:'Configurer le WiFi',intro:'Choisis ton WiFi et entre son mot de passe. {n} s\'y connecte tout seul. Ensuite, son propre WiFi ne s\'allume plus que si ton WiFi reste injoignable.',
+net:'WiFi (2,4 GHz seulement)',other:'Autre WiFi (masqué)…',otherL:'Nom du WiFi',pass:'Mot de passe',scan:'Rechercher',go:'Se connecter',scanning:'Recherche des WiFi…',none:'Aucun WiFi trouvé',
+skip:'Continuer sans WiFi (plus tard dans Réglages)',wait:'La figurine redémarre et se connecte à <b>{s}</b>…<br><br>Si le téléphone perd la connexion, reconnecte-toi au WiFi <b>{n}</b> et ouvre <b>http://192.168.4.1</b>.',
+ok:'Connecté à <b>{s}</b>.<br><br>Sur le WiFi de la maison, l\'appli est sur<br><b>http://{h}.local</b> ou <b>http://{ip}</b>',
+paOff:'<br><br>Le WiFi {n} s\'éteint dans {x} secondes environ. Reconnecte alors ton téléphone à ton WiFi.',paGone:'<br><br>Le WiFi {n} est éteint. Reconnecte ton téléphone à ton WiFi.',
+mdp:'Le mot de passe de <b>{s}</b> est faux.',reseau:'Le WiFi <b>{s}</b> est introuvable. Est-il à portée et en 2,4 GHz ?',
+echec:'La connexion à <b>{s}</b> a échoué (code {k}).',timeout:'<b>{s}</b> ne répond pas.',retry:'Réessayer',app:'Aller à l\'appli'}}[LG];
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt=(k,o={})=>tx(DT[k]).replace(/\{(\w)\}|\{(ip|x)\}/g,(m,a,b)=>{const v=o[a||b];return v==null?m:esc(v)});
+let SU=JSON.parse(sessionStorage.getItem('da_su')||'null');            // {s: WLAN, t: Startzeit} während auf das Ergebnis gewartet wird
+$('suT').textContent=DT.t;$('suNetL').textContent=DT.net;$('suOtherL').textContent=DT.otherL;$('suPassL').textContent=DT.pass;
+$('suScan').textContent=DT.scan;$('suGo').textContent=DT.go;$('suSkip').textContent=DT.skip;
+const suOn=on=>document.body.classList.toggle('setup',on);
+function suMsg(h,b){$('suForm').hidden=true;$('suMsg').hidden=false;$('suText').innerHTML=h;const x=$('suBtns');x.innerHTML='';
+(b||[]).forEach(([l,f,m])=>{const e=el('button','btn'+(m?' main':''),l);e.onclick=f;x.appendChild(e)})}
+async function suScan(sel){const l=$('suList');l.innerHTML='';l.appendChild(el('option','',DT.scanning));$('suScan').disabled=true;let n=[];
+try{n=await(await fetch('/scan')).json()}catch(e){}l.innerHTML='';
+if(!n.length)l.appendChild(el('option','',DT.none)).value='';
+n.forEach(s=>{const o=el('option','',s);o.value=s;l.appendChild(o)});const o=el('option','',DT.other);o.value='\u0000';l.appendChild(o);
+if(sel&&!n.includes(sel)){l.value='\u0000';$('suOther').value=sel}else if(sel)l.value=sel;$('suOtherF').hidden=l.value!='\u0000';$('suScan').disabled=false}
+function suForm(sel){$('suForm').hidden=false;$('suMsg').hidden=true;$('suIntro').textContent=tx(DT.intro);$('suPass').value='';suScan(sel)}
+function suStart(s,p){SU={s,t:Date.now()};sessionStorage.setItem('da_su',JSON.stringify(SU));suOn(true);suMsg(dt('wait',{s}));busy++;
+fetch('/reseau',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ssid:s,mdp:p})}).catch(()=>{}).finally(()=>setTimeout(()=>busy--,3000))}
+function suEnd(){SU=null;sessionStorage.removeItem('da_su');suOn(false)}
+function suRetry(){const s=SU&&SU.s;SU=null;sessionStorage.removeItem('da_su');suForm(s)}
+function daSetup(off){
+if(SU){suOn(true);const s=SU.s,a=Date.now()-SU.t;
+if(off||!S||!S.da||S.reseau.ssid!==s||a<6000){                      // Neustart läuft noch (oder Gerät nicht erreichbar)
+if(a>120000)suMsg(dt('timeout',{s}),[[DT.retry,suRetry,1],[DT.app,suEnd]]);else suMsg(dt('wait',{s}));return}
+const d=S.da,r=S.reseau;
+if(d.sta=='ok'){suMsg(dt('ok',{s,h:S.hote_local,ip:r.ip})+(d.pa?(d.pa_arret_s>=0?dt('paOff',{x:d.pa_arret_s}):''):dt('paGone')),[[DT.app,suEnd,1]]);return}
+const err=d.sta=='mdp'||d.sta=='reseau'?dt(d.sta,{s}):d.sta=='echec'?dt('echec',{s,k:d.raison}):a>90000?dt('timeout',{s}):'';
+if(err){suMsg(err,[[DT.retry,suRetry,1],[DT.app,suEnd]]);return}
+suMsg(dt('wait',{s}));return}
+if(off||!S)return;
+const need=!S.reseau.ssid&&!localStorage.getItem('da_skip'),on=document.body.classList.contains('setup');
+if(need&&!on){suOn(true);suForm()}else if(!need&&on)suOn(false)}
+$('suList').onchange=()=>{$('suOtherF').hidden=$('suList').value!='\u0000'};
+$('suScan').onclick=()=>suScan($('suList').value);
+$('suGo').onclick=()=>{const v=$('suList').value,s=(v=='\u0000'?$('suOther').value:v).trim();if(!s){toast(DT.none,1);return}suStart(s,$('suPass').value)};
+$('suSkip').onclick=e=>{e.preventDefault();localStorage.setItem('da_skip','1');suOn(false)};
 load();setInterval(load,5000);
 </script></body></html>)=====";

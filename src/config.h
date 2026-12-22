@@ -88,7 +88,7 @@
 #define PA_NOM          "GlowEyes"   // nom au premier démarrage (WiFi du point d'accès, titre de l'appli) ; se change dans l'appli
 #define CREATURE        0            // créature au premier démarrage : 0 renne, 1 lapin ; se change dans l'appli
 #define CREATURES_APPLI 1            // créatures proposées dans l'appli (les premières de la liste) ; le choix est masqué s'il n'y en a qu'une
-#define PA_MDP          "gloweyes"   // 8 caractères minimum ; "" = WiFi ouvert (déconseillé : n'importe quel voisin pilote le renne)
+#define PA_MDP          "gloweyes"   // DA: nicht mehr benutzt, Passwort pro Gerät (src/da_wlan.h) ; 8 caractères minimum ; "" = WiFi ouvert (déconseillé : n'importe quel voisin pilote le renne)
 #define BATTERIE_EXTERNE 1          // 1 = alimenté par une batterie externe USB (power bank) : réglable aussi dans l'appli
                                      // jamais de veille profonde ni de point d'accès coupé, sinon la batterie se coupe (courant trop faible)
 #define PA_DUREE_MIN    20           // coupé après 20 min sans téléphone connecté (≈ 80 mA économisés) ; 0 = toujours allumé

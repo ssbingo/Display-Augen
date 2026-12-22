@@ -29,7 +29,7 @@ bool paMiseAJour() { return majEnCours; }
 static void envoyerEtat() {
   JsonDocument d;
   d["nom"] = nomAppareil(); d["creature"] = CREATURES[PR.creature].nom; d["hote_local"] = nomReseau();
-  d["langue"] = langue == 1 ? "fr" : langue == 2 ? "en" : "";
+  d["langue"] = langue == 1 ? "fr" : langue == 2 ? "en" : langue == 3 ? "de" : "";   // DA: de
   JsonArray st = d["styles"].to<JsonArray>(); for (int i = 0; i < NB_STYLES; i++) st.add(STYLES[i]);
   JsonArray cr = d["creatures"].to<JsonArray>(); for (int i = 0; i < NB_CREATURES; i++) if (i < CREATURES_APPLI || i == PR.creature) cr.add(CREATURES[i].nom); d["version"] = VERSION_RENNE; d["credit"] = CREDIT_LIGNE; d["carte"] = CARTE_NOM; d["depot"] = DEPOT_GITHUB;
   remplirYeux(d["yeux"].to<JsonObject>());
@@ -48,6 +48,7 @@ static void envoyerEtat() {
   if (PIN_VBAT >= 0) d["batterie"] = vbat_mV();
   d["ips"] = roundf(imagesParSeconde * 10) / 10; d["memoire"] = ESP.getFreeHeap(); d["bloc"] = heap_caps_get_largest_free_block(MALLOC_CAP_8BIT);   // diagnostic : RAM libre
   d["pa_min"] = batterieExterne() ? 0 : PA_DUREE_MIN; d["pa"] = paOn;
+  daRemplirEtat(d["da"].to<JsonObject>());                            // DA: Status der WLAN-Einrichtung
   String out; serializeJson(d, out);
   srv.sendHeader("Cache-Control", "no-store");
   srv.send(200, "application/json", out);
@@ -96,9 +97,9 @@ static void demarrerServeur() {
   srv.on("/anim", HTTP_POST, [] { commande(commandeAnim); });
   srv.on("/prog", HTTP_POST, [] { commande(commandeProg); });
   srv.on("/heure", HTTP_POST, [] { JsonDocument d; if (!lire(d)) return; reglerHeure((time_t)d["t"].as<uint32_t>()); envoyerEtat(); });
-  srv.on("/langue", HTTP_POST, [] {                                   // {"l": "fr" | "en"} : langue du téléphone, pour l'écran de test
+  srv.on("/langue", HTTP_POST, [] {                                   // {"l": "fr" | "en" | "de"} : langue du téléphone, pour l'écran de test
     JsonDocument d; if (!lire(d)) return;
-    const char* l = d["l"] | ""; const uint8_t v = !strcmp(l, "fr") ? 1 : !strcmp(l, "en") ? 2 : 0;
+    const char* l = d["l"] | ""; const uint8_t v = !strcmp(l, "fr") ? 1 : !strcmp(l, "en") ? 2 : !strcmp(l, "de") ? 3 : 0;   // DA: de
     if (v && v != langue) { langue = v; prefs.putUChar("langue", v); }
     srv.send(204);
   });
@@ -136,7 +137,7 @@ static void demarrerServeur() {
 
 void paDemarrer() {
 #if PA_ACTIF
-  WiFi.softAP(nomAppareil(), strlen(PA_MDP) >= 8 ? PA_MDP : nullptr, 6, 0, 4);
+  WiFi.softAP(nomAppareil(), daMotDePassePA(), 6, 0, 4);              // DA: Passwort pro Gerät statt PA_MDP (da_wlan.h)
   delay(100);
 #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 4, 2)
   WiFi.AP.enableDhcpCaptivePortal();                                 // option DHCP 114 : le téléphone ouvre la page dès la connexion

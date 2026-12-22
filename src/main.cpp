@@ -65,7 +65,7 @@ static const Caractere CARACTERES[] = {{"calme", 55, 75, 60}, {"normal", 100, 10
 static const int NB_CARACTERES = 3;
 static const char* const STYLES[] = {"réaliste", "manga", "chibi"};
 static const int NB_STYLES = 3;
-uint8_t langue = 0;                                    // langue de l'écran de test : 0 inconnue, 1 fr, 2 en (donnée par l'appli)
+uint8_t langue = 0;                                    // langue de l'écran de test : 0 inconnue, 1 fr, 2 en (donnée par l'appli), 3 de (DA)
 struct { uint8_t caractere = CARACTERE; uint8_t vivacite = 100, amplitude = 100, clignement = 100; uint8_t style = STYLE_YEUX; } A;
 #pragma GCC push_options
 #pragma GCC optimize("O3")   // rendu des yeux : -O3 (le reste du firmware est en -O2 pour la place)
@@ -476,12 +476,13 @@ void sauver() {
 #include "programme.h"     // plages horaires
 #include "reseau.h"        // WiFi maison, MQTT, NTP
 #include "maj.h"           // mise à jour en ligne (GitHub)
+#include "da_wlan.h"       // DA: Einrichtung über Hotspot, Hotspot nur als Notfall, Zugangsdaten auf den Augen
 #include "web.h"           // point d'accès GlowEyes + appli web
 
 void charger() {
   prefs.begin("renne", false);
   reseauCharger(); programmeCharger();
-  langue = prefs.getUChar("langue", 0) % 3;
+  langue = prefs.getUChar("langue", 0) % 4;                         // DA: 3 = de
   choisirCaractere(prefs.getUChar("carac", CARACTERE)); A.style = prefs.getUChar("style", STYLE_YEUX) % NB_STYLES;
   if (!prefs.isKey("teinte")) return;                                  // premier démarrage : valeurs de config.h
   teinteIdx = prefs.getChar("teinte", TEINTE_YEUX); prefs.getBytes("perso", teintePerso, 3);
@@ -529,7 +530,7 @@ void ecranTest() {
       img.pushSprite(k == 0 ? (LGFX_Device*)&ecranG : (LGFX_Device*)&ecranD, 0, oy);
     }
   delay(LOGO_S * 1000);
-  static const char* const LETTRES[3][2] = {{"G/L", "D/R"}, {"G", "D"}, {"L", "R"}};   // langue inconnue : les deux
+  static const char* const LETTRES[4][2] = {{"G/L", "D/R"}, {"G", "D"}, {"L", "R"}, {"L", "R"}};   // langue inconnue : les deux ; DA: de = L / R
   for (int k = 0; k < 2; k++) {
     for (int oy = 0; oy < 240; oy += BANDE) {
       img.fillScreen(TFT_BLACK);
@@ -582,6 +583,7 @@ void loop() {
   static uint32_t dernier = 0, controleBatt = 0;
   reseauBoucle();
   paBoucle();
+  daWlanBoucle();                                                      // DA: Hotspot an/aus je nach Heim-WLAN
   majBoucle();
   if (paMiseAJour()) return;                                           // firmware en cours de réception : on ne dessine plus
   uint32_t t = millis();
@@ -615,6 +617,7 @@ void loop() {
     if (mV < VBAT_COUPURE_MV) { Serial.println("batterie basse"); dormir(false); }
   }
   majNez(t, !E.endormi);
+  if (daEcranAcces()) return;                                          // DA: Augen zeigen die Hotspot-Zugangsdaten
   if (!yeuxVisibles()) return;
   majArcEnCiel(t);
   majRegard2(t / 1000.f);

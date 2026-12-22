@@ -9,5 +9,5 @@
 // Eigene Versionsnummer <Original>-da.<n>. Der Release-Workflow setzt sie aus dem Git-Tag
 // (v1.9-da.1 -> "1.9-da.1"); dieser Wert gilt nur für lokale Builds.
 #ifndef VERSION_RENNE
-#define VERSION_RENNE   "1.9-da.1"
+#define VERSION_RENNE   "1.9-da.2"
 #endif

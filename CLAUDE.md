@@ -52,6 +52,23 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 - Neue persistente Einstellungen in NVS (`prefs`, Namespace `renne`); Schlüssel ≤ 15 Zeichen, Präfix `da_`.
 - `src/secrets.h` (WLAN/MQTT) wird nie committet.
 
+## Sprache und Texte
+
+- Die Web-App ist **standardmäßig Deutsch**; Englisch und Französisch sind über die Sprachwahl wählbar
+  (`localStorage 'lang'`, Wörterbücher `T_DE`/`T_EN`/`T_FR` in `src/page_web.h`). Die Handysprache entscheidet nicht.
+- Jeder neue Text in App oder auf den Displays kommt in **allen drei Sprachen** (de, en, fr); die Schlüsselmengen der
+  Wörterbücher müssen gleich bleiben.
+- Gerätesprache `langue`: 0 unbekannt, 1 fr, 2 en, 3 de (für Testbild und Texte auf den Augen).
+- Die Augen kommen in **alle möglichen Figuren**, nicht nur ins Rentier: neue Texte neutral formulieren (Gerätename oder
+  „die Figur / the figure / la figurine“), im Deutschen „Figur“ statt „Kreatur“. Die Rentier-/Hasen-Profile des Originals
+  sind nur Beispiele.
+
+## WLAN-Einrichtung (src/da_wlan.h)
+
+- Erste Einrichtung über den eigenen Hotspot; Passwort pro Gerät, zufällig erzeugt, im NVS (`da_pa_mdp`), auf den Augen
+  mit QR-Code angezeigt. Nie aus MAC/Chip-ID ableiten (MAC wird offen gesendet).
+- Heim-WLAN verbunden → Hotspot aus; Heim-WLAN 5 min weg → Hotspot als Notfall wieder an.
+
 ## Updates und Upstream
 
 - **Online-Update** kommt aus dem eigenen Repo `ssbingo/Display-Augen` (öffentlich, sonst kann das Gerät die Releases
