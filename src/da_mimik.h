@@ -41,6 +41,10 @@ static struct {
 static bool daBrauenAn() { return daFig.brauen; }
 static float daAlea(float a, float b) { return a + (b - a) * (esp_random() / 4294967295.f); }
 
+// Lid-Anteil der Ausdrücke je Stil: das realistische Lid sitzt in Ruhe tiefer und bewegt sich pro Einheit
+// stärker (284 statt 200 px), ohne Ausgleich wäre "verträumt" dort fast geschlossen statt halb.
+static inline float daLidFacteur() { return A.style > 0 ? 1.f : 0.55f; }
+
 // Pro Bild in loop(): Ausdruck wählen und weich überblenden; Rückgabe: Ruhestellung des Oberlids für majPaupieres
 float daMimik(uint32_t t, float repos) {
   DM.repos = repos;
@@ -58,13 +62,13 @@ float daMimik(uint32_t t, float repos) {
     c.pente += (z.pente - c.pente) * 0.08f; c.lid += (z.lid - c.lid) * 0.06f;
   }
   const float lid0 = A.style > 0 ? 0.14f : 0.26f;                        // Platz für die Braue über dem Auge
-  return constrain(max(repos, lid0 + (DM.cur[0].lid + DM.cur[1].lid) / 2), 0.f, 0.95f);
+  return constrain(max(repos, lid0 + daLidFacteur() * (DM.cur[0].lid + DM.cur[1].lid) / 2), 0.f, 0.95f);
 }
 
 // Zusätzliches Oberlid für ein einzelnes Auge (skeptisch: ein Auge enger), nur bei getrennten Bildern
 float daHaut(int oeil, float haut) {
   if (!daBrauenAn()) return haut;
-  const float d = DM.cur[oeil].lid - (DM.cur[0].lid + DM.cur[1].lid) / 2;
+  const float d = daLidFacteur() * (DM.cur[oeil].lid - (DM.cur[0].lid + DM.cur[1].lid) / 2);
   return constrain(haut + d * (1 - haut), 0.f, 1.f);
 }
 
