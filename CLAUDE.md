@@ -86,6 +86,16 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
   mit QR-Code angezeigt. Nie aus MAC/Chip-ID ableiten (MAC wird offen gesendet).
 - Heim-WLAN verbunden → Hotspot aus; Heim-WLAN 5 min weg → Hotspot als Notfall wieder an.
 
+## Trägerplatine (hardware/traegerplatine)
+
+- KiCad 9, 50 × 50 mm, XIAO steckbar (Seeed-Footprint `XIAO-ESP32-S3-DIP`, CC BY-SA 4.0, angepasst), alle Anschlüsse
+  JST-XH, Status-LED fest an 3,3 V. SMD-Teile (R, C, D, LED) als JLCPCB-„Basic Parts“ mit LCSC-Nummer; Stecker und
+  Buchsenleisten THT zum Handlöten. Befestigung M3 × 10 in Ruthex-Einpresshülsen, kupferfreier Ring um die Löcher.
+- Einzige Quelle ist `werkzeug/bauteile.py`; alles andere erzeugt `./bauen.sh <freerouting.jar>` neu und prüft ERC/DRC
+  mit Schaltplanabgleich. Nicht von Hand in den generierten KiCad-Dateien ändern.
+- Das Seeed-STEP-Modell hat keine Lizenzangabe und wird nicht committet (`3d/` in `.gitignore`).
+- Pinbelegung muss zu `src/config.h` (Block `CARTE_XIAO_S3`) passen.
+
 ## Updates und Upstream
 
 - **Online-Update** kommt aus dem eigenen Repo `ssbingo/Display-Augen` (öffentlich, sonst kann das Gerät die Releases

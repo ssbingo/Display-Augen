@@ -20,6 +20,9 @@
 > Optional eyebrows with changing expressions and blinking on larger gaze changes (switch "Eyebrows" in the app or in
 > Home Assistant).
 >
+> **Carrier PCB:** a 50 × 50 mm KiCad board for the XIAO ESP32-S3 with JST-XH connectors for both displays,
+> power, nose, PIR and battery is in `hardware/traegerplatine/` (German documentation, JLCPCB-ready).
+>
 > Changes in this fork are marked `// DA:` in the original files or live in `src/da_*` files.
 > Releases of this repository contain only this modified firmware. The original description follows.
 

@@ -1,0 +1,9 @@
+3d/
+werkzeug/*.original.kicad_mod
+werkzeug/__pycache__/
+*-backups/
+*.kicad_prl
+fp-info-cache
+_autosave-*
+*.lck
+bau/

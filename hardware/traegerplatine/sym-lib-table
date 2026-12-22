@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "da_traeger")(type "KiCad")(uri "${KIPRJMOD}/bibliothek/da_traeger.kicad_sym")(options "")(descr "Display-Augen Trägerplatine"))
+)
