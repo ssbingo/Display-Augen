@@ -47,6 +47,8 @@ Die Platine hält die Standardregeln von JLCPCB ein: Leiterbahnen ≥ 0,3 mm, Ab
 Bestückt werden 11 Teile (9 Zeilen in der Stückliste): R1–R4, C1–C4, D1, D2 und SW1. Bis auf SW1 sind alle „Basic Parts“.
 SW1 (C&K PCM12SMTR, C221841) ist ein „Extended Part“ und kostet einmalig etwa 3 $ Rüstgebühr pro Auftrag.
 
+Zum Vergleich: `../doku/bestueckung.png` zeigt alle von JLCPCB bestückten Teile mit Lage und Polarität.
+
 In der Bestückungsvorschau prüfen:
 
 - **D1 (SS14)** und **D2 (LED)**: Kathodenstrich zeigt zur Markierung im Bestückungsdruck.
