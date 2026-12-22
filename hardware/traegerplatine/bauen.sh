@@ -37,6 +37,9 @@ for s in top bottom; do
   kicad-cli pcb render --side $s --width 1400 --height 1400 --quality high -o doku/platine_$s.png da_traeger.kicad_pcb >/dev/null
 done
 kicad-cli pcb render --side front --width 1400 --height 700 --quality high --zoom 1.8 -o doku/platine_seite.png da_traeger.kicad_pcb >/dev/null
+# 1:1-Ausdruck der Oberseite (Pads aus der Lötstoppmaske, Bestückungsdruck, Kontur) zum Gegenhalten von XIAO und Steckern vor der Bestellung
+kicad-cli pcb export pdf --layers F.Mask,F.Silkscreen,Edge.Cuts --mode-single --black-and-white --include-border-title \
+  --drill-shape-opt 2 -o doku/platine_1zu1.pdf da_traeger.kicad_pcb >/dev/null
 # Bemaßte Zeichnung der Befestigungslöcher (SVG 1:1, PNG, PDF A4 1:1) mit Chromium
 python3 werkzeug/bohrbild.py >/dev/null
 CHROM="${CHROMIUM:-chromium}"

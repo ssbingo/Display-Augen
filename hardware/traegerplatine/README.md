@@ -70,7 +70,9 @@ oder in Home Assistant eingeschaltet, Standard ist aus.
 
 ## Bestücken
 
-JLCPCB (SMD-Bestückung oben): Gerber-ZIP hochladen, „PCB Assembly“ wählen, BOM und CPL hochladen. In der
+JLCPCB (SMD-Bestückung oben): Gerber-ZIP hochladen, „PCB Assembly“ wählen, BOM und CPL hochladen. Alle
+Einstellungen stehen in [`fertigung/BESTELLEN.md`](fertigung/BESTELLEN.md), ein 1:1-Ausdruck zum Gegenhalten in
+`doku/platine_1zu1.pdf`. In der
 Bestückungsvorschau prüfen, dass der Kathodenstrich von D1 (SS14) und D2 (LED) zur Markierung im Bestückungsdruck
 zeigt. JLCPCB dreht manche Bauformen anders als KiCad. SW1 (C&K PCM12SMTR, LCSC C221841) ist kein „Basic Part“:
 JLCPCB berechnet dafür einmalig eine Rüstgebühr für „Extended Parts“. In der Vorschau prüfen, dass der Hebel zum
@@ -98,7 +100,7 @@ Hülse lang ist. Durchmesser der Bohrung für die Hülse nach Angabe von Ruthex.
 ## Noch nicht am echten Board geprüft
 
 - Maße des gelieferten XIAO (AliExpress) gegen die Seeed-Zeichnung: 2,54 mm Raster, 15,24 mm Reihenabstand.
-  Vor der Bestellung einen 1:1-Ausdruck der Oberseite gegen das Board halten.
+  Vor der Bestellung `doku/platine_1zu1.pdf` ohne Skalierung drucken und das Board darauflegen.
 - Pinreihenfolge der Display-Module (siehe oben).
 - Lage des 3D-Modells: per Rendering geprüft, nicht gegen echte Buchsenleisten gemessen.
 
