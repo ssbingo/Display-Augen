@@ -168,6 +168,7 @@ const char* nomAppareil() { return PR.nom.c_str(); }
 bool yeuxDeFace() { return daFig.face; }                               // DA: aus dem Figurenprofil
 static int sensD() { return yeuxDeFace() ? SENS_G : SENS_D; }          // sens de l'œil droit selon la créature
 #include "da_mimik.h"    // DA: Augenbrauen, Mimik, Blinzeln bei Blickwechseln
+#include "da_sensoren.h" // DA: Bewegungsmelder und Akkumessung in der App schaltbar
 String nomReseau() {                                                   // « Mon Renne » -> monrenne (http://monrenne.local)
   String s; for (char c : PR.nom) { if (isalnum(c)) s += (char)tolower(c); }
   return s.length() ? s : String(NOM_RESEAU);
@@ -407,6 +408,7 @@ void luminosite(uint8_t v) { ledcWrite(PIN_BL, v); }
 
 int vbat_mV() {
 #if PIN_VBAT >= 0
+  if (!daAkkuAktiv()) return 0;                                        // DA: Akkumessung in der App abgeschaltet
   uint32_t s = 0; for (int i = 0; i < 8; i++) s += analogReadMilliVolts(PIN_VBAT);
   return int(s / 8) * 2;                                               // pont diviseur par 2
 #else
@@ -481,6 +483,7 @@ void sauver() {
 #include "reseau.h"        // WiFi maison, MQTT, NTP
 #include "maj.h"           // mise à jour en ligne (GitHub)
 #include "da_figure_web.h" // DA: Befehle für das Figurenprofil (App, Home Assistant)
+#include "da_sensoren_web.h" // DA: Bewegungsmelder/Akkumessung schalten (App, Home Assistant)
 #include "da_wlan.h"       // DA: Einrichtung über Hotspot, Hotspot nur als Notfall, Zugangsdaten auf den Augen
 #include "web.h"           // point d'accès GlowEyes + appli web
 
@@ -488,6 +491,7 @@ void charger() {
   prefs.begin("renne", false);
   reseauCharger(); programmeCharger();
   daFigureCharger(prefs);                                              // DA: Figurenprofil (braucht PR.creature für die Übernahme)
+  daSensorenCharger(prefs);                                            // DA: Bewegungsmelder, Akkumessung
   langue = prefs.getUChar("langue", 0) % 4;                         // DA: 3 = de
   choisirCaractere(prefs.getUChar("carac", CARACTERE)); A.style = prefs.getUChar("style", STYLE_YEUX) % NB_STYLES;
   if (!prefs.isKey("teinte")) return;                                  // premier démarrage : valeurs de config.h
@@ -569,9 +573,7 @@ void setup() {
   if (teinteIdx >= 0) choisirTeinte(teinteIdx);
   else if (teinteIdx == TEINTE_ARC) choisirArcEnCiel();
   else choisirRGB(teintePerso[0], teintePerso[1], teintePerso[2]);
-#if PIN_PIR >= 0
-  pinMode(PIN_PIR, INPUT);
-#endif
+  daPirPin();                                                          // DA: nur wenn in der App eingeschaltet (Pulldown)
   reseauDemarrer();
   paDemarrer();
   if (E.yeuxOn) {
@@ -601,13 +603,13 @@ void loop() {
   float repos = 0;
 #if PIN_PIR >= 0
   static bool passageAvant = false;
-  bool passage = digitalRead(PIN_PIR);
+  bool passage = daPirAktiv() && digitalRead(PIN_PIR);                 // DA: Melder in der App schaltbar
   if (passage != passageAvant) { passageAvant = passage; publierPassage(passage); }
   if (passage) {
     E.dernierPassage = t;
     if (E.endormi) { E.endormi = false; if (yeuxVisibles()) ouvrirYeux(); }  // quelqu'un passe : le renne se réveille
   }
-  uint32_t calme = t - E.dernierPassage;
+  uint32_t calme = daPirAktiv() ? t - E.dernierPassage : 0;           // DA: ohne Melder kein Einschlafen
   if (calme > VEILLE_S * 1000UL - 6000) repos = min(0.6f, (calme - (VEILLE_S * 1000UL - 6000)) / 10000.f);  // s'assoupit
   if (calme > VEILLE_S * 1000UL && !E.endormi) {
     if (seul) dormir(true, programmeVoulu() == 0 ? secondesAvantAllumage() : 0);    // réveil par le détecteur
@@ -616,9 +618,9 @@ void loop() {
   }
 #endif
   if (seul && programmeVoulu() == 0 && !E.yeuxOn && !N.on)             // hors plage horaire : dort jusqu'au prochain allumage
-    dormir(PIN_PIR >= 0, secondesAvantAllumage());
+    dormir(daPirAktiv(), secondesAvantAllumage());                   // DA: Wecken durch den Melder nur, wenn er an ist
   if (E.sourire > 0) E.sourire = max(0.f, E.sourire - 0.01f);
-  if (PIN_VBAT >= 0 && t - controleBatt > 60000) {
+  if (daAkkuAktiv() && t - controleBatt > 60000) {                    // DA: Akkumessung in der App schaltbar
     controleBatt = t; int mV = vbat_mV(); publierBatterie(mV);
     if (mV < VBAT_COUPURE_MV) { Serial.println("batterie basse"); dormir(false); }
   }

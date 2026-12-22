@@ -265,6 +265,13 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <div class="note" id="batHint"></div>
 </div>
 
+<!-- DA: Bewegungsmelder und Akkumessung (da_sensoren.h), nur wenn die Platine die Pins vorsieht -->
+<div class="card" id="sensCard" style="display:none">
+<div class="top"><span class="ic" data-i="eye"></span><div><h2 id="sensT"></h2></div></div>
+<div class="top" id="pirRow" style="margin-top:6px"><div><h2 id="pirL" style="font-size:16px"></h2><small id="pirN"></small></div><label class="tog"><input type="checkbox" id="pirOn"><span></span></label></div>
+<div class="top" id="akkuRow" style="margin-top:14px"><div><h2 id="akkuL" style="font-size:16px"></h2><small id="akkuN"></small></div><label class="tog"><input type="checkbox" id="akkuOn"><span></span></label></div>
+</div>
+
 <details class="card"><summary class="top"><span class="ic" data-i="home"></span><div><h2>Home Assistant</h2><small id="haSub"></small></div><span class="chev" data-i="chev"></span></summary>
 <div class="two"><div class="f" style="flex:3"><label data-t="host"></label><input type="text" id="mhost" placeholder="192.168.1.10"></div>
 <div class="f"><label>Port</label><input type="number" id="mport"></div></div>
@@ -467,7 +474,7 @@ picker(nb,nc,!known,'glow',c=>post('/nez',{color:{r:c[0],g:c[1],b:c[2]}}))}
 for(const[id,v]of[['noseLum',n.brightness],['eyesLum',y.brightness]]){const e=$(id);if(!slide[id]){e.value=v;fill(e)}$(id+'V').textContent=Math.round(e.value/2.55)+' %'}
 const fx=$('fx');if(K.f!==(K.f=n.effect)){fx.innerHTML='';S.effets.forEach(e=>{const b=el('button','chip'+(n.effect==e?' on':''));
 b.innerHTML=`<i class="fx fx-${e}"></i>${cap(nm(e))}`;b.onclick=()=>{fx.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');post('/nez',{effect:e})};fx.appendChild(b)})}
-drawProg();drawNet();drawUpd();drawFig();/* DA: drawFig */$('foot').textContent=`GlowEyes ${S.version} · ${S.carte}`}
+drawProg();drawNet();drawUpd();drawFig();drawSens();/* DA: drawFig, drawSens */$('foot').textContent=`GlowEyes ${S.version} · ${S.carte}`}
 function drawProg(){const p=S.prog;$('progOn').checked=p.actif;
 $('progNow').textContent=!p.actif?T.progOff:!p.plages.length?T.progNone:p.voulu==1?'● '+T.nowOn:p.voulu==0?'○ '+T.nowOff:'';
 const d=p.heure?new Date(p.heure*1000):null;
@@ -547,6 +554,20 @@ b.onclick=()=>post('/figure',{face:v});sb.appendChild(b)});$('figStN').textConte
 const lb=$('figLid');if(K.fl!==(K.fl=f.paup)){lb.innerHTML='';let known=false;
 LIDS.forEach((c,i)=>{const on=same(c,lc);known=known||on;const s=tile(lb,'glow','',DF.lids[i],on,()=>post('/figure',{paup:{r:c[0],g:c[1],b:c[2]}}));s.style.background=hex(c);s.style.setProperty('--g','transparent')});
 picker(lb,lc,!known,'glow',c=>post('/figure',{paup:{r:c[0],g:c[1],b:c[2]}}))}}
+// DA: Bewegungsmelder und Akkumessung ein-/ausschalten (POST /sensoren), Status aus /etat → sensoren
+const DS={
+de:{t:'Sensoren',pir:'Bewegungsmelder',pirN:'Nur einschalten, wenn ein PIR-Sensor (z. B. AM312 oder SR602) am PIR-Anschluss steckt. Ohne Bewegung schläft {c} nach einer Weile ein und wacht bei Bewegung wieder auf.',
+akku:'Akkumessung',akkuN:'Nur einschalten, wenn ein Akku mit Spannungsteiler angeschlossen ist. Zeigt die Akkuspannung an und schaltet {c} unter 3,4 V zum Schutz des Akkus ab.'},
+en:{t:'Sensors',pir:'Motion sensor',pirN:'Only switch on if a PIR sensor (e.g. AM312 or SR602) is plugged into the PIR connector. Without motion, {c} falls asleep after a while and wakes up again on motion.',
+akku:'Battery measurement',akkuN:'Only switch on if a battery with a voltage divider is connected. Shows the battery voltage and switches {c} off below 3.4 V to protect the battery.'},
+fr:{t:'Capteurs',pir:'Détecteur de mouvement',pirN:'À activer seulement si un capteur PIR (par ex. AM312 ou SR602) est branché sur la prise PIR. Sans mouvement, {c} s\'endort au bout d\'un moment et se réveille au moindre mouvement.',
+akku:'Mesure de la batterie',akkuN:'À activer seulement si une batterie avec pont diviseur est branchée. Affiche la tension de la batterie et éteint {c} sous 3,4 V pour la protéger.'}}[LG];
+$('sensT').textContent=DS.t;$('pirL').textContent=DS.pir;$('akkuL').textContent=DS.akku;
+$('pirOn').onchange=e=>post('/sensoren',{pir:e.target.checked});
+$('akkuOn').onchange=e=>post('/sensoren',{akku:e.target.checked});
+function drawSens(){const z=S.sensoren;if(!z)return;const p=z.pir_pin>=0,a=z.akku_pin>=0;
+$('sensCard').style.display=p||a?'':'none';$('pirRow').style.display=p?'':'none';$('akkuRow').style.display=a?'':'none';
+$('pirOn').checked=!!z.pir;$('akkuOn').checked=!!z.akku;$('pirN').textContent=tx(DS.pirN);$('akkuN').textContent=tx(DS.akkuN)}
 // DA: Einrichtung des Heim-WLANs über den Hotspot (da_wlan.h). Ablauf: WLAN wählen → /reseau → Neustart →
 // Ergebnis aus /etat → da.sta (ok | mdp | reseau | echec | connexion). Der Wartezustand übersteht ein Neuladen (sessionStorage).
 const DT={

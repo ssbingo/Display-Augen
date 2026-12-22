@@ -21,7 +21,7 @@ DISPLAY = lambda cs: {'1': '+3V3', '2': 'GND', '3': 'SCK', '4': 'MOSI', '5': 'DC
 BAUTEILE = [
     ('U1', 'da_traeger:XIAO_ESP32S3', 'XIAO ESP32-S3', 'Seeed_Studio_XIAO_Series:XIAO-ESP32-S3-DIP',
      {'1': 'VBAT_ADC', '2': 'CS_L', '3': 'CS_R', '4': 'DC', '5': 'RST', '6': 'BLK', '7': 'NOSE_IO',
-      '8': 'PIR', '9': 'SCK', '10': None, '11': 'MOSI', '12': '+3V3', '13': 'GND', '14': '+5V'},
+      '8': None, '9': 'SCK', '10': 'PIR', '11': 'MOSI', '12': '+3V3', '13': 'GND', '14': '+5V'},
      (120.65, 88.9), (25.0, 11.12, 90), 'auf 2x Buchsenleiste 1x7, 2,54 mm, 8,5 mm hoch'),
     ('J1', 'Connector_Generic:Conn_01x08', 'Display L', XH % (8, 8), DISPLAY('CS_L'), (205.74, 63.5), (4.5, 21.9, -90),
      'GC9A01 linkes Auge (VCC GND SCL SDA DC CS RST BLK)'),
@@ -48,7 +48,7 @@ BAUTEILE = [
      (12.0, 45.5, 0), 'WS2812B (5 V, DIN, GND)'),
     ('R1', 'Device:R', '330', R0603, {'1': 'NOSE_IO', '2': 'NOSE_DIN'}, (180.34, 139.7), (14.5, 39.5, 0), 'Serienwiderstand Datenleitung'),
     ('J4', 'Connector_Generic:Conn_01x03', 'PIR', XH % (3, 3), {'1': '+3V3', '2': 'PIR', '3': 'GND'}, (243.84, 139.7),
-     (24.3, 45.5, 0), 'Bewegungsmelder AM312 (VCC, OUT, GND)'),
+     (24.3, 45.5, 0), 'Bewegungsmelder, z. B. AM312 oder SR602 (VCC, OUT, GND)'),
 ] + [('H%d' % (i + 1), 'Mechanical:MountingHole', 'M3', 'MountingHole:MountingHole_3.2mm_M3', {},
       (252.73 + 7.62 * i, 30.48), (x, y, 0), 'Befestigung M3') for i, (x, y) in
      enumerate([(LOCH, LOCH), (BREITE - LOCH, LOCH), (LOCH, HOEHE - LOCH), (BREITE - LOCH, HOEHE - LOCH)])]

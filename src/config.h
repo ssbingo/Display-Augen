@@ -27,8 +27,12 @@
 #define PIN_CS_D    3   // D2
 #define PIN_BL      6   // D5
 #define PIN_NEZ    43   // D6
+#ifndef PIN_PIR   // DA: Trägerplatine setzt PIR/Akku in da_config.h
 #define PIN_PIR    -1   // 44 (D7) si un AM312 est branché
+#endif
+#ifndef PIN_VBAT  // DA:
 #define PIN_VBAT   -1   // 1 (D0) si le pont 220k/220k de mesure batterie est câblé
+#endif
 #elif defined(CARTE_ESP32)             // ESP32 classique (DevKit 30/38 broches, WROOM) + module de charge TP4056
 #define CARTE_NOM  "esp32"
 #define PIN_SCLK   18

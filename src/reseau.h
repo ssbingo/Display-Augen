@@ -137,10 +137,13 @@ void publierBatterie(int mV) { if (mqtt.connected() && mV > 0) mqtt.publish((BAS
 
 void daFigureAnnoncer();                                               // DA: da_figure_web.h
 bool daFigureRecu(const String& sujet, const String& v);
+void daSensorenAnnoncer();                                             // DA: da_sensoren_web.h
+bool daSensorenRecu(const String& sujet, const String& v);
 
 static void recu(char* sujet, byte* data, unsigned int n) {
   String s(sujet), v((const char*)data, n);
   if (daFigureRecu(s, v)) return;                                      // DA: Augenstellung, Lidfarbe
+  if (daSensorenRecu(s, v)) return;                                    // DA: Bewegungsmelder, Akkumessung
   if (s.endsWith("/cligner")) { cligner(); return; }
   if (s.endsWith("/clin")) { clinDoeil(); return; }
   if (s.endsWith("/maj/installer")) { majDemander(); return; }
@@ -181,17 +184,12 @@ static void connecterMQTT() {
   { JsonDocument d; appareil(d, "Firmware", "maj");
     d["stat_t"] = BASE + "/maj"; d["cmd_t"] = BASE + "/maj/installer"; d["pl_inst"] = "install";
     d["dev_cla"] = "firmware"; d["ent_cat"] = "config"; annoncer("update", "maj", d); }
-#if PIN_PIR >= 0
-  { JsonDocument d; appareil(d, "Passage", "passage"); d["stat_t"] = BASE + "/passage"; d["dev_cla"] = "motion"; annoncer("binary_sensor", "passage", d); }
-#endif
-#if PIN_VBAT >= 0
-  { JsonDocument d; appareil(d, "Batterie", "batterie"); d["stat_t"] = BASE + "/batterie"; d["dev_cla"] = "voltage";
-    d["unit_of_meas"] = "V"; d["stat_cla"] = "measurement"; annoncer("sensor", "batterie", d); }
-#endif
+  // DA: Passage/Batterie meldet daSensorenAnnoncer() an, nur solange in der App eingeschaltet
   for (const char* t : {"/yeux/set", "/nez/set", "/cligner", "/clin", "/anim/+/set", "/prog/set", "/maj/installer"})
     mqtt.subscribe((BASE + t).c_str());
   etatYeux(); etatNez(); etatAnim(); etatProg(); etatMaj(); publierBatterie(vbat_mV());
   daFigureAnnoncer();                                                  // DA: Augenstellung, Lidfarbe
+  daSensorenAnnoncer();                                                // DA: Bewegungsmelder, Akkumessung
 }
 
 // ------------------------------------------------------------------ démarrage et boucle

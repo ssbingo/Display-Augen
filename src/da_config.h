@@ -8,6 +8,14 @@
 
 // Eigene Versionsnummer <Original>-da.<n>. Der Release-Workflow setzt sie aus dem Git-Tag
 // (v1.9-da.1 -> "1.9-da.1"); dieser Wert gilt nur für lokale Builds.
+// Trägerplatine (hardware/traegerplatine) für den XIAO ESP32-S3: Bewegungsmelder an D9 (GPIO8) – nicht an D7/GPIO44
+// wie im Original vorgeschlagen, denn GPIO44 ist kein RTC-Pin und kann den S3 nicht aus dem Tiefschlaf wecken –,
+// Akkumessung (Teiler 220k/220k) an D0 (GPIO1). Ob etwas angeschlossen ist, wird in der App eingestellt (da_sensoren.h).
+#if defined(CARTE_XIAO_S3)
+#define PIN_PIR    8
+#define PIN_VBAT   1
+#endif
+
 #ifndef VERSION_RENNE
-#define VERSION_RENNE   "1.9-da.5"
+#define VERSION_RENNE   "1.9-da.6"
 #endif
