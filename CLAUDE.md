@@ -1,0 +1,70 @@
+# Display-Augen – Regelwerk
+
+Eigene Anpassung der GlowEyes-Firmware (Upstream: <https://github.com/3DPrintMyIdea/GlowEyes>, Remote `upstream`,
+geklont bei v1.9; eigenes Repo: <https://github.com/ssbingo/Display-Augen>, Remote `origin`). Zwei animierte Augen auf runden GC9A01-Displays, gesteuert von einem ESP32.
+
+## Hardware (verbindlich)
+
+- Board: **Seeed XIAO ESP32-S3** → PlatformIO-Env **`xiao_s3`** (nie `supermini` als Default annehmen).
+- Displays: 2× IPS 1,28" GC9A01, 240×240, SPI, 8 Pins (VCC, GND, SCL, SDA, DC, CS, RST, BLK).
+- Pinbelegung steht in `src/config.h` im Block `CARTE_XIAO_S3`. Pin-Änderungen nur dort.
+- Flash-/PSRAM-Größe des AliExpress-Boards ist noch nicht verifiziert: vor Nutzung von PSRAM oder 8-MB-Partitionen prüfen.
+
+## Bauen und Flashen
+
+```bash
+pio run -e xiao_s3                 # bauen
+pio run -e xiao_s3 -t upload       # per USB-C flashen
+pio device monitor                 # serielles Log (115200)
+```
+
+Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs nur bauen, wenn der Upstream-Merge sie betrifft.
+
+## Lizenz und Credit-Sperren (nicht verhandelbar)
+
+- Ab v1.7 gilt **PolyForm Noncommercial 1.0.0**: privat/hobby frei, Verkauf von Geräten/Kits nur mit schriftlicher Erlaubnis
+  von 3DPrint My Idea. `LICENSE` und die Zeile `Required Notice:` bleiben unverändert erhalten.
+- Diese Stellen sind absichtlich build-gesperrt und werden **nicht** entfernt, umgangen oder verändert:
+  `src/credits.h` (Hash-Check), Logo-Hash in `src/main.cpp`, Footer-Check in `src/web.h` und `outils_build/page_gz.py`.
+- Eigene Hinweise (z. B. „angepasst von …“) dürfen ergänzt werden, ohne die Original-Mention zu ändern.
+- **Jede Weitergabe** (öffentliches Repo, Release, Binary, Datei an Dritte) enthält die Lizenzbedingungen oder deren URL
+  <https://polyformproject.org/licenses/noncommercial/1.0.0> **und** die Zeile `Required Notice:` wörtlich.
+  Releases: `LICENSE` als Asset und beides in den Release-Notizen (erledigt `.github/workflows/release.yml`).
+- Eigene Änderungen stehen unter derselben Lizenz; nichts davon wird unter einer freieren Lizenz (MIT o. ä.) veröffentlicht.
+- Der Hinweisblock oben im `README.md` (geänderte Fassung, keine offizielle Version, nur nicht-kommerziell) bleibt erhalten.
+- Keine kommerzielle Nutzung: kein Verkauf von Geräten, Kits, Drucken oder Firmware, keine Auftragsarbeit damit –
+  ohne schriftliche Erlaubnis von 3DPrint My Idea. Bei Zweifel nachfragen statt annehmen.
+- Das Fork darf nicht als offizielles GlowEyes auftreten (Repo-Name, Release-Titel, Beschreibung).
+- Das Rentier-Modell (O.HA 3D, MakerWorld) ist nicht Teil des Repos und wird nicht hinzugefügt.
+
+## Code-Regeln
+
+- Upstream ist französisch (yeux = Augen, nez = Nase, paupière = Lid, teinte = Farbton, plage = Zeitfenster).
+  Bestehende Bezeichner nicht umbenennen – das macht Upstream-Merges unmöglich.
+- Eigene Erweiterungen möglichst in **eigene Dateien** (Präfix `da_`, z. B. `src/da_<feature>.h`) mit kleinen Hooks
+  in `main.cpp` / `web.h` / `reseau.h`. Jede Änderung an Upstream-Dateien mit `// DA:` kommentieren.
+- Eigene Einstellungen als `#define` in `src/da_config.h`, nicht verstreut. Die Datei wird am **Anfang** von `config.h`
+  eingebunden; ein Wert, den sie überschreibt, bekommt in `config.h` ein `#ifndef … #endif` mit `// DA:`.
+- Render-Pfad (`calculerBande`, `kawaii.h`) ist performancekritisch (IRAM, Ganzzahl-Arithmetik, `-O3`):
+  dort keine Float-Rechnungen pro Pixel, kein `Serial`, keine Allokationen. FPS im seriellen Log vorher/nachher vergleichen.
+- Neue Steuerbefehle immer **beidseitig**: HTTP-Route in `web.h` und MQTT-Entität in `reseau.h`, gemeinsame Logik in einer
+  `commande…`-Funktion (Muster: `commandes.h`).
+- Neue persistente Einstellungen in NVS (`prefs`, Namespace `renne`); Schlüssel ≤ 15 Zeichen, Präfix `da_`.
+- `src/secrets.h` (WLAN/MQTT) wird nie committet.
+
+## Updates und Upstream
+
+- **Online-Update** kommt aus dem eigenen Repo `ssbingo/Display-Augen` (öffentlich, sonst kann das Gerät die Releases
+  nicht laden): `DEPOT_GITHUB` in `src/da_config.h`. Nie wieder auf Upstream zeigen lassen.
+- Eigene Versionsnummer: `<upstream>-da.<n>` (z. B. `1.9-da.1`), Default in `src/da_config.h` mitziehen.
+- Release: `git tag -a v1.9-da.<n> -m "Notizen" && git push origin v1.9-da.<n>` → `.github/workflows/release.yml` baut
+  `xiao_s3` und veröffentlicht `gloweyes.json`, `gloweyes-xiao_s3.bin`, `gloweyes-xiao_s3-complete.bin`.
+- Remotes: `origin` = eigenes Repo, `upstream` = 3DPrintMyIdea/GlowEyes.
+- Upstream-Stand holen: `git fetch upstream && git log HEAD..upstream/main --oneline`, dann gezielt mergen; Konflikte in
+  `config.h`/`main.cpp` bevorzugt durch Verschieben eigener Teile in `da_*`-Dateien lösen.
+
+## Arbeitsweise
+
+- Kommunikation mit dem Nutzer auf Deutsch; Code-Kommentare in eigenen Dateien auf Deutsch.
+- Neue Hardware-Fakten oder Entscheidungen des Nutzers ins Gedächtnis übernehmen und dieses Regelwerk aktualisieren,
+  wenn der Nutzer eine neue Regel festlegt.

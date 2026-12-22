@@ -1,5 +1,6 @@
 // Réglages du renne aux yeux animés. Tout ce qui se change sans toucher au code est ici.
 #pragma once
+#include "da_config.h"   // DA: eigene Einstellungen (Display-Augen), überschreiben die Werte unten
 
 // ---- Câblage ------------------------------------------------------------------------
 // Les deux écrans partagent SCL, SDA, DC, RST, BLK, VCC et GND ; seul CS est séparé.
@@ -98,7 +99,9 @@
 #ifndef VERSION_RENNE                // le workflow de publication la donne depuis l'étiquette Git (v1.4 -> "1.4")
 #define VERSION_RENNE   "1.9"
 #endif
+#ifndef DEPOT_GITHUB                 // DA: in da_config.h auf das eigene Repo gesetzt
 #define DEPOT_GITHUB    "3DPrintMyIdea/GlowEyes"   // mises à jour en ligne : releases de ce dépôt ("" = aucune)
+#endif
 
 // ---- Programmation horaire ----------------------------------------------------------------
 #define NB_PLAGES       6

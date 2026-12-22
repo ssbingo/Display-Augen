@@ -1,0 +1,87 @@
+# Display-Augen: Release für die Online-Updates (src/maj.h).
+# Ein Tag vX.Y-da.N (z. B. v1.9-da.1) baut die Firmware für den XIAO ESP32-S3 und veröffentlicht als Release:
+#   gloweyes.json                 {"version": "1.9-da.1", "notes": "…"}  – wird von jedem Gerät 1x täglich geprüft
+#   gloweyes-xiao_s3.bin          nur das Programm (Online-Update, Upload in der App)
+#   gloweyes-xiao_s3-complete.bin Bootloader + Partitionen + Programm, für ein neues Board an Adresse 0x0
+# Release-Notizen: Text der Tag-Nachricht (git tag -a v1.9-da.1 -m "…").
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Version aus dem Tag
+        id: v
+        run: |
+          echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+
+      - name: PlatformIO und esptool installieren
+        run: pip install platformio "esptool>=5"
+
+      - name: Firmware bauen (xiao_s3)
+        env:
+          PLATFORMIO_BUILD_FLAGS: -DVERSION_RENNE=\"${{ steps.v.outputs.version }}\"
+        run: pio run -e xiao_s3
+
+      - name: Version im Binary prüfen
+        run: |
+          grep -qa "${{ steps.v.outputs.version }}" .pio/build/xiao_s3/firmware.bin \
+            || { echo "::error::Version ${{ steps.v.outputs.version }} nicht im firmware.bin"; exit 1; }
+
+      - name: Dateien zusammenstellen
+        run: |
+          set -e
+          B=.pio/build/xiao_s3
+          mkdir -p sortie
+          cp "$B/firmware.bin" sortie/gloweyes-xiao_s3.bin
+          BOOT_APP0=$(find ~/.platformio/packages -path '*framework-arduinoespressif32*' -name boot_app0.bin | head -1)
+          test -n "$BOOT_APP0"
+          esptool --chip esp32s3 merge-bin -o sortie/gloweyes-xiao_s3-complete.bin \
+            0x0 "$B/bootloader.bin" 0x8000 "$B/partitions.bin" 0xe000 "$BOOT_APP0" 0x10000 "$B/firmware.bin"
+          NOTES=$(git tag -l --format='%(contents)' "${{ steps.v.outputs.tag }}")
+          [ -n "$NOTES" ] || NOTES="Display-Augen ${{ steps.v.outputs.version }}"
+          jq -n --arg v "${{ steps.v.outputs.version }}" --arg n "$NOTES" '{version: $v, notes: $n}' > sortie/gloweyes.json
+          cat sortie/gloweyes.json
+          # Lizenz (PolyForm Noncommercial 1.0.0, Abschnitt „Notices“): jeder, der eine Kopie bekommt, erhält die
+          # Lizenzbedingungen und die Zeilen „Required Notice:“ – in den Release-Notizen und als Datei LICENSE.
+          cp LICENSE sortie/LICENSE
+          {
+            echo "$NOTES"
+            echo
+            echo "---"
+            echo "Modified version of GlowEyes by 3DPrint My Idea (https://github.com/3DPrintMyIdea/GlowEyes), not an official release."
+            echo "Licensed under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0 (see LICENSE)."
+            echo "Selling devices, kits or prints that include it requires written permission from 3DPrint My Idea."
+            echo
+            grep '^Required Notice:' LICENSE
+          } > sortie/notes.txt
+          grep -q '^Required Notice:' sortie/notes.txt
+
+      - name: Release veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" --title "Display-Augen ${{ steps.v.outputs.version }}" \
+            --notes-file sortie/notes.txt \
+            sortie/gloweyes.json sortie/gloweyes-xiao_s3.bin sortie/gloweyes-xiao_s3-complete.bin sortie/LICENSE
