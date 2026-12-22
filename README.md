@@ -1,5 +1,17 @@
 # GlowEyes
 
+> **Display-Augen: modified version / geänderte Fassung.** This repository is a personal, noncommercial adaptation of
+> [GlowEyes](https://github.com/3DPrintMyIdea/GlowEyes) by **3DPrint My Idea** (<https://3dprintmyidea.fr>), for a
+> Seeed XIAO ESP32-S3 with two GC9A01 displays. It is not an official GlowEyes release. Original and changes are
+> licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE)
+> (<https://polyformproject.org/licenses/noncommercial/1.0.0>).
+> **Selling devices, kits or prints that include it requires written permission from 3DPrint My Idea.**
+>
+> Required Notice: Copyright (c) 2026 3DPrint My Idea (https://3dprintmyidea.fr)
+>
+> Changes in this fork are marked `// DA:` in the original files or live in `src/da_*` files.
+> Releases of this repository contain only this modified firmware. The original description follows.
+
 ![GlowEyes](docs/banniere.png)
 
 Animated eyes for 3D-printed creatures (starting with a reindeer, more to come): two round GC9A01 screens (240×240), an optional WS2812B LED in the nose, an ESP32 and a USB power bank in the head, and a phone web app over the creature's own WiFi hotspot. No app to install, no cloud.

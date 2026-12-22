@@ -27,6 +27,15 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 - Diese Stellen sind absichtlich build-gesperrt und werden **nicht** entfernt, umgangen oder verändert:
   `src/credits.h` (Hash-Check), Logo-Hash in `src/main.cpp`, Footer-Check in `src/web.h` und `outils_build/page_gz.py`.
 - Eigene Hinweise (z. B. „angepasst von …“) dürfen ergänzt werden, ohne die Original-Mention zu ändern.
+- **Jede Weitergabe** (öffentliches Repo, Release, Binary, Datei an Dritte) enthält die Lizenzbedingungen oder deren URL
+  <https://polyformproject.org/licenses/noncommercial/1.0.0> **und** die Zeile `Required Notice:` wörtlich.
+  Releases: `LICENSE` als Asset und beides in den Release-Notizen (erledigt `.github/workflows/release.yml`).
+- Eigene Änderungen stehen unter derselben Lizenz; nichts davon wird unter einer freieren Lizenz (MIT o. ä.) veröffentlicht.
+- Der Hinweisblock oben im `README.md` (geänderte Fassung, keine offizielle Version, nur nicht-kommerziell) bleibt erhalten.
+- Keine kommerzielle Nutzung: kein Verkauf von Geräten, Kits, Drucken oder Firmware, keine Auftragsarbeit damit –
+  ohne schriftliche Erlaubnis von 3DPrint My Idea. Bei Zweifel nachfragen statt annehmen.
+- Das Fork darf nicht als offizielles GlowEyes auftreten (Repo-Name, Release-Titel, Beschreibung).
+- Das Rentier-Modell (O.HA 3D, MakerWorld) ist nicht Teil des Repos und wird nicht hinzugefügt.
 
 ## Code-Regeln
 

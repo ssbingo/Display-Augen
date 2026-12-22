@@ -63,7 +63,20 @@ jobs:
           [ -n "$NOTES" ] || NOTES="Display-Augen ${{ steps.v.outputs.version }}"
           jq -n --arg v "${{ steps.v.outputs.version }}" --arg n "$NOTES" '{version: $v, notes: $n}' > sortie/gloweyes.json
           cat sortie/gloweyes.json
-          echo "$NOTES" > sortie/notes.txt
+          # Lizenz (PolyForm Noncommercial 1.0.0, Abschnitt „Notices“): jeder, der eine Kopie bekommt, erhält die
+          # Lizenzbedingungen und die Zeilen „Required Notice:“ – in den Release-Notizen und als Datei LICENSE.
+          cp LICENSE sortie/LICENSE
+          {
+            echo "$NOTES"
+            echo
+            echo "---"
+            echo "Modified version of GlowEyes by 3DPrint My Idea (https://github.com/3DPrintMyIdea/GlowEyes), not an official release."
+            echo "Licensed under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0 (see LICENSE)."
+            echo "Selling devices, kits or prints that include it requires written permission from 3DPrint My Idea."
+            echo
+            grep '^Required Notice:' LICENSE
+          } > sortie/notes.txt
+          grep -q '^Required Notice:' sortie/notes.txt
 
       - name: Release veröffentlichen
         env:
@@ -71,4 +84,4 @@ jobs:
         run: |
           gh release create "${{ steps.v.outputs.tag }}" --title "Display-Augen ${{ steps.v.outputs.version }}" \
             --notes-file sortie/notes.txt \
-            sortie/gloweyes.json sortie/gloweyes-xiao_s3.bin sortie/gloweyes-xiao_s3-complete.bin
+            sortie/gloweyes.json sortie/gloweyes-xiao_s3.bin sortie/gloweyes-xiao_s3-complete.bin sortie/LICENSE
