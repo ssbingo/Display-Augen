@@ -145,7 +145,7 @@ def main():
     text(b, 'AKKU', 4.4, 17.7, 0.9)
     text(b, 'XIAO BAT', 15.3, 4.75, 0.8, winkel=90)
     # Pinnamen der kleinen Stecker auf der Rückseite (vorne ist dort kein Platz)
-    unten = [('+5V', 12.0, 47.9), ('DIN', 14.5, 47.9), ('GND', 17.0, 47.9), ('3V3', 24.3, 47.9), ('OUT', 26.8, 47.9),
+    unten = [('+5V', 12.0, 47.9), ('DIN', 14.5, 47.9), ('GND', 17.0, 47.9), ('VCC', 24.3, 47.9), ('OUT', 26.8, 47.9),
              ('GND', 29.3, 47.9), ('5V', 36.0, 47.9), ('GND', 38.5, 47.9), ('+', 6.3, 11.0), ('-', 6.3, 13.5),
              ('+', 13.4, 3.5), ('-', 13.4, 6.0)]
     for t, x, y in unten:
