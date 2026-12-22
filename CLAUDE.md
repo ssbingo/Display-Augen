@@ -79,6 +79,10 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 - Werkzeuge ohne Hardware: `outils_da/vorschau/vorschau.sh` (echter Zeichencode auf dem PC → PNG),
   `outils_da/test_app/test_app.sh` (App gegen nachgebautes Gerät, Chromium + playwright-core). Bei Änderungen am
   Zeichnen bzw. an der App laufen lassen.
+- App-Simulator zum Ausprobieren im Browser (Artefakt „Display-Augen App-Simulator“, privat):
+  `python3 outils_da/simulator/bauen.py <ziel.html>` setzt die echte App aus `page_web.h` mit einem simulierten Gerät
+  (`geraet.js`, beantwortet alle Routen wie die Firmware), Augen-Vorschau und Testfällen (`sim.js`, `sim.css`) zusammen.
+  Neue Routen oder `/etat`-Felder dort nachziehen. Die Seite trägt Lizenz-URL und `Required Notice:`.
 
 ## WLAN-Einrichtung (src/da_wlan.h)
 
