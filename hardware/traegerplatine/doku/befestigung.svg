@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="125mm" height="150mm" viewBox="0 0 125 150" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.4" markerHeight="1.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g stroke="#000" fill="none">
+<rect x="32.000" y="34.000" width="50.000" height="50.000" rx="2.000" stroke-width="0.40" fill="#eef5ee"/>
+<circle cx="36.000" cy="38.000" r="3.200" stroke-width="0.13" stroke-dasharray="0.8 0.5" stroke="#777"/>
+<circle cx="36.000" cy="38.000" r="1.600" stroke-width="0.25" fill="#fff"/>
+<line x1="33.000" y1="38.000" x2="39.000" y2="38.000" stroke-width="0.130" stroke-dasharray="1.2 0.4 0.2 0.4"/>
+<line x1="36.000" y1="35.000" x2="36.000" y2="41.000" stroke-width="0.130" stroke-dasharray="1.2 0.4 0.2 0.4"/>
+<circle cx="78.000" cy="38.000" r="3.200" stroke-width="0.13" stroke-dasharray="0.8 0.5" stroke="#777"/>
+<circle cx="78.000" cy="38.000" r="1.600" stroke-width="0.25" fill="#fff"/>
+<line x1="75.000" y1="38.000" x2="81.000" y2="38.000" stroke-width="0.130" stroke-dasharray="1.2 0.4 0.2 0.4"/>
+<line x1="78.000" y1="35.000" x2="78.000" y2="41.000" stroke-width="0.130" stroke-dasharray="1.2 0.4 0.2 0.4"/>
+<circle cx="36.000" cy="80.000" r="3.200" stroke-width="0.13" stroke-dasharray="0.8 0.5" stroke="#777"/>
+<circle cx="36.000" cy="80.000" r="1.600" stroke-width="0.25" fill="#fff"/>
+<line x1="33.000" y1="80.000" x2="39.000" y2="80.000" stroke-width="0.130" stroke-dasharray="1.2 0.4 0.2 0.4"/>
+<line x1="36.000" y1="77.000" x2="36.000" y2="83.000" stroke-width="0.130" stroke-dasharray="1.2 0.4 0.2 0.4"/>
+<circle cx="78.000" cy="80.000" r="3.200" stroke-width="0.13" stroke-dasharray="0.8 0.5" stroke="#777"/>
+<circle cx="78.000" cy="80.000" r="1.600" stroke-width="0.25" fill="#fff"/>
+<line x1="75.000" y1="80.000" x2="81.000" y2="80.000" stroke-width="0.130" stroke-dasharray="1.2 0.4 0.2 0.4"/>
+<line x1="78.000" y1="77.000" x2="78.000" y2="83.000" stroke-width="0.130" stroke-dasharray="1.2 0.4 0.2 0.4"/>
+</g><g stroke="#000" fill="#000">
+<line x1="32.000" y1="33.200" x2="32.000" y2="26.800" stroke-width="0.130" />
+<line x1="36.000" y1="33.200" x2="36.000" y2="26.800" stroke-width="0.130" />
+<line x1="32.000" y1="28.000" x2="36.000" y2="28.000" stroke-width="0.130" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="34.000" y="26.700" stroke="none" font-size="2.40" text-anchor="middle">4,0</text>
+<line x1="36.000" y1="34.200" x2="36.000" y2="26.800" stroke-width="0.130" />
+<line x1="78.000" y1="34.200" x2="78.000" y2="26.800" stroke-width="0.130" />
+<line x1="36.000" y1="28.000" x2="78.000" y2="28.000" stroke-width="0.130" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="57.000" y="26.700" stroke="none" font-size="2.40" text-anchor="middle">42,0</text>
+<line x1="78.000" y1="33.200" x2="78.000" y2="26.800" stroke-width="0.130" />
+<line x1="82.000" y1="33.200" x2="82.000" y2="26.800" stroke-width="0.130" />
+<line x1="78.000" y1="28.000" x2="82.000" y2="28.000" stroke-width="0.130" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="80.000" y="26.700" stroke="none" font-size="2.40" text-anchor="middle">4,0</text>
+<line x1="32.000" y1="33.200" x2="32.000" y2="19.800" stroke-width="0.130" />
+<line x1="82.000" y1="33.200" x2="82.000" y2="19.800" stroke-width="0.130" />
+<line x1="32.000" y1="21.000" x2="82.000" y2="21.000" stroke-width="0.130" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="57.000" y="19.700" stroke="none" font-size="2.40" text-anchor="middle">50,0</text>
+<line x1="31.200" y1="34.000" x2="24.800" y2="34.000" stroke-width="0.130" />
+<line x1="31.200" y1="38.000" x2="24.800" y2="38.000" stroke-width="0.130" />
+<line x1="26.000" y1="34.000" x2="26.000" y2="38.000" stroke-width="0.130" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="24.700" y="36.000" stroke="none" font-size="2.40" text-anchor="middle" transform="rotate(-90 24.700 36.000)">4,0</text>
+<line x1="32.200" y1="38.000" x2="24.800" y2="38.000" stroke-width="0.130" />
+<line x1="32.200" y1="80.000" x2="24.800" y2="80.000" stroke-width="0.130" />
+<line x1="26.000" y1="38.000" x2="26.000" y2="80.000" stroke-width="0.130" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="24.700" y="59.000" stroke="none" font-size="2.40" text-anchor="middle" transform="rotate(-90 24.700 59.000)">42,0</text>
+<line x1="31.200" y1="80.000" x2="24.800" y2="80.000" stroke-width="0.130" />
+<line x1="31.200" y1="84.000" x2="24.800" y2="84.000" stroke-width="0.130" />
+<line x1="26.000" y1="80.000" x2="26.000" y2="84.000" stroke-width="0.130" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="24.700" y="82.000" stroke="none" font-size="2.40" text-anchor="middle" transform="rotate(-90 24.700 82.000)">4,0</text>
+<line x1="31.200" y1="34.000" x2="17.800" y2="34.000" stroke-width="0.130" />
+<line x1="31.200" y1="84.000" x2="17.800" y2="84.000" stroke-width="0.130" />
+<line x1="19.000" y1="34.000" x2="19.000" y2="84.000" stroke-width="0.130" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="17.700" y="59.000" stroke="none" font-size="2.40" text-anchor="middle" transform="rotate(-90 17.700 59.000)">50,0</text>
+<line x1="79.136" y1="36.864" x2="86.000" y2="29.000" stroke-width="0.130" />
+<line x1="86.000" y1="29.000" x2="108.000" y2="29.000" stroke-width="0.130" />
+<text x="86.500" y="28.200" stroke="none" font-size="2.40" text-anchor="start">4× Ø3,2 (M3, ohne Kupfer)</text>
+<line x1="80.272" y1="82.272" x2="86.000" y2="88.000" stroke-width="0.130" />
+<line x1="86.000" y1="88.000" x2="108.000" y2="88.000" stroke-width="0.130" />
+<text x="86.500" y="87.200" stroke="none" font-size="2.40" text-anchor="start">Sperrfläche Ø6,4</text>
+<text x="86.500" y="90.600" stroke="none" font-size="2.00" text-anchor="start">(keine Leiterbahnen)</text>
+<line x1="81.420" y1="34.580" x2="87.000" y2="38.000" stroke-width="0.130" />
+<line x1="87.000" y1="38.000" x2="96.000" y2="38.000" stroke-width="0.130" />
+<text x="87.500" y="37.200" stroke="none" font-size="2.40" text-anchor="start">R2,0 (4×)</text>
+<text x="38.600" y="42.600" stroke="none" font-size="2.00" text-anchor="start">H1</text>
+<text x="75.400" y="42.600" stroke="none" font-size="2.00" text-anchor="end">H2</text>
+<text x="38.600" y="77.000" stroke="none" font-size="2.00" text-anchor="start">H3</text>
+<text x="75.400" y="77.000" stroke="none" font-size="2.00" text-anchor="end">H4</text>
+<text x="57.000" y="40.500" stroke="none" font-size="2.00" text-anchor="middle">Oberkante: USB-C des XIAO</text>
+<text x="57.000" y="58.000" stroke="none" font-size="2.40" text-anchor="middle" font-weight="bold">Ansicht von oben</text>
+<text x="57.000" y="61.600" stroke="none" font-size="2.00" text-anchor="middle">(Bestückungsseite)</text>
+<text x="19.000" y="95.000" stroke="none" font-size="2.40" text-anchor="start" font-weight="bold">Lochmitten in mm (Ursprung: linke obere Ecke, Y nach unten)</text>
+<text x="19.000" y="100.000" stroke="none" font-size="2.40" text-anchor="start" font-weight="bold">Loch</text>
+<text x="37.000" y="100.000" stroke="none" font-size="2.40" text-anchor="start" font-weight="bold">X</text>
+<text x="54.000" y="100.000" stroke="none" font-size="2.40" text-anchor="start" font-weight="bold">Y</text>
+<text x="72.000" y="100.000" stroke="none" font-size="2.40" text-anchor="start" font-weight="bold">X ab Mitte</text>
+<text x="92.000" y="100.000" stroke="none" font-size="2.40" text-anchor="start" font-weight="bold">Y ab Mitte</text>
+<line x1="19.000" y1="101.300" x2="110.000" y2="101.300" stroke="#000" stroke-width="0.13"/>
+<text x="19.000" y="105.500" stroke="none" font-size="2.40" text-anchor="start">H1</text>
+<text x="37.000" y="105.500" stroke="none" font-size="2.40" text-anchor="start">4,0</text>
+<text x="54.000" y="105.500" stroke="none" font-size="2.40" text-anchor="start">4,0</text>
+<text x="72.000" y="105.500" stroke="none" font-size="2.40" text-anchor="start">-21,0</text>
+<text x="92.000" y="105.500" stroke="none" font-size="2.40" text-anchor="start">-21,0</text>
+<text x="19.000" y="109.700" stroke="none" font-size="2.40" text-anchor="start">H2</text>
+<text x="37.000" y="109.700" stroke="none" font-size="2.40" text-anchor="start">46,0</text>
+<text x="54.000" y="109.700" stroke="none" font-size="2.40" text-anchor="start">4,0</text>
+<text x="72.000" y="109.700" stroke="none" font-size="2.40" text-anchor="start">+21,0</text>
+<text x="92.000" y="109.700" stroke="none" font-size="2.40" text-anchor="start">-21,0</text>
+<text x="19.000" y="113.900" stroke="none" font-size="2.40" text-anchor="start">H3</text>
+<text x="37.000" y="113.900" stroke="none" font-size="2.40" text-anchor="start">4,0</text>
+<text x="54.000" y="113.900" stroke="none" font-size="2.40" text-anchor="start">46,0</text>
+<text x="72.000" y="113.900" stroke="none" font-size="2.40" text-anchor="start">-21,0</text>
+<text x="92.000" y="113.900" stroke="none" font-size="2.40" text-anchor="start">+21,0</text>
+<text x="19.000" y="118.100" stroke="none" font-size="2.40" text-anchor="start">H4</text>
+<text x="37.000" y="118.100" stroke="none" font-size="2.40" text-anchor="start">46,0</text>
+<text x="54.000" y="118.100" stroke="none" font-size="2.40" text-anchor="start">46,0</text>
+<text x="72.000" y="118.100" stroke="none" font-size="2.40" text-anchor="start">+21,0</text>
+<text x="92.000" y="118.100" stroke="none" font-size="2.40" text-anchor="start">+21,0</text>
+<text x="19.000" y="125.300" stroke="none" font-size="2.00" text-anchor="start">Platine 50,0 × 50,0 mm, Dicke 1,6 mm. Alle Maße in mm, Toleranz der Fertigung etwa ±0,1 mm.</text>
+<text x="19.000" y="129.300" stroke="none" font-size="2.00" text-anchor="start">Befestigung: M3 × 10 in Ruthex-Einpresshülsen (Bohrung im Druckteil nach Ruthex-Angabe).</text>
+<text x="19.000" y="133.300" stroke="none" font-size="2.00" text-anchor="start">Maßstab 1:1 (A4 ohne Skalierung drucken). Display-Augen Trägerplatine v1.0 · PolyForm NC 1.0.0</text>
+</g></svg>
