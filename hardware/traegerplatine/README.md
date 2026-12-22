@@ -12,7 +12,7 @@ bestückt JLCPCB, Buchsenleisten und Stecker werden von Hand gelötet.
 | `fertigung/da_traeger_gerber_jlcpcb.zip` | Gerber- und Bohrdaten |
 | `fertigung/da_traeger_bom_jlcpcb.csv` | Stückliste mit LCSC-Nummern (JLCPCB „Basic Parts“) |
 | `fertigung/da_traeger_cpl_jlcpcb.csv` | Bestückungsliste (Positionen, Drehung) |
-| `doku/` | Schaltplan als PDF, Ansichten oben, unten, seitlich |
+| `doku/` | Schaltplan als PDF, Ansichten oben, unten, seitlich, Bohrbild der Befestigungslöcher (`befestigung.png/.pdf/.svg`) |
 
 ## Anschlüsse
 
@@ -51,6 +51,13 @@ oder in Home Assistant eingeschaltet, Standard ist aus.
 - C3 (100 nF) und C4 (10 µF) direkt an J4 stützen die Versorgung und dämpfen Störungen durch das WLAN des XIAO.
   Den Sensor trotzdem nicht direkt neben die Antenne setzen.
 - Infrarot geht nicht durch Kunststoff oder Glas: Die Linse muss frei aus der Figur schauen.
+
+## Befestigungslöcher
+
+![Bohrbild](doku/befestigung.png)
+
+4 × Ø 3,2 mm, Lochmitten 4,0 mm von den Kanten, Abstand 42,0 × 42,0 mm. `doku/befestigung.pdf` ist im Maßstab 1:1
+(A4 ohne Skalierung drucken), `befestigung.svg` lässt sich direkt ins CAD importieren (Einheit mm).
 
 ## Strom
 

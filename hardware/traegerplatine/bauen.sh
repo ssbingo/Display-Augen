@@ -37,4 +37,10 @@ for s in top bottom; do
   kicad-cli pcb render --side $s --width 1400 --height 1400 --quality high -o doku/platine_$s.png da_traeger.kicad_pcb >/dev/null
 done
 kicad-cli pcb render --side front --width 1400 --height 700 --quality high --zoom 1.8 -o doku/platine_seite.png da_traeger.kicad_pcb >/dev/null
+# Bemaßte Zeichnung der Befestigungslöcher (SVG 1:1, PNG, PDF A4 1:1) mit Chromium
+python3 werkzeug/bohrbild.py >/dev/null
+CHROM="${CHROMIUM:-chromium}"
+C="--headless --no-sandbox --disable-gpu --allow-file-access-from-files --hide-scrollbars"
+"$CHROM" $C --window-size=2500,3000 --screenshot=doku/befestigung.png "file://$PWD/werkzeug/bohrbild/png.html" 2>/dev/null
+"$CHROM" $C --no-pdf-header-footer --print-to-pdf=doku/befestigung.pdf "file://$PWD/werkzeug/bohrbild/pdf.html" 2>/dev/null
 echo "Fertig: fertigung/ und doku/"
