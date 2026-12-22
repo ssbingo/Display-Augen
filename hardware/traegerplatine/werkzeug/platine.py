@@ -78,7 +78,8 @@ def umriss(b):
 
 PINNAMEN = {'U1': {'8': 'D7/RX/GPIO44'}}
 REF_LAGE = {'R1': (14.5, 38.0, 0), 'R2': (9.5, 14.6, 0), 'R3': (11.5, 14.6, 0), 'C2': (13.5, 14.6, 0),
-            'D1': (38.6, 7.2, 0), 'C1': (35.1, 13.2, 90), 'D2': (37.6, 18.0, 0), 'R4': (40.9, 18.0, 0)}
+            'D1': (38.6, 7.2, 0), 'C1': (35.1, 13.2, 90), 'D2': (37.6, 18.0, 0), 'R4': (40.9, 18.0, 0),
+            'C3': (20.5, 36.9, 0), 'C4': (23.0, 36.9, 0), 'SW1': (37.6, 36.6, 0)}
 
 
 def main():
@@ -117,7 +118,7 @@ def main():
                     pad.SetNet(netze[n])
                 else:
                     pad.SetNet(netz(n))
-                    if n == 'GND' and ref in ('J1', 'J2'):   # Display-Masse voll an die Fläche (sonst Insel auf B.Cu)
+                    if n == 'GND' and ref in ('J1', 'J2', 'D2'):   # Display-Masse und LED voll an die Fläche (sonst Insel bzw. nur eine Speiche)
                         pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
         rf = fp.Reference()
         rf.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.9), pcbnew.FromMM(0.9)))
@@ -139,6 +140,8 @@ def main():
     text(b, 'DISPLAY R', 38.3, 30.65, 1.0, winkel=-90)
     for t, x in [('NASE', 14.5), ('PIR', 26.8), ('5V IN', 37.25)]:
         text(b, t, x, 41.9, 0.9)
+    text(b, '3V3', 27.4, 38.4, 0.8, rechts=True)   # SW1: Versorgung des PIR-Steckers wählen
+    text(b, '5V', 36.6, 38.4, 0.8, links=True)
     text(b, 'AKKU', 4.4, 17.7, 0.9)
     text(b, 'XIAO BAT', 15.3, 4.75, 0.8, winkel=90)
     # Pinnamen der kleinen Stecker auf der Rückseite (vorne ist dort kein Platz)
