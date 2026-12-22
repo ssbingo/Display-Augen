@@ -104,6 +104,8 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
   mit Schaltplanabgleich. Nicht von Hand in den generierten KiCad-Dateien ändern.
 - Das Seeed-STEP-Modell hat keine Lizenzangabe und wird nicht committet (`3d/` in `.gitignore`).
 - Pinbelegung muss zu `src/config.h` (Block `CARTE_XIAO_S3`) passen.
+- Bewegungsmelder: **SR602** (Standard, 3,3 V) und als Alternative **HC-SR505** (5 V), umschaltbar mit Schiebeschalter
+  SW1 (C&K PCM12SMTR, Extended Part) an J4, dazu C3/C4 gegen WLAN-Störungen. In Doku und App nur diese beiden nennen.
 
 ## Updates und Upstream
 

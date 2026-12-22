@@ -47,16 +47,24 @@ BAUTEILE = [
     ('J6', 'Connector_Generic:Conn_01x03', 'NASE', XH % (3, 3), {'1': '+5V', '2': 'NOSE_DIN', '3': 'GND'}, (205.74, 139.7),
      (12.0, 45.5, 0), 'WS2812B (5 V, DIN, GND)'),
     ('R1', 'Device:R', '330', R0603, {'1': 'NOSE_IO', '2': 'NOSE_DIN'}, (180.34, 139.7), (14.5, 39.5, 0), 'Serienwiderstand Datenleitung'),
-    ('J4', 'Connector_Generic:Conn_01x03', 'PIR', XH % (3, 3), {'1': '+3V3', '2': 'PIR', '3': 'GND'}, (243.84, 139.7),
-     (24.3, 45.5, 0), 'Bewegungsmelder, z. B. AM312 oder SR602 (VCC, OUT, GND)'),
+    ('J4', 'Connector_Generic:Conn_01x03', 'PIR', XH % (3, 3), {'1': 'PIR_VCC', '2': 'PIR', '3': 'GND'}, (243.84, 139.7),
+     (24.3, 45.5, 0), 'Bewegungsmelder SR602 (3,3 V) oder HC-SR505 (5 V, SW1 umschalten) – VCC, OUT, GND'),
+    ('SW1', 'Switch:SW_SPDT', 'PIR 3V3/5V', 'Button_Switch_SMD:SW_SPDT_PCM12',
+     {'1': '+3V3', '2': 'PIR_VCC', '3': '+5V'}, (233.68, 170.18), (32.0, 38.4, 0),
+     'Schiebeschalter Versorgung PIR: 3,3 V für SR602, 5 V für HC-SR505'),
+    ('C3', 'Device:C', '100n', C0603, {'1': 'PIR_VCC', '2': 'GND'}, (256.54, 172.72), (20.5, 38.9, 90),
+     'Entstörung PIR gegen WLAN'),
+    ('C4', 'Device:C', '10u', 'Capacitor_SMD:C_0805_2012Metric', {'1': 'PIR_VCC', '2': 'GND'}, (269.24, 172.72),
+     (23.0, 38.9, 90), 'Puffer PIR-Versorgung'),
 ] + [('H%d' % (i + 1), 'Mechanical:MountingHole', 'M3', 'MountingHole:MountingHole_3.2mm_M3', {},
       (252.73 + 7.62 * i, 30.48), (x, y, 0), 'Befestigung M3') for i, (x, y) in
      enumerate([(LOCH, LOCH), (BREITE - LOCH, LOCH), (LOCH, HOEHE - LOCH), (BREITE - LOCH, HOEHE - LOCH)])]
 
-# LCSC-Teilenummern für die Bestückung bei JLCPCB (alle „Basic Parts“, geprüft 2026-12-22 im JLCPCB-Katalog)
+# LCSC-Teilenummern für die Bestückung bei JLCPCB („Basic Parts“ außer SW1, geprüft 2026-12-22 im JLCPCB-Katalog)
 LCSC = {'R1': 'C23138', 'R2': 'C22961', 'R3': 'C22961', 'R4': 'C4190', 'C1': 'C12891', 'C2': 'C14663',
-        'D1': 'C2480', 'D2': 'C2286'}
+        'D1': 'C2480', 'D2': 'C2286', 'C3': 'C14663', 'C4': 'C15850',
+        'SW1': 'C221841'}   # SW1 C&K PCM12SMTR: kein Basic Part (Extended, ~1,26 $)
 
 # Netzklassen: Leiterbahnbreite in mm
-POWER_NETZE = ['VIN', '+5V', '+3V3', 'BAT+']
+POWER_NETZE = ['VIN', '+5V', '+3V3', 'BAT+', 'PIR_VCC']
 MASSE = 'GND'

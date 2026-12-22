@@ -22,7 +22,7 @@ bestückt JLCPCB, Buchsenleisten und Stecker werden von Hand gelötet.
 | J2 DISPLAY R | VCC (3,3 V), GND, SCL, SDA, DC, CS, RST, BLK | rechtes Auge, CS = D2 |
 | J3 5V IN | +5 V, GND | Stromversorgung, über Schottky-Diode D1 |
 | J6 NASE | +5 V, DIN, GND | WS2812B, Daten von D6 über 330 Ω |
-| J4 PIR | 3,3 V, OUT, GND | Bewegungsmelder (z. B. AM312, SR602) an D9 |
+| J4 PIR | VCC (3,3 V oder 5 V, Schalter SW1), OUT, GND | Bewegungsmelder SR602 oder HC-SR505 an D9 |
 | J5 AKKU | BAT+, GND | LiPo 1S, Spannungsteiler 220k/220k an D0 |
 | J7 XIAO BAT | BAT+, GND | Kabel zu den BAT-Pads auf der XIAO-Unterseite |
 
@@ -36,7 +36,21 @@ Tiefschlaf wecken können (D7 = GPIO44 kann das nicht). Bewegungsmelder und Akku
 eingebaut (`PIN_PIR` 8, `PIN_VBAT` 1 in `src/da_config.h`) und werden in der App unter Einstellungen → Sensoren
 oder in Home Assistant eingeschaltet, Standard ist aus.
 
-Beim SR602 ist die Pinfolge am Modul (−, +, OUT) anders als an J4: nach Beschriftung crimpen, nicht 1:1.
+### Bewegungsmelder
+
+| Sensor | SW1 | Kabel |
+|---|---|---|
+| **SR602** (Standard) | 3V3 | Pinfolge am Modul (−, +, OUT) ist anders als an J4: nach Beschriftung crimpen |
+| **HC-SR505** (Alternative) | 5V | Pinfolge (+, OUT, −) wie J4, 1:1 |
+
+- Der Schiebeschalter SW1 wählt die Versorgung an J4. Der Ausgang beider Sensoren liefert in jeder Stellung nur
+  3,3 V, eine falsche Stellung schadet also nichts. Die Stellung trotzdem vor dem ersten Einsatz mit dem
+  Multimeter an J4 prüfen (Pin 1 gegen GND).
+- Der HC-SR505 braucht laut Datenblatt mindestens 4,5 V. Im reinen Akkubetrieb ist +5V spannungslos, dann
+  funktioniert er nicht. Für Figuren mit Akku den SR602 nehmen.
+- C3 (100 nF) und C4 (10 µF) direkt an J4 stützen die Versorgung und dämpfen Störungen durch das WLAN des XIAO.
+  Den Sensor trotzdem nicht direkt neben die Antenne setzen.
+- Infrarot geht nicht durch Kunststoff oder Glas: Die Linse muss frei aus der Figur schauen.
 
 ## Strom
 
@@ -51,7 +65,9 @@ Beim SR602 ist die Pinfolge am Modul (−, +, OUT) anders als an J4: nach Beschr
 
 JLCPCB (SMD-Bestückung oben): Gerber-ZIP hochladen, „PCB Assembly“ wählen, BOM und CPL hochladen. In der
 Bestückungsvorschau prüfen, dass der Kathodenstrich von D1 (SS14) und D2 (LED) zur Markierung im Bestückungsdruck
-zeigt. JLCPCB dreht manche Bauformen anders als KiCad.
+zeigt. JLCPCB dreht manche Bauformen anders als KiCad. SW1 (C&K PCM12SMTR, LCSC C221841) ist kein „Basic Part“:
+JLCPCB berechnet dafür einmalig eine Rüstgebühr für „Extended Parts“. In der Vorschau prüfen, dass der Hebel zum
+PIR-Stecker hin zeigt.
 
 Von Hand löten:
 

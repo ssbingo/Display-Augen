@@ -556,11 +556,11 @@ LIDS.forEach((c,i)=>{const on=same(c,lc);known=known||on;const s=tile(lb,'glow',
 picker(lb,lc,!known,'glow',c=>post('/figure',{paup:{r:c[0],g:c[1],b:c[2]}}))}}
 // DA: Bewegungsmelder und Akkumessung ein-/ausschalten (POST /sensoren), Status aus /etat → sensoren
 const DS={
-de:{t:'Sensoren',pir:'Bewegungsmelder',pirN:'Nur einschalten, wenn ein PIR-Sensor (z. B. AM312 oder SR602) am PIR-Anschluss steckt. Ohne Bewegung schläft {c} nach einer Weile ein und wacht bei Bewegung wieder auf.',
+de:{t:'Sensoren',pir:'Bewegungsmelder',pirN:'Nur einschalten, wenn ein PIR-Sensor (SR602 oder HC-SR505) am PIR-Anschluss steckt. Ohne Bewegung schläft {c} nach einer Weile ein und wacht bei Bewegung wieder auf.',
 akku:'Akkumessung',akkuN:'Nur einschalten, wenn ein Akku mit Spannungsteiler angeschlossen ist. Zeigt die Akkuspannung an und schaltet {c} unter 3,4 V zum Schutz des Akkus ab.'},
-en:{t:'Sensors',pir:'Motion sensor',pirN:'Only switch on if a PIR sensor (e.g. AM312 or SR602) is plugged into the PIR connector. Without motion, {c} falls asleep after a while and wakes up again on motion.',
+en:{t:'Sensors',pir:'Motion sensor',pirN:'Only switch on if a PIR sensor (SR602 or HC-SR505) is plugged into the PIR connector. Without motion, {c} falls asleep after a while and wakes up again on motion.',
 akku:'Battery measurement',akkuN:'Only switch on if a battery with a voltage divider is connected. Shows the battery voltage and switches {c} off below 3.4 V to protect the battery.'},
-fr:{t:'Capteurs',pir:'Détecteur de mouvement',pirN:'À activer seulement si un capteur PIR (par ex. AM312 ou SR602) est branché sur la prise PIR. Sans mouvement, {c} s\'endort au bout d\'un moment et se réveille au moindre mouvement.',
+fr:{t:'Capteurs',pir:'Détecteur de mouvement',pirN:'À activer seulement si un capteur PIR (SR602 ou HC-SR505) est branché sur la prise PIR. Sans mouvement, {c} s\'endort au bout d\'un moment et se réveille au moindre mouvement.',
 akku:'Mesure de la batterie',akkuN:'À activer seulement si une batterie avec pont diviseur est branchée. Affiche la tension de la batterie et éteint {c} sous 3,4 V pour la protéger.'}}[LG];
 $('sensT').textContent=DS.t;$('pirL').textContent=DS.pir;$('akkuL').textContent=DS.akku;
 $('pirOn').onchange=e=>post('/sensoren',{pir:e.target.checked});
