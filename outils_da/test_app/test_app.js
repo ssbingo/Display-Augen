@@ -24,7 +24,7 @@ function frisch() {
     figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7' },
     sensoren: { pir: false, akku: false, pir_pin: 8, akku_pin: 1 },
     ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, geste: 1, geste_n: 'zwinkern', pin: 44 },
-    iobroker: false,
+    iobroker: false, id: 'a1b2c3',
   };
 }
 

@@ -144,7 +144,7 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 ## ioBroker (src/da_iobroker.h, docs/IOBROKER.md)
 
 - Schalter „ioBroker-Themen“ (Standard aus, NVS `da_iob`; App-Karte „Home Assistant · ioBroker“, `POST /iobroker {an}`,
-  MQTT switch „ioBroker-Themen“ `<BASE>/iobroker/set`; `/etat` → `iobroker`). An: jeder Wert zusätzlich als Klartext,
+  MQTT switch „ioBroker-Themen“ `<BASE>/iobroker/set`; `/etat` → `iobroker`; `/etat` → `id` = MAC-Ende als feste Geräte-ID für den Adapter). An: jeder Wert zusätzlich als Klartext,
   retained auf `<BASE>/io/<key>`; Schreiben auf dasselbe Thema steuert, das Gerät bestätigt mit dem echten Wert.
   Eigenes Echo wird am Wert erkannt (`daIoAlt`). Beim Verbinden erst senden, dann `io/+` abonnieren (keine alten Befehle).
 - Schlüssel englisch (ioBroker-Regel); Liste `DA_IO_KEY`. Neue Einstellungen/Befehle dort und in `docs/IOBROKER.md` nachziehen.
