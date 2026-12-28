@@ -149,7 +149,10 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
   Eigenes Echo wird am Wert erkannt (`daIoAlt`). Beim Verbinden erst senden, dann `io/+` abonnieren (keine alten Befehle).
 - Schlüssel englisch (ioBroker-Regel); Liste `DA_IO_KEY`. Neue Einstellungen/Befehle dort und in `docs/IOBROKER.md` nachziehen.
 - Werte alle 0,5 s verglichen, nur Änderungen gesendet; Ausschalten löscht die retained Themen.
-- Geplant: eigener ioBroker-Adapter (HTTP-API, saubere Objekte, 11 Sprachen) – siehe globale ioBroker-Regeln.
+- Eigener Adapter **ioBroker.display-eyes** (Name englisch, ioBroker-Regel): <https://github.com/ssbingo/ioBroker.display-eyes>,
+  lokal `~/ioBroker.display-eyes`, **MIT**, Ziel offizielles ioBroker-Repository. Fragt `GET /etat` ab, Befehle über die
+  POST-Routen; Objekt-ID = `/etat` → `id`. Neue Routen oder `/etat`-Felder dort in `lib/definitions.js` nachziehen.
+  Es gelten die globalen ioBroker-Regeln (offizielle Review-Anweisungen, 11 Sprachen, Repochecker).
 
 ## Updates und Upstream
 
