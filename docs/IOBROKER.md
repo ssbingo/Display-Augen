@@ -3,6 +3,10 @@
 *Display-Augen is a modified, non-official version of GlowEyes by 3DPrint My Idea, for non-commercial use only
 (PolyForm Noncommercial 1.0.0, <https://polyformproject.org/licenses/noncommercial/1.0.0>).*
 
+For full integration with proper objects, roles and translations use the ioBroker adapter
+**display-eyes** (<https://github.com/ssbingo/ioBroker.display-eyes>). The MQTT topics below are an alternative
+without an extra adapter, and they report motion instantly.
+
 Besides the Home Assistant discovery (JSON topics), the device can publish every value as a plain MQTT topic.
 ioBroker's `mqtt` adapter (as broker or as client) or the `mqtt-client` adapter creates readable and writable
 data points from them; no extra adapter is needed.
