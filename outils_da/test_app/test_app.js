@@ -23,7 +23,7 @@ function frisch() {
     pa_min: 0, pa: true, da: { sta: 'aucun', raison: 0, pa: true, pa_arret_s: -1 },
     figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7' },
     sensoren: { pir: false, akku: false, pir_pin: 8, akku_pin: 1 },
-    ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, pin: 44 },
+    ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, zwinkern: true, pin: 44 },
   };
 }
 
@@ -67,7 +67,7 @@ const srv = http.createServer((req, res) => {
   if (req.url === '/ton' && req.method === 'POST') {
     let b = ''; req.on('data', c => b += c); req.on('end', () => {
       const o = JSON.parse(b); tonPosts.push(o);
-      for (const k of ['an', 'modus', 'titel', 'vol', 'pause', 'anzahl']) if (k in o) etat.ton[k] = o[k];
+      for (const k of ['an', 'modus', 'titel', 'vol', 'pause', 'anzahl', 'zwinkern']) if (k in o) etat.ton[k] = o[k];
       etat.ton.modus_n = ['zufällig', 'nächster', 'fest'][etat.ton.modus];
       res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(etat));
     });
@@ -233,6 +233,10 @@ const pruefe = (ok, was) => { console.log((ok ? 'OK    ' : 'FEHLER') + ' ' + was
   await p.locator('#tonOn + span').click();
   await p.waitForFunction(() => document.getElementById('tonOn').checked);
   pruefe(JSON.stringify(tonPosts.at(-1)) === '{"an":true}', 'POST /ton {an:true}');
+  pruefe(await p.isChecked('#tonZw') && (await text(p, '#tonZwL')) === 'Zwinkern beim Ton', 'Schalter „Zwinkern beim Ton“, an');
+  await p.locator('#tonZw + span').click();
+  await p.waitForFunction(() => !document.getElementById('tonZw').checked);
+  pruefe(JSON.stringify(tonPosts.at(-1)) === '{"zwinkern":false}', 'POST /ton {zwinkern:false}');
   await p.locator('#tonMod button').nth(2).click();
   await p.waitForSelector('#tonNr', { state: 'visible' });
   pruefe(JSON.stringify(tonPosts.at(-1)) === '{"modus":2}', 'POST /ton {modus:2}, fester Titel sichtbar');
@@ -249,7 +253,7 @@ const pruefe = (ok, was) => { console.log((ok ? 'OK    ' : 'FEHLER') + ' ' + was
   pruefe(await p.isChecked('#tonOn') && (await p.inputValue('#tonAnz')) === '12' && (await text(p, '#tonVolV')) === '25', 'Werte bleiben nach Statusabfrage');
   await p.evaluate(() => { localStorage.setItem('lang', 'fr'); }); await p.reload();
   await p.waitForSelector('main', { state: 'visible' });
-  pruefe((await text(p, '#tonT')) === 'Son au passage', 'Französisch: „Son au passage“');
+  pruefe((await text(p, '#tonT')) === 'Son au passage' && !(await p.isChecked('#tonZw')), 'Französisch: „Son au passage“, Zwinkern bleibt aus');
   await p.context().close();
   frisch(); etat.reseau.ssid = 'HeimNetz'; etat.reseau.connecte = true; etat.da.sta = 'ok'; etat.ton.pin = -1;
   p = await neu();

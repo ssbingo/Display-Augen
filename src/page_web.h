@@ -275,6 +275,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <!-- DA: Ton bei Bewegung über den DFPlayer Mini (da_ton.h), nur wenn die Platine ihn vorsieht -->
 <div class="card" id="tonCard" style="display:none">
 <div class="top"><span class="ic" data-i="vol"></span><div><h2 id="tonT"></h2><small id="tonN"></small></div><label class="tog"><input type="checkbox" id="tonOn"><span></span></label></div>
+<div class="top" style="margin-top:12px"><div><h2 id="tonZwL" style="font-size:16px"></h2><small id="tonZwN"></small></div><label class="tog"><input type="checkbox" id="tonZw"><span></span></label></div>
 <div class="f" style="margin-top:12px"><label id="tonModL"></label><div class="seg" id="tonMod"></div></div>
 <div class="two"><div class="f" id="tonNrF"><label id="tonNrL"></label><input type="number" id="tonNr" min="1" max="255"></div>
 <div class="f"><label id="tonAnzL"></label><input type="number" id="tonAnz" min="1" max="255"></div>
@@ -585,22 +586,26 @@ $('pirOn').checked=!!z.pir;$('akkuOn').checked=!!z.akku;$('pirN').textContent=tx
 // DA: Ton bei Bewegung (POST /ton), Status aus /etat → ton; Karte nur, wenn die Platine einen DFPlayer vorsieht
 const DTN={
 de:{t:'Ton bei Bewegung',n:'Spielt einen Titel von der SD-Karte des DFPlayers, wenn der Bewegungsmelder auslöst – nicht außerhalb des Zeitplans. Der Bewegungsmelder muss eingeschaltet sein.',
+zw:'Zwinkern beim Ton',zwN:'{c} zwinkert, sobald der Titel startet – wie beim Losreden.',
 mod:'Titel',mods:['Zufällig','Nächster','Fest'],nr:'Fester Titel',anz:'Anzahl Titel',pau:'Pause (s)',vol:'Lautstärke',test:'Ton abspielen',
 sd:'SD-Karte: Ordner „mp3“ mit 0001.mp3, 0002.mp3 … Die Anzahl der Titel hier eintragen.'},
 en:{t:'Sound on motion',n:'Plays a track from the DFPlayer\'s SD card when the motion sensor triggers – not outside the schedule. The motion sensor must be switched on.',
+zw:'Wink with sound',zwN:'{c} winks as soon as the track starts – like starting to talk.',
 mod:'Track',mods:['Random','Next','Fixed'],nr:'Fixed track',anz:'Number of tracks',pau:'Pause (s)',vol:'Volume',test:'Play sound',
 sd:'SD card: folder “mp3” with 0001.mp3, 0002.mp3 … Enter the number of tracks here.'},
 fr:{t:'Son au passage',n:'Joue un morceau de la carte SD du DFPlayer quand le détecteur de mouvement se déclenche – pas en dehors de la programmation. Le détecteur de mouvement doit être activé.',
+zw:'Clin d\'œil avec le son',zwN:'{c} fait un clin d\'œil dès que le morceau commence, comme pour se mettre à parler.',
 mod:'Morceau',mods:['Au hasard','Suivant','Fixe'],nr:'Morceau fixe',anz:'Nombre de morceaux',pau:'Pause (s)',vol:'Volume',test:'Jouer un son',
 sd:'Carte SD : dossier « mp3 » avec 0001.mp3, 0002.mp3 … Indiquer ici le nombre de morceaux.'}}[LG];
 $('tonT').textContent=DTN.t;$('tonN').textContent=DTN.n;$('tonModL').textContent=DTN.mod;$('tonNrL').textContent=DTN.nr;$('tonAnzL').textContent=DTN.anz;
 $('tonPauL').textContent=DTN.pau;$('tonVolL').textContent=DTN.vol;$('tonTest').textContent=DTN.test;$('tonSd').textContent=DTN.sd;
 $('tonOn').onchange=e=>post('/ton',{an:e.target.checked});
+$('tonZwL').textContent=DTN.zw;$('tonZw').onchange=e=>post('/ton',{zwinkern:e.target.checked});
 [['tonNr','titel'],['tonAnz','anzahl'],['tonPau','pause']].forEach(([id,k])=>$(id).onchange=e=>{const v=Math.round(+e.target.value);if(!isNaN(v))post('/ton',{[k]:v})});
 $('tonVol').oninput=e=>{slide.tonVol=1;fill(e.target);$('tonVolV').textContent=e.target.value;clearTimeout(tmr.tonVol);tmr.tonVol=setTimeout(()=>post('/ton',{vol:+e.target.value}),150)};
 $('tonVol').onchange=e=>{clearTimeout(tmr.tonVol);post('/ton',{vol:+e.target.value}).then(()=>slide.tonVol=0)};
 $('tonTest').onclick=()=>post('/ton',{test:true});
-function drawTon(){const z=S.ton;$('tonCard').style.display=z&&z.pin>=0?'':'none';if(!z||z.pin<0)return;$('tonOn').checked=!!z.an;
+function drawTon(){const z=S.ton;$('tonCard').style.display=z&&z.pin>=0?'':'none';if(!z||z.pin<0)return;$('tonOn').checked=!!z.an;$('tonZw').checked=!!z.zwinkern;$('tonZwN').textContent=tx(DTN.zwN);
 const sb=$('tonMod');if(K.tm!==(K.tm=z.modus)){sb.innerHTML='';DTN.mods.forEach((l,i)=>{const b=el('button',z.modus==i?'on':'',l);b.onclick=()=>post('/ton',{modus:i});sb.appendChild(b)})}
 $('tonNrF').style.display=z.modus==2?'':'none';
 [['tonNr',z.titel],['tonAnz',z.anzahl],['tonPau',z.pause]].forEach(([id,v])=>{if(document.activeElement!==$(id))$(id).value=v});

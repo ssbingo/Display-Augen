@@ -23,7 +23,7 @@
     ips: 31.4, memoire: 182000, bloc: 110000, pa_min: 0, pa: false,
     da: { sta: 'ok', raison: 0, pa: false, pa_arret_s: -1 },
     sensoren: { pir: false, akku: false, pir_pin: 8, akku_pin: 1 },
-    ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, pin: 44 },
+    ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, zwinkern: true, pin: 44 },
     figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7', brauen: false },
     _sim: { offline: false, akkuMv: 3920, neueVersion: '1.9-da.9', tonLetzter: 0, tonZuletzt: 0, tonInfo: '' },
   });
@@ -85,6 +85,7 @@
       const t = G.ton, z = (v, a, b) => Math.min(b, Math.max(a, Math.round(v)));
       if (t.pin < 0) return;
       if (typeof d.an === 'boolean') t.an = d.an;
+      if (typeof d.zwinkern === 'boolean') t.zwinkern = d.zwinkern;
       if (typeof d.modus === 'number') t.modus = z(d.modus, 0, 2);
       if (typeof d.titel === 'number') t.titel = z(d.titel, 1, 255);
       if (typeof d.vol === 'number') t.vol = z(d.vol, 0, 30);
@@ -173,7 +174,8 @@
     let nr = t.modus === 2 ? t.titel : t.modus === 1 ? s.tonLetzter % n + 1 : 1;
     if (t.modus === 0 && n > 1) do nr = 1 + Math.floor(Math.random() * n); while (nr === s.tonLetzter);
     s.tonLetzter = nr; s.tonZuletzt = jetzt;
-    s.tonInfo = `♪ spielt /mp3/${String(nr).padStart(4, '0')}.mp3 bei Lautstärke ${t.vol}${test ? ' (Test)' : ''}`;
+    s.tonInfo = `♪ spielt /mp3/${String(nr).padStart(4, '0')}.mp3 bei Lautstärke ${t.vol}${t.zwinkern ? ', zwinkert' : ''}${test ? ' (Test)' : ''}`;
+    if (t.zwinkern) s.zwinkern = jetzt;                                // sim.js lässt das linke Auge zwinkern
     return true;
   }
 

@@ -4,7 +4,8 @@
 // SD-Karte: Ordner /mp3 mit 0001.mp3, 0002.mp3, … (Befehl 0x12 spielt /mp3/<nnnn>.mp3).
 // Ausgelöst wird beim Anstieg des Bewegungsmelders (auch beim Aufwachen durch ihn), nur wenn „Ton bei Bewegung“ an
 // ist, der Zeitplan die Figur nicht gerade ausgeschaltet hat und die Pause seit dem letzten Ton um ist.
-// NVS: da_ton, da_ton_mod, da_ton_nr, da_ton_vol, da_ton_pau, da_ton_anz. Eingebunden in main.cpp nach programme.h.
+// Optional zwinkert die Figur, sobald der Titel startet (wie beim Losreden).
+// NVS: da_ton, da_ton_mod, da_ton_nr, da_ton_vol, da_ton_pau, da_ton_anz, da_ton_zw. Eingebunden in main.cpp nach programme.h.
 #pragma once
 #include <Preferences.h>
 
@@ -22,6 +23,7 @@ struct DaTon {
   uint8_t vol = 20;                                                    // 0–30, Stufen des DFPlayers
   uint16_t pause = 30;                                                 // Sekunden zwischen zwei Auslösungen (0–600)
   uint8_t anzahl = 1;                                                  // Titel auf der SD-Karte (1–255)
+  bool zwinkern = true;                                                // beim Start des Titels zwinkern
 };
 static DaTon daTon;
 RTC_DATA_ATTR static uint8_t daTonLetzter = 0;                         // zuletzt gespielt, übersteht den Tiefschlaf
@@ -46,12 +48,14 @@ inline void daTonCharger(Preferences& p) {
   daTon.vol = p.getUChar("da_ton_vol", 20);
   daTon.pause = p.getUShort("da_ton_pau", 30);
   daTon.anzahl = p.getUChar("da_ton_anz", 1);
+  daTon.zwinkern = p.getBool("da_ton_zw", true);
   daTonBegrenzen();
 }
 
 inline void daTonSauver(Preferences& p) {
   p.putBool("da_ton", daTon.an); p.putUChar("da_ton_mod", daTon.modus); p.putUChar("da_ton_nr", daTon.titel);
   p.putUChar("da_ton_vol", daTon.vol); p.putUShort("da_ton_pau", daTon.pause); p.putUChar("da_ton_anz", daTon.anzahl);
+  p.putBool("da_ton_zw", daTon.zwinkern);
 }
 
 // ------------------------------------------------------------------ DFPlayer-Protokoll
@@ -105,5 +109,8 @@ inline void daTonBewegung() { daTonAusloesen(false); }                // Anstieg
 inline void daTonBoucle(uint32_t t) {                                  // ohne delay(): der Render-Pfad läuft weiter
   if (!daTonSchritt || int32_t(t - daTonFaellig) < 0) return;
   if (daTonSchritt == 1) { daTonBefehl(0x06, daTon.vol); daTonSchritt = 2; daTonFaellig = t + 100; }   // Player braucht Abstand
-  else { daTonBefehl(0x12, daTonNaechsterTitel); daTonSchritt = 0; }   // /mp3/<nnnn>.mp3
+  else {
+    daTonBefehl(0x12, daTonNaechsterTitel); daTonSchritt = 0;          // /mp3/<nnnn>.mp3
+    if (daTon.zwinkern) clinDoeil();                                   // zwinkern, wenn die Figur „zu sprechen beginnt“
+  }
 }

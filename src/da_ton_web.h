@@ -1,8 +1,9 @@
 // Display-Augen: Befehle für den Ton bei Bewegung (da_ton.h), gleich für App (POST /ton) und Home Assistant (MQTT).
 // Eingebunden von main.cpp nach da_ton.h.
-//   JSON  {"an": bool, "modus": 0–2, "titel": 1–255, "vol": 0–30, "pause": 0–600, "anzahl": 1–255, "test": true}
+//   JSON  {"an": bool, "modus": 0–2, "titel": 1–255, "vol": 0–30, "pause": 0–600, "anzahl": 1–255, "zwinkern": bool,
+//          "test": true}
 //         modus: 0 zufällig, 1 nächster, 2 fest; test spielt sofort einen Ton (Prüfung von Lautstärke und SD-Karte)
-//   MQTT  switch „Ton bei Bewegung“, select „Ton-Modus“, number „Ton-Lautstärke“, „Ton-Pause“, „Fester Titel“,
+//   MQTT  switch „Ton bei Bewegung“, switch „Zwinkern beim Ton“, select „Ton-Modus“, number „Ton-Lautstärke“, „Ton-Pause“, „Fester Titel“,
 //         „Anzahl Titel“, button „Ton abspielen“ – nur wenn die Platine einen DFPlayer vorsieht. Status auf <BASE>/ton
 #pragma once
 
@@ -12,6 +13,7 @@ void daCommandeTon(JsonVariantConst d) {
   if (!daTonMoeglich()) return;
   const DaTon vorher = daTon;
   if (d["an"].is<bool>()) daTon.an = d["an"];
+  if (d["zwinkern"].is<bool>()) daTon.zwinkern = d["zwinkern"];
   if (d["modus"].is<int>()) daTon.modus = constrain(d["modus"].as<int>(), 0, DA_TON_MODI - 1);
   else if (d["modus"].is<const char*>())
     for (uint8_t i = 0; i < DA_TON_MODI; i++) if (!strcmp(d["modus"], DA_TON_MODUS[i])) daTon.modus = i;
@@ -21,7 +23,8 @@ void daCommandeTon(JsonVariantConst d) {
   if (d["anzahl"].is<int>()) daTon.anzahl = constrain(d["anzahl"].as<int>(), 1, 255);
   daTonBegrenzen();
   if (vorher.an != daTon.an || vorher.modus != daTon.modus || vorher.titel != daTon.titel || vorher.vol != daTon.vol ||
-      vorher.pause != daTon.pause || vorher.anzahl != daTon.anzahl) daTonSauver(prefs);
+      vorher.pause != daTon.pause || vorher.anzahl != daTon.anzahl ||
+      vorher.zwinkern != daTon.zwinkern) daTonSauver(prefs);
   if (d["test"] | false) daTonAusloesen(true);
   daEtatTon();
 }
@@ -29,6 +32,7 @@ void daCommandeTon(JsonVariantConst d) {
 void daRemplirTon(JsonObject d) {
   d["an"] = daTon.an; d["modus"] = daTon.modus; d["modus_n"] = DA_TON_MODUS[daTon.modus];
   d["titel"] = daTon.titel; d["vol"] = daTon.vol; d["pause"] = daTon.pause; d["anzahl"] = daTon.anzahl;
+  d["zwinkern"] = daTon.zwinkern;
   d["pin"] = PIN_TON;                                                  // -1: Platine ohne DFPlayer, die App blendet die Karte aus
 }
 
@@ -47,6 +51,9 @@ void daTonAnnoncer() {
   { JsonDocument d; appareil(d, "Ton bei Bewegung", "ton_an");
     d["cmd_t"] = BASE + "/ton/an/set"; d["stat_t"] = BASE + "/ton"; d["val_tpl"] = "{{ 'ON' if value_json.an else 'OFF' }}";
     d["icon"] = "mdi:music-note"; d["ent_cat"] = "config"; annoncer("switch", "ton_an", d); }
+  { JsonDocument d; appareil(d, "Zwinkern beim Ton", "ton_zw");
+    d["cmd_t"] = BASE + "/ton/zwinkern/set"; d["stat_t"] = BASE + "/ton"; d["val_tpl"] = "{{ 'ON' if value_json.zwinkern else 'OFF' }}";
+    d["icon"] = "mdi:emoticon-wink-outline"; d["ent_cat"] = "config"; annoncer("switch", "ton_zw", d); }
   { JsonDocument d; appareil(d, "Ton-Modus", "ton_modus");
     d["cmd_t"] = BASE + "/ton/modus/set"; d["stat_t"] = BASE + "/ton"; d["val_tpl"] = "{{ value_json.modus_n }}";
     JsonArray o = d["options"].to<JsonArray>(); for (auto m : DA_TON_MODUS) o.add(m);
@@ -67,6 +74,7 @@ bool daTonRecu(const String& sujet, const String& v) {                // true: N
   const String cle = sujet.substring(a.length(), sujet.length() - 4);
   JsonDocument d;
   if (cle == "an") d["an"] = v == "ON";
+  else if (cle == "zwinkern") d["zwinkern"] = v == "ON";
   else if (cle == "modus") d["modus"] = v;
   else if (cle == "vol" || cle == "pause" || cle == "titel" || cle == "anzahl") d[cle] = int(v.toFloat());
   else if (cle == "test") d["test"] = true;
