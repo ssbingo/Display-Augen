@@ -106,7 +106,7 @@ input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:line
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 /* boutons */
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}/* DA: drei Knöpfe, Symbol über dem Text */.acts .act{flex-direction:column;gap:5px;padding:12px 4px;font-size:14px}
 .act{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:18px;
 padding:15px 8px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
 .act svg{color:var(--acc2)}
@@ -191,7 +191,8 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <div class="sl"><span data-i="sun"></span><input type="range" id="eyesLum" min="8" max="255"><span data-i="sun"></span></div>
 </div></div>
 <div class="acts" id="eyesActs"><button class="act" id="blink"><span data-i="blink"></span><span data-t="blink"></span></button>
-<button class="act" id="wink"><span data-i="wink"></span><span data-t="wink"></span></button></div>
+<button class="act" id="wink"><span data-i="wink"></span><span data-t="wink"></span></button>
+<button class="act" id="roll"><span data-i="roll"></span><span data-t="roll"></span></button></div><!-- DA: Augenrollen -->
 </section>
 
 <section class="tab" id="t1">
@@ -275,7 +276,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <!-- DA: Ton bei Bewegung über den DFPlayer Mini (da_ton.h), nur wenn die Platine ihn vorsieht -->
 <div class="card" id="tonCard" style="display:none">
 <div class="top"><span class="ic" data-i="vol"></span><div><h2 id="tonT"></h2><small id="tonN"></small></div><label class="tog"><input type="checkbox" id="tonOn"><span></span></label></div>
-<div class="top" style="margin-top:12px"><div><h2 id="tonZwL" style="font-size:16px"></h2><small id="tonZwN"></small></div><label class="tog"><input type="checkbox" id="tonZw"><span></span></label></div>
+<div class="f" style="margin-top:12px"><label id="tonGesL"></label><div class="seg" id="tonGes"></div><small id="tonGesN" style="display:block;margin-top:6px;color:var(--dim)"></small></div>
 <div class="f" style="margin-top:12px"><label id="tonModL"></label><div class="seg" id="tonMod"></div></div>
 <div class="two"><div class="f" id="tonNrF"><label id="tonNrL"></label><input type="number" id="tonNr" min="1" max="255"></div>
 <div class="f"><label id="tonAnzL"></label><input type="number" id="tonAnz" min="1" max="255"></div>
@@ -303,7 +304,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <script>
 // DA: Sprache der App: Standard Deutsch, Englisch und Französisch wählbar (localStorage 'lang')
 const LG=['de','en','fr'].includes(localStorage.getItem('lang'))?localStorage.getItem('lang'):'de',FR=LG=='fr',DP=FR?' : ':': '; /* DA: Doppelpunkt je Sprache (fr mit Leerzeichen davor) */
-const T_FR={eyes:'Yeux',nose:'Nez',color:'Couleur',bright:'Luminosité',blink:'Cligner',wink:"Clin d'œil",effect:'Effet',custom:'Perso',rainbow:'Arc-en-ciel',
+const T_FR={eyes:'Yeux',nose:'Nez',color:'Couleur',bright:'Luminosité',blink:'Cligner',wink:"Clin d'œil",roll:'Rouler des yeux',effect:'Effet',custom:'Perso',rainbow:'Arc-en-ciel',
 mood:'Caractère',styleL:'Style',stl:{'réaliste':'Réaliste',manga:'Manga',chibi:'Chibi'},who:'Figurine et nom',crea:'Figurine',nomL:'Nom (et WiFi)',wifi:'WiFi de la maison',
 crs:{renne:'Renne',lapin:'Lapin'},on:'Connecté',off:'Hors ligne',lit:'Allumés',unlit:'Éteints',litN:'Allumé',unlitN:'Éteint',
 tabs:['Yeux','Nez','Horaires','Réglages'],prog:"Heures d'allumage",progOn:"Allumé pendant les plages ci-dessous, éteint en dehors. Entre deux, tu peux toujours l'allumer ou l'éteindre à la main.",
@@ -320,7 +321,7 @@ updating:"Mise à jour en cours, suis l'avancement sur les yeux…",done:'Mis à
 batExt:'Sur batterie externe',batHint:'Garde {c} toujours éveillé, sinon la batterie se coupe toute seule.',
 moods:{calme:'Calme',normal:'Normal',vif:'Vif'},
 cr:{renne:['le renne','Le renne'],lapin:['le lapin','Le lapin']}}
-,T_EN={eyes:'Eyes',nose:'Nose',color:'Colour',bright:'Brightness',blink:'Blink',wink:'Wink',effect:'Effect',custom:'Custom',rainbow:'Rainbow',
+,T_EN={eyes:'Eyes',nose:'Nose',color:'Colour',bright:'Brightness',blink:'Blink',wink:'Wink',roll:'Roll eyes',effect:'Effect',custom:'Custom',rainbow:'Rainbow',
 mood:'Mood',styleL:'Style',stl:{'réaliste':'Realistic',manga:'Manga',chibi:'Chibi'},who:'Figure and name',crea:'Figure',nomL:'Name (and WiFi)',wifi:'Home WiFi',
 crs:{renne:'Reindeer',lapin:'Bunny'},on:'Connected',off:'Offline',lit:'On',unlit:'Off',litN:'On',unlitN:'Off',
 tabs:['Eyes','Nose','Schedule','Settings'],prog:'On hours',progOn:'On during the time slots below, off the rest of the time. In between, you can still switch it on or off by hand.',
@@ -338,7 +339,7 @@ batExt:'On a power bank',batHint:'Keeps {c} awake, otherwise the power bank swit
 moods:{calme:'Calm',normal:'Normal',vif:'Lively'},
 cr:{renne:['the reindeer','The reindeer'],lapin:['the bunny','The bunny']}};
 // DA: deutsche Texte
-const T_DE={eyes:'Augen',nose:'Nase',color:'Farbe',bright:'Helligkeit',blink:'Blinzeln',wink:'Zwinkern',effect:'Effekt',custom:'Eigene',rainbow:'Regenbogen',
+const T_DE={eyes:'Augen',nose:'Nase',color:'Farbe',bright:'Helligkeit',blink:'Blinzeln',wink:'Zwinkern',roll:'Augen rollen',effect:'Effekt',custom:'Eigene',rainbow:'Regenbogen',
 mood:'Charakter',styleL:'Stil',stl:{'réaliste':'Realistisch',manga:'Manga',chibi:'Chibi'},who:'Figur und Name',crea:'Figur',nomL:'Name (und WLAN)',wifi:'Heim-WLAN',
 crs:{renne:'Rentier',lapin:'Hase'},on:'Verbunden',off:'Offline',lit:'An',unlit:'Aus',litN:'An',unlitN:'Aus',
 tabs:['Augen','Nase','Zeitplan','Einstellungen'],prog:'Einschaltzeiten',progOn:'An während der Zeitfenster unten, sonst aus. Dazwischen kannst du jederzeit von Hand ein- oder ausschalten.',
@@ -369,6 +370,7 @@ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
 gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
 blink:'<path d="M3 11c2.6 3.2 5.6 4.8 9 4.8s6.4-1.6 9-4.8M6.2 14.6 4.6 17M12 15.8v2.8M17.8 14.6l1.6 2.4"/>',
+roll:'<circle cx="12" cy="12" r="9"/><path d="M7 11.5a5 5 0 0 1 9.6-2"/><path d="M17.2 6.6l-.6 2.9-2.9-.7"/><circle cx="12" cy="15" r="1.7"/>',/* DA: Augenrollen */
 wink:'<circle cx="12" cy="12" r="9"/><path d="M7.5 10.2c.8-.8 2-.8 2.8 0M15 9v2M8.3 14.6c1 1.3 2.3 2 3.7 2s2.7-.7 3.7-2"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
 globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>',
@@ -522,7 +524,7 @@ range('eyesLum','/yeux');range('noseLum','/nez');
 TZ.forEach(([l,v])=>{const o=el('option','',l);o.value=v;$('tz').appendChild(o)});
 $('eyesOn').onchange=e=>post('/yeux',{state:e.target.checked?'ON':'OFF'});
 $('noseOn').onchange=e=>post('/nez',{state:e.target.checked?'ON':'OFF'});
-$('blink').onclick=()=>{post('/cligner');const g=$('logo');g.classList.remove('blink');void g.offsetWidth;g.classList.add('blink')};$('wink').onclick=()=>post('/clin');
+$('blink').onclick=()=>{post('/cligner');const g=$('logo');g.classList.remove('blink');void g.offsetWidth;g.classList.add('blink')};$('wink').onclick=()=>post('/clin');$('roll').onclick=()=>post('/rollen');/* DA: Augenrollen */
 $('progOn').onchange=e=>post('/prog',{actif:e.target.checked});
 document.querySelectorAll('#lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l==LG);b.onclick=()=>{localStorage.setItem('lang',b.dataset.l);location.reload()}});
 $('plAdd').onclick=()=>{if(PL.length<(S.prog.max||4)){PL.push({j:127,d:16*60,f:23*60});plDirty=true;renderPL()}};
@@ -586,26 +588,27 @@ $('pirOn').checked=!!z.pir;$('akkuOn').checked=!!z.akku;$('pirN').textContent=tx
 // DA: Ton bei Bewegung (POST /ton), Status aus /etat → ton; Karte nur, wenn die Platine einen DFPlayer vorsieht
 const DTN={
 de:{t:'Ton bei Bewegung',n:'Spielt einen Titel von der SD-Karte des DFPlayers, wenn der Bewegungsmelder auslöst – nicht außerhalb des Zeitplans. Der Bewegungsmelder muss eingeschaltet sein.',
-zw:'Zwinkern beim Ton',zwN:'{c} zwinkert, sobald der Titel startet – wie beim Losreden.',
+ges:'Geste beim Ton',gesN:'{c} macht die Geste, sobald der Titel startet – wie beim Losreden.',gests:['Keine','Zwinkern','Rollen','Zufällig'],
 mod:'Titel',mods:['Zufällig','Nächster','Fest'],nr:'Fester Titel',anz:'Anzahl Titel',pau:'Pause (s)',vol:'Lautstärke',test:'Ton abspielen',
 sd:'SD-Karte: Ordner „mp3“ mit 0001.mp3, 0002.mp3 … Die Anzahl der Titel hier eintragen.'},
 en:{t:'Sound on motion',n:'Plays a track from the DFPlayer\'s SD card when the motion sensor triggers – not outside the schedule. The motion sensor must be switched on.',
-zw:'Wink with sound',zwN:'{c} winks as soon as the track starts – like starting to talk.',
+ges:'Gesture with sound',gesN:'{c} makes the gesture as soon as the track starts – like starting to talk.',gests:['None','Wink','Roll','Random'],
 mod:'Track',mods:['Random','Next','Fixed'],nr:'Fixed track',anz:'Number of tracks',pau:'Pause (s)',vol:'Volume',test:'Play sound',
 sd:'SD card: folder “mp3” with 0001.mp3, 0002.mp3 … Enter the number of tracks here.'},
 fr:{t:'Son au passage',n:'Joue un morceau de la carte SD du DFPlayer quand le détecteur de mouvement se déclenche – pas en dehors de la programmation. Le détecteur de mouvement doit être activé.',
-zw:'Clin d\'œil avec le son',zwN:'{c} fait un clin d\'œil dès que le morceau commence, comme pour se mettre à parler.',
+ges:'Geste avec le son',gesN:'{c} fait le geste dès que le morceau commence, comme pour se mettre à parler.',gests:['Aucun','Clin d\'œil','Rouler','Au hasard'],
 mod:'Morceau',mods:['Au hasard','Suivant','Fixe'],nr:'Morceau fixe',anz:'Nombre de morceaux',pau:'Pause (s)',vol:'Volume',test:'Jouer un son',
 sd:'Carte SD : dossier « mp3 » avec 0001.mp3, 0002.mp3 … Indiquer ici le nombre de morceaux.'}}[LG];
 $('tonT').textContent=DTN.t;$('tonN').textContent=DTN.n;$('tonModL').textContent=DTN.mod;$('tonNrL').textContent=DTN.nr;$('tonAnzL').textContent=DTN.anz;
 $('tonPauL').textContent=DTN.pau;$('tonVolL').textContent=DTN.vol;$('tonTest').textContent=DTN.test;$('tonSd').textContent=DTN.sd;
 $('tonOn').onchange=e=>post('/ton',{an:e.target.checked});
-$('tonZwL').textContent=DTN.zw;$('tonZw').onchange=e=>post('/ton',{zwinkern:e.target.checked});
+$('tonGesL').textContent=DTN.ges;
 [['tonNr','titel'],['tonAnz','anzahl'],['tonPau','pause']].forEach(([id,k])=>$(id).onchange=e=>{const v=Math.round(+e.target.value);if(!isNaN(v))post('/ton',{[k]:v})});
 $('tonVol').oninput=e=>{slide.tonVol=1;fill(e.target);$('tonVolV').textContent=e.target.value;clearTimeout(tmr.tonVol);tmr.tonVol=setTimeout(()=>post('/ton',{vol:+e.target.value}),150)};
 $('tonVol').onchange=e=>{clearTimeout(tmr.tonVol);post('/ton',{vol:+e.target.value}).then(()=>slide.tonVol=0)};
 $('tonTest').onclick=()=>post('/ton',{test:true});
-function drawTon(){const z=S.ton;$('tonCard').style.display=z&&z.pin>=0?'':'none';if(!z||z.pin<0)return;$('tonOn').checked=!!z.an;$('tonZw').checked=!!z.zwinkern;$('tonZwN').textContent=tx(DTN.zwN);
+function drawTon(){const z=S.ton;$('tonCard').style.display=z&&z.pin>=0?'':'none';if(!z||z.pin<0)return;$('tonOn').checked=!!z.an;$('tonGesN').textContent=tx(DTN.gesN);
+const sg=$('tonGes');if(K.tg!==(K.tg=z.geste)){sg.innerHTML='';DTN.gests.forEach((l,i)=>{const b=el('button',z.geste==i?'on':'',l);b.onclick=()=>post('/ton',{geste:i});sg.appendChild(b)})}
 const sb=$('tonMod');if(K.tm!==(K.tm=z.modus)){sb.innerHTML='';DTN.mods.forEach((l,i)=>{const b=el('button',z.modus==i?'on':'',l);b.onclick=()=>post('/ton',{modus:i});sb.appendChild(b)})}
 $('tonNrF').style.display=z.modus==2?'':'none';
 [['tonNr',z.titel],['tonAnz',z.anzahl],['tonPau',z.pause]].forEach(([id,v])=>{if(document.activeElement!==$(id))$(id).value=v});

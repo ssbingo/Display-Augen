@@ -4,8 +4,9 @@
 // SD-Karte: Ordner /mp3 mit 0001.mp3, 0002.mp3, … (Befehl 0x12 spielt /mp3/<nnnn>.mp3).
 // Ausgelöst wird beim Anstieg des Bewegungsmelders (auch beim Aufwachen durch ihn), nur wenn „Ton bei Bewegung“ an
 // ist, der Zeitplan die Figur nicht gerade ausgeschaltet hat und die Pause seit dem letzten Ton um ist.
-// Optional zwinkert die Figur, sobald der Titel startet (wie beim Losreden).
-// NVS: da_ton, da_ton_mod, da_ton_nr, da_ton_vol, da_ton_pau, da_ton_anz, da_ton_zw. Eingebunden in main.cpp nach programme.h.
+// Beim Start des Titels macht die Figur eine Geste (wie beim Losreden): keine, zwinkern, Augen rollen oder zufällig eins davon.
+// NVS: da_ton, da_ton_mod, da_ton_nr, da_ton_vol, da_ton_pau, da_ton_anz, da_ton_ges (früher da_ton_zw).
+// Eingebunden in main.cpp nach da_rollen.h.
 #pragma once
 #include <Preferences.h>
 
@@ -15,6 +16,8 @@
 
 enum : uint8_t { DA_TON_ZUFALL = 0, DA_TON_NAECHSTER = 1, DA_TON_FEST = 2, DA_TON_MODI = 3 };
 static const char* const DA_TON_MODUS[DA_TON_MODI] = {"zufällig", "nächster", "fest"};   // Home-Assistant-Select
+enum : uint8_t { DA_GESTE_KEINE = 0, DA_GESTE_ZWINKERN = 1, DA_GESTE_ROLLEN = 2, DA_GESTE_ZUFALL = 3, DA_GESTEN = 4 };
+static const char* const DA_TON_GESTE[DA_GESTEN] = {"keine", "zwinkern", "Augen rollen", "zufällig"};
 
 struct DaTon {
   bool an = false;                                                     // Standard aus, wie Bewegungsmelder und Akku
@@ -23,7 +26,7 @@ struct DaTon {
   uint8_t vol = 20;                                                    // 0–30, Stufen des DFPlayers
   uint16_t pause = 30;                                                 // Sekunden zwischen zwei Auslösungen (0–600)
   uint8_t anzahl = 1;                                                  // Titel auf der SD-Karte (1–255)
-  bool zwinkern = true;                                                // beim Start des Titels zwinkern
+  uint8_t geste = DA_GESTE_ZWINKERN;                                   // Geste beim Start des Titels
 };
 static DaTon daTon;
 RTC_DATA_ATTR static uint8_t daTonLetzter = 0;                         // zuletzt gespielt, übersteht den Tiefschlaf
@@ -38,6 +41,7 @@ inline bool daTonAktiv() { return daTonMoeglich() && daTon.an; }
 static void daTonBegrenzen() {
   daTon.modus = min<uint8_t>(daTon.modus, DA_TON_MODI - 1);
   daTon.titel = max<uint8_t>(daTon.titel, 1); daTon.anzahl = max<uint8_t>(daTon.anzahl, 1);
+  daTon.geste = min<uint8_t>(daTon.geste, DA_GESTEN - 1);
   daTon.vol = min<uint8_t>(daTon.vol, 30); daTon.pause = min<uint16_t>(daTon.pause, 600);
 }
 
@@ -48,14 +52,15 @@ inline void daTonCharger(Preferences& p) {
   daTon.vol = p.getUChar("da_ton_vol", 20);
   daTon.pause = p.getUShort("da_ton_pau", 30);
   daTon.anzahl = p.getUChar("da_ton_anz", 1);
-  daTon.zwinkern = p.getBool("da_ton_zw", true);
+  daTon.geste = p.isKey("da_ton_ges") ? p.getUChar("da_ton_ges", DA_GESTE_ZWINKERN)
+              : (p.getBool("da_ton_zw", true) ? DA_GESTE_ZWINKERN : DA_GESTE_KEINE);   // alte Einstellung übernehmen
   daTonBegrenzen();
 }
 
 inline void daTonSauver(Preferences& p) {
   p.putBool("da_ton", daTon.an); p.putUChar("da_ton_mod", daTon.modus); p.putUChar("da_ton_nr", daTon.titel);
   p.putUChar("da_ton_vol", daTon.vol); p.putUShort("da_ton_pau", daTon.pause); p.putUChar("da_ton_anz", daTon.anzahl);
-  p.putBool("da_ton_zw", daTon.zwinkern);
+  p.putUChar("da_ton_ges", daTon.geste);
 }
 
 // ------------------------------------------------------------------ DFPlayer-Protokoll
@@ -111,6 +116,8 @@ inline void daTonBoucle(uint32_t t) {                                  // ohne d
   if (daTonSchritt == 1) { daTonBefehl(0x06, daTon.vol); daTonSchritt = 2; daTonFaellig = t + 100; }   // Player braucht Abstand
   else {
     daTonBefehl(0x12, daTonNaechsterTitel); daTonSchritt = 0;          // /mp3/<nnnn>.mp3
-    if (daTon.zwinkern) clinDoeil();                                   // zwinkern, wenn die Figur „zu sprechen beginnt“
+    uint8_t g = daTon.geste;                                           // Geste, wenn die Figur „zu sprechen beginnt“
+    if (g == DA_GESTE_ZUFALL) g = random(DA_GESTE_ZWINKERN, DA_GESTE_ROLLEN + 1);
+    if (g == DA_GESTE_ZWINKERN) clinDoeil(); else if (g == DA_GESTE_ROLLEN) daAugenRollen();
   }
 }
