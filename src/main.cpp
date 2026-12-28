@@ -484,6 +484,7 @@ void sauver() {
 #include "maj.h"           // mise à jour en ligne (GitHub)
 #include "da_figure_web.h" // DA: Befehle für das Figurenprofil (App, Home Assistant)
 #include "da_sensoren_web.h" // DA: Bewegungsmelder/Akkumessung schalten (App, Home Assistant)
+#include "da_rollen.h"       // DA: Augenrollen (App-Knopf, Home Assistant, Geste beim Ton)
 #include "da_ton.h"          // DA: Ton bei Bewegung (DFPlayer Mini an PIN_TON)
 #include "da_ton_web.h"      // DA: Ton einstellen (App, Home Assistant)
 #include "da_wlan.h"       // DA: Einrichtung über Hotspot, Hotspot nur als Notfall, Zugangsdaten auf den Augen
@@ -634,6 +635,7 @@ void loop() {
   if (!yeuxVisibles()) return;
   majArcEnCiel(t);
   majRegard2(t / 1000.f);
+  daRollenBoucle(t);                                                   // DA: Augenrollen überschreibt den Blick
   majPaupieres(t, daMimik(t, repos));                                  // DA: Mimik (Brauen, Lidstellung)
   if (E.clinEnCours) {                                                 // clin d'œil : 120 ms fermeture, 180 ms tenu, 220 ms ouverture
     uint32_t d = t - E.tClin;

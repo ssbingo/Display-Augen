@@ -110,6 +110,7 @@ static void demarrerServeur() {
   });
   srv.on("/cligner", HTTP_POST, [] { cligner(); srv.send(204); });
   srv.on("/clin", HTTP_POST, [] { clinDoeil(); srv.send(204); });
+  srv.on("/rollen", HTTP_POST, [] { daAugenRollen(); srv.send(204); });   // DA: Augenrollen
   srv.on("/scan", HTTP_GET, scanner);
   srv.on("/reseau", HTTP_POST, [] {                                   // nouveaux réglages : redémarrage dans 1,5 s
     JsonDocument d; if (!lire(d)) return;

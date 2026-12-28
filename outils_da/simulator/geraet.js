@@ -1,5 +1,5 @@
 // Display-Augen – simuliertes Gerät für die App im Browser (ohne ESP32).
-// Fängt fetch() und XMLHttpRequest der App ab und beantwortet /etat, /yeux, /nez, /anim, /prog, /figure, /sensoren, /ton,
+// Fängt fetch() und XMLHttpRequest der App ab und beantwortet /etat, /yeux, /nez, /anim, /prog, /figure, /sensoren, /ton, /rollen,
 // /reseau, /scan, /maj … so wie die Firmware (src/web.h, commandes.h, programme.h, da_*_web.h).
 // Der Zustand bleibt beim Neuladen erhalten (sessionStorage), weil die App nach WLAN-Änderung und Update neu lädt.
 (() => {
@@ -23,7 +23,7 @@
     ips: 31.4, memoire: 182000, bloc: 110000, pa_min: 0, pa: false,
     da: { sta: 'ok', raison: 0, pa: false, pa_arret_s: -1 },
     sensoren: { pir: false, akku: false, pir_pin: 8, akku_pin: 1 },
-    ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, zwinkern: true, pin: 44 },
+    ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, geste: 1, geste_n: 'zwinkern', pin: 44 },
     figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7', brauen: false },
     _sim: { offline: false, akkuMv: 3920, neueVersion: '1.9-da.9', tonLetzter: 0, tonZuletzt: 0, tonInfo: '' },
   });
@@ -85,7 +85,10 @@
       const t = G.ton, z = (v, a, b) => Math.min(b, Math.max(a, Math.round(v)));
       if (t.pin < 0) return;
       if (typeof d.an === 'boolean') t.an = d.an;
-      if (typeof d.zwinkern === 'boolean') t.zwinkern = d.zwinkern;
+      if (typeof d.zwinkern === 'boolean') t.geste = d.zwinkern ? 1 : 0;   // ältere App
+      if (typeof d.geste === 'number') t.geste = z(d.geste, 0, 3);
+      else if (typeof d.geste === 'string' && ['keine', 'zwinkern', 'Augen rollen', 'zufällig'].includes(d.geste)) t.geste = ['keine', 'zwinkern', 'Augen rollen', 'zufällig'].indexOf(d.geste);
+      t.geste_n = ['keine', 'zwinkern', 'Augen rollen', 'zufällig'][t.geste];
       if (typeof d.modus === 'number') t.modus = z(d.modus, 0, 2);
       if (typeof d.titel === 'number') t.titel = z(d.titel, 1, 255);
       if (typeof d.vol === 'number') t.vol = z(d.vol, 0, 30);
@@ -123,7 +126,7 @@
     if (befehle[pfad]) { befehle[pfad](d); melden(pfad); return json(); }
     if (pfad === '/heure') return json();
     if (pfad === '/langue') { G.langue = ['fr', 'en', 'de'].includes(d.l) ? d.l : ''; sichern(); return antwort(204, null); }
-    if (pfad === '/cligner' || pfad === '/clin') { melden(pfad); return antwort(204, null); }
+    if (pfad === '/cligner' || pfad === '/clin' || pfad === '/rollen') { melden(pfad); return antwort(204, null); }
     if (pfad === '/maj/installer') {
       G.maj.en_cours = true; melden(pfad);
       setTimeout(() => { G.version = G.maj.derniere || G.version; G.maj = { derniere: G.version, notes: '', erreur: '', dispo: false, en_cours: false }; melden('maj'); }, 4000);
@@ -148,7 +151,7 @@
   }
 
   // ---------------------------------------------------------------- fetch und XMLHttpRequest umleiten
-  const eigen = u => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^\/(etat|scan|yeux|nez|anim|prog|figure|sensoren|ton|heure|langue|cligner|clin|reseau|maj)/.test(x.pathname) ? x.pathname : null; } catch (e) { return null; } };
+  const eigen = u => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^\/(etat|scan|yeux|nez|anim|prog|figure|sensoren|ton|heure|langue|cligner|clin|rollen|reseau|maj)/.test(x.pathname) ? x.pathname : null; } catch (e) { return null; } };
   const echtFetch = window.fetch.bind(window);
   window.fetch = (u, opt) => { const p = eigen(typeof u === 'string' ? u : u.url); return p ? geraet(p, opt) : echtFetch(u, opt); };
 
@@ -174,8 +177,10 @@
     let nr = t.modus === 2 ? t.titel : t.modus === 1 ? s.tonLetzter % n + 1 : 1;
     if (t.modus === 0 && n > 1) do nr = 1 + Math.floor(Math.random() * n); while (nr === s.tonLetzter);
     s.tonLetzter = nr; s.tonZuletzt = jetzt;
-    s.tonInfo = `♪ spielt /mp3/${String(nr).padStart(4, '0')}.mp3 bei Lautstärke ${t.vol}${t.zwinkern ? ', zwinkert' : ''}${test ? ' (Test)' : ''}`;
-    if (t.zwinkern) s.zwinkern = jetzt;                                // sim.js lässt das linke Auge zwinkern
+    const g = t.geste === 3 ? 1 + Math.floor(Math.random() * 2) : t.geste;   // zufällig: zwinkern oder Augen rollen
+    s.tonInfo = `♪ spielt /mp3/${String(nr).padStart(4, '0')}.mp3 bei Lautstärke ${t.vol}${['', ', zwinkert', ', rollt die Augen'][g]}${test ? ' (Test)' : ''}`;
+    if (g === 1) s.zwinkern = jetzt;                                   // sim.js lässt ein Auge zwinkern
+    if (g === 2) s.rollen = jetzt;                                     // sim.js lässt die Augen rollen
     return true;
   }
 

@@ -46,11 +46,12 @@
   // Blick und Blinzeln: leichte Augenbewegung wie das Gerät, Tempo nach „Charakter“
   let gx = 0, gy = 0, zx = 0, zy = 0, naechster = 0, blinzel = { L: 0, R: 0 }, t0 = performance.now();
   const blinzeln = (welche) => { const t = performance.now(); welche.forEach(w => blinzel[w] = t); };
-  let letztesZw = S.G()._sim.zwinkern || 0;
+  let letztesZw = S.G()._sim.zwinkern || 0, letztesRo = S.G()._sim.rollen || 0, rollStart = 0;
   S.an(was => {
-    if (was === '/cligner') blinzeln(['L', 'R']); if (was === '/clin') blinzeln(['R']);
-    const zw = S.G()._sim.zwinkern || 0;                               // Ton mit „Zwinkern beim Ton“
+    if (was === '/cligner') blinzeln(['L', 'R']); if (was === '/clin') blinzeln(['R']); if (was === '/rollen') rollStart = performance.now();
+    const zw = S.G()._sim.zwinkern || 0, ro = S.G()._sim.rollen || 0;  // Geste beim Ton
     if (zw !== letztesZw) { letztesZw = zw; blinzeln(['R']); }
+    if (ro !== letztesRo) { letztesRo = ro; rollStart = performance.now(); }
     zeichnen();
   });
 
@@ -90,6 +91,14 @@
     const tempo = [0.55, 1, 1.7][G.anim.caractere] || 1;
     if (t > naechster) { zx = (Math.random() * 2 - 1) * 14; zy = (Math.random() * 2 - 1) * 8; naechster = t + (900 + Math.random() * 2200) / tempo; if (Math.random() < .2) blinzeln(['L', 'R']); }
     gx += (zx - gx) * .18; gy += (zy - gy) * .18;
+    if (rollStart) {                                                   // Augenrollen wie daRollenBoucle (da_rollen.h)
+      const u = (t - rollStart) / 1400, gl = v => v * v * (3 - 2 * v), rx = 16, ry = 13;
+      if (u >= 1) { rollStart = 0; gx = gy = zx = zy = 0; naechster = t + 600; }
+      else if (u < .2) { const k = gl(u / .2); gx += (-rx - gx) * k; gy *= 1 - k; }
+      else if (u < .8) { const a = Math.PI + Math.PI * gl((u - .2) / .6); gx = rx * Math.cos(a); gy = ry * Math.sin(a); }
+      else { gx = rx * (1 - gl((u - .8) / .2)); gy = 0; }
+      if (rollStart) naechster = t + 600;
+    }
     const k = 0.35 + 0.65 * y.brightness / 255;
     const c = y.effect === 'arc-en-ciel' ? `hsl(${(t / 20) % 360} 90% ${35 * k}%)` : rgb(y.color, k * 1.4);
     for (const [id, w] of [['augeL', 'L'], ['augeR', 'R']]) {
