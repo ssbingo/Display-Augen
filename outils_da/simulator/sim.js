@@ -30,7 +30,9 @@
     <label class="z"><input type="checkbox" id="simOff"> Gerät nicht erreichbar</label>
     <div class="knoepfe"><button id="simEinr">Ersteinrichtung (Hotspot)</button><button id="simHeim">Im Heim-WLAN</button></div>
     <label class="z">Neue Version für die Update-Prüfung <input id="simVer" maxlength="20"></label>
-    <label class="z"><input type="checkbox" id="simPins"> Platine mit PIR- und Akku-Anschluss</label>
+    <label class="z"><input type="checkbox" id="simPins"> Platine mit PIR-, Akku- und DFPlayer-Anschluss</label>
+    <div class="knoepfe"><button id="simBew">Bewegung auslösen</button></div>
+    <p class="hint" id="simTon"></p>
     <label class="z">Akkuspannung <output id="simAkkuV"></output><input type="range" id="simAkku" min="3200" max="4200" step="10"></label>
     <div class="knoepfe"><button id="simReset">Alles zurücksetzen</button></div>
     <p class="klein">Testversion der Display-Augen-App mit simuliertem Gerät: Alle Befehle bleiben in diesem Browser.
@@ -73,6 +75,7 @@
     $('simOff').checked = G._sim.offline;
     $('simVer').value = G._sim.neueVersion;
     $('simPins').checked = G.sensoren.pir_pin >= 0;
+    $('simTon').textContent = G._sim.tonInfo || '';
     $('simAkku').value = G._sim.akkuMv; $('simAkkuV').textContent = (G._sim.akkuMv / 1000).toFixed(2).replace('.', ',') + ' V';
   }
 
@@ -114,7 +117,9 @@
   $('simPins').onchange = e => setze(G => {
     const an = e.target.checked;
     G.sensoren = { pir: an && G.sensoren.pir, akku: an && G.sensoren.akku, pir_pin: an ? 8 : -1, akku_pin: an ? 1 : -1 };
+    G.ton = { ...G.ton, an: an && G.ton.an, pin: an ? 44 : -1 };
   });
+  $('simBew').onclick = () => S.bewegung();
   $('simAkku').oninput = e => setze(G => G._sim.akkuMv = +e.target.value);
   $('simReset').onclick = () => { try { sessionStorage.clear(); localStorage.removeItem('lang'); } catch (e) {} S.neu(); location.reload(); };
 

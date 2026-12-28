@@ -111,6 +111,19 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 - Bewegungsmelder: **SR602** (Standard, 3,3 V) und als Alternative **HC-SR505** (5 V), umschaltbar mit Schiebeschalter
   SW1 (C&K PCM12SMTR, Extended Part) an J4, dazu C3/C4 gegen WLAN-Störungen. In Doku und App nur diese beiden nennen.
 
+## Ton bei Bewegung (src/da_ton.h, src/da_ton_web.h)
+
+- DFPlayer Mini an `PIN_TON` (XIAO S3: 44 = D7, nur TX, 9600 Baud, 1 kΩ in Reihe auf der Platine). Der ESP sendet nur,
+  Antworten des Players werden nicht gelesen; darum trägt der Nutzer die **Anzahl Titel** selbst ein.
+- SD-Karte: Ordner `mp3` mit `0001.mp3`, `0002.mp3` … (Befehl 0x12). Lautstärke wird vor jedem Titel gesendet.
+- Auslösung beim Anstieg des Bewegungsmelders (auch beim Aufwachen durch ihn); **Ruhezeit nach Zeitplan**
+  (`programmeVoulu() == 0` → still), Pause zwischen zwei Tönen. Testknopf spielt immer.
+- Einstellungen (Standard): an/aus (aus), Modus zufällig/nächster/fest (zufällig), fester Titel (1), Lautstärke 0–30 (20),
+  Pause 0–600 s (30), Anzahl Titel (1). NVS `da_ton`, `da_ton_mod`, `da_ton_nr`, `da_ton_vol`, `da_ton_pau`, `da_ton_anz`.
+- Befehl `POST /ton {an, modus, titel, vol, pause, anzahl, test}`; `/etat` → `ton` (mit `pin`, −1 = keine Karte in der App);
+  MQTT switch „Ton bei Bewegung“, select „Ton-Modus“, numbers, button „Ton abspielen“.
+- Befehle an den DFPlayer ohne `delay()` (Schrittfolge in `daTonBoucle`), damit der Render-Pfad nicht stockt.
+
 ## Updates und Upstream
 
 - **Online-Update** kommt aus dem eigenen Repo `ssbingo/Display-Augen` (öffentlich, sonst kann das Gerät die Releases

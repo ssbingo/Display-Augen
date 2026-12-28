@@ -1,11 +1,11 @@
-// Test der App (src/page_web.h) gegen ein nachgebautes Gerät, das /etat, /scan, /reseau, /figure und /sensoren wie die Firmware beantwortet.
+// Test der App (src/page_web.h) gegen ein nachgebautes Gerät, das /etat, /scan, /reseau, /figure, /sensoren und /ton wie die Firmware beantwortet.
 // Aufruf: outils_da/test_app/test_app.sh (zieht die Seite aus page_web.h und startet Chromium ohne Fenster)
 const http = require('http');
 const fs = require('fs');
 const { chromium } = require(process.env.PW_CORE);
 
 const html = fs.readFileSync(process.argv[2], 'utf8');
-let scen = 'ok', etat, offlineBis = 0, reseauPosts = [], figurPosts = [], sensorPosts = [], angefragt = [];
+let scen = 'ok', etat, offlineBis = 0, reseauPosts = [], figurPosts = [], sensorPosts = [], tonPosts = [], angefragt = [];
 
 function frisch() {
   offlineBis = 0;
@@ -23,6 +23,7 @@ function frisch() {
     pa_min: 0, pa: true, da: { sta: 'aucun', raison: 0, pa: true, pa_arret_s: -1 },
     figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7' },
     sensoren: { pir: false, akku: false, pir_pin: 8, akku_pin: 1 },
+    ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, pin: 44 },
   };
 }
 
@@ -59,6 +60,15 @@ const srv = http.createServer((req, res) => {
       const o = JSON.parse(b); sensorPosts.push(o);
       if ('pir' in o) etat.sensoren.pir = o.pir;
       if ('akku' in o) { etat.sensoren.akku = o.akku; if (o.akku) etat.batterie = 3920; else delete etat.batterie; }
+      res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(etat));
+    });
+    return;
+  }
+  if (req.url === '/ton' && req.method === 'POST') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const o = JSON.parse(b); tonPosts.push(o);
+      for (const k of ['an', 'modus', 'titel', 'vol', 'pause', 'anzahl']) if (k in o) etat.ton[k] = o[k];
+      etat.ton.modus_n = ['zufällig', 'nächster', 'fest'][etat.ton.modus];
       res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(etat));
     });
     return;
@@ -210,6 +220,42 @@ const pruefe = (ok, was) => { console.log((ok ? 'OK    ' : 'FEHLER') + ' ' + was
   p.setDefaultTimeout(5000); await p.evaluate(() => { localStorage.setItem('lang', 'en'); }); await p.reload();
   await p.waitForSelector('main', { state: 'visible' });
   pruefe((await text(p, '#sensT')) === 'Sensors', 'Englisch: „Sensors“');
+  await p.context().close();
+
+  // 8. Ton bei Bewegung: Schalter, Modus, fester Titel nur bei „Fest“, Zahlen, Lautstärke, Test; Karte nur mit Pin
+  frisch(); etat.reseau.ssid = 'HeimNetz'; etat.reseau.connecte = true; etat.da.sta = 'ok';
+  p = await neu();
+  await p.waitForSelector('main', { state: 'visible' });
+  await p.locator('nav button').nth(3).click();
+  pruefe(await p.isVisible('#tonCard') && (await text(p, '#tonT')) === 'Ton bei Bewegung', 'Karte „Ton bei Bewegung“ sichtbar');
+  pruefe(!(await p.isChecked('#tonOn')) && !(await p.isVisible('#tonNr')), 'aus, fester Titel verborgen');
+  pruefe((await p.locator('#tonMod button').allTextContents()).join() === 'Zufällig,Nächster,Fest', 'Modi Zufällig/Nächster/Fest');
+  await p.locator('#tonOn + span').click();
+  await p.waitForFunction(() => document.getElementById('tonOn').checked);
+  pruefe(JSON.stringify(tonPosts.at(-1)) === '{"an":true}', 'POST /ton {an:true}');
+  await p.locator('#tonMod button').nth(2).click();
+  await p.waitForSelector('#tonNr', { state: 'visible' });
+  pruefe(JSON.stringify(tonPosts.at(-1)) === '{"modus":2}', 'POST /ton {modus:2}, fester Titel sichtbar');
+  await p.fill('#tonNr', '7'); await p.locator('#tonNr').press('Tab');
+  await p.waitForFunction(() => true); await p.waitForTimeout(300);
+  pruefe(JSON.stringify(tonPosts.at(-1)) === '{"titel":7}', 'POST /ton {titel:7}');
+  await p.fill('#tonAnz', '12'); await p.locator('#tonAnz').press('Tab'); await p.waitForTimeout(300);
+  pruefe(JSON.stringify(tonPosts.at(-1)) === '{"anzahl":12}', 'POST /ton {anzahl:12}');
+  await p.locator('#tonVol').evaluate(e => { e.value = 25; e.dispatchEvent(new Event('change')); }); await p.waitForTimeout(300);
+  pruefe(JSON.stringify(tonPosts.at(-1)) === '{"vol":25}', 'POST /ton {vol:25}');
+  await p.locator('#tonTest').click(); await p.waitForTimeout(300);
+  pruefe(JSON.stringify(tonPosts.at(-1)) === '{"test":true}', 'Testknopf: POST /ton {test:true}');
+  await p.waitForTimeout(5500);
+  pruefe(await p.isChecked('#tonOn') && (await p.inputValue('#tonAnz')) === '12' && (await text(p, '#tonVolV')) === '25', 'Werte bleiben nach Statusabfrage');
+  await p.evaluate(() => { localStorage.setItem('lang', 'fr'); }); await p.reload();
+  await p.waitForSelector('main', { state: 'visible' });
+  pruefe((await text(p, '#tonT')) === 'Son au passage', 'Französisch: „Son au passage“');
+  await p.context().close();
+  frisch(); etat.reseau.ssid = 'HeimNetz'; etat.reseau.connecte = true; etat.da.sta = 'ok'; etat.ton.pin = -1;
+  p = await neu();
+  await p.waitForSelector('main', { state: 'visible' });
+  await p.locator('nav button').nth(3).click();
+  pruefe(!(await p.isVisible('#tonCard')), 'ohne DFPlayer keine Ton-Karte');
   await p.context().close();
 
   await browser.close(); srv.close();
