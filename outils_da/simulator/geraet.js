@@ -25,7 +25,7 @@
     sensoren: { pir: false, akku: false, pir_pin: 8, akku_pin: 1 },
     ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, pin: 44 },
     figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7', brauen: false },
-    _sim: { offline: false, akkuMv: 3920, neueVersion: '1.9-da.8', tonLetzter: 0, tonZuletzt: 0, tonInfo: '' },
+    _sim: { offline: false, akkuMv: 3920, neueVersion: '1.9-da.9', tonLetzter: 0, tonZuletzt: 0, tonInfo: '' },
   });
   let G;
   try { G = JSON.parse(sessionStorage.getItem(SCHLUESSEL)) || neu(); } catch (e) { G = neu(); }
