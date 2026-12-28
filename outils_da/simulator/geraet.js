@@ -1,5 +1,5 @@
 // Display-Augen – simuliertes Gerät für die App im Browser (ohne ESP32).
-// Fängt fetch() und XMLHttpRequest der App ab und beantwortet /etat, /yeux, /nez, /anim, /prog, /figure, /sensoren, /ton, /rollen,
+// Fängt fetch() und XMLHttpRequest der App ab und beantwortet /etat, /yeux, /nez, /anim, /prog, /figure, /sensoren, /ton, /rollen, /nicken,
 // /reseau, /scan, /maj … so wie die Firmware (src/web.h, commandes.h, programme.h, da_*_web.h).
 // Der Zustand bleibt beim Neuladen erhalten (sessionStorage), weil die App nach WLAN-Änderung und Update neu lädt.
 (() => {
@@ -126,7 +126,7 @@
     if (befehle[pfad]) { befehle[pfad](d); melden(pfad); return json(); }
     if (pfad === '/heure') return json();
     if (pfad === '/langue') { G.langue = ['fr', 'en', 'de'].includes(d.l) ? d.l : ''; sichern(); return antwort(204, null); }
-    if (pfad === '/cligner' || pfad === '/clin' || pfad === '/rollen') { melden(pfad); return antwort(204, null); }
+    if (pfad === '/cligner' || pfad === '/clin' || pfad === '/rollen' || pfad === '/nicken') { melden(pfad); return antwort(204, null); }
     if (pfad === '/maj/installer') {
       G.maj.en_cours = true; melden(pfad);
       setTimeout(() => { G.version = G.maj.derniere || G.version; G.maj = { derniere: G.version, notes: '', erreur: '', dispo: false, en_cours: false }; melden('maj'); }, 4000);
@@ -151,7 +151,7 @@
   }
 
   // ---------------------------------------------------------------- fetch und XMLHttpRequest umleiten
-  const eigen = u => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^\/(etat|scan|yeux|nez|anim|prog|figure|sensoren|ton|heure|langue|cligner|clin|rollen|reseau|maj)/.test(x.pathname) ? x.pathname : null; } catch (e) { return null; } };
+  const eigen = u => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^\/(etat|scan|yeux|nez|anim|prog|figure|sensoren|ton|heure|langue|cligner|clin|rollen|nicken|reseau|maj)/.test(x.pathname) ? x.pathname : null; } catch (e) { return null; } };
   const echtFetch = window.fetch.bind(window);
   window.fetch = (u, opt) => { const p = eigen(typeof u === 'string' ? u : u.url); return p ? geraet(p, opt) : echtFetch(u, opt); };
 

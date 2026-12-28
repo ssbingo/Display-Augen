@@ -25,7 +25,8 @@
 > next or fixed track, volume, pause and number of tracks are set in the app or in Home Assistant; off by default.
 > When the track starts the figure can wink, roll its eyes, nod or pick one at random (gesture with sound).
 >
-> **Eye roll:** a third button next to blink and wink (also a Home Assistant button) makes the eyes roll over the top.
+> **Eye roll and nod:** two more buttons next to blink and wink (also Home Assistant buttons) make the eyes roll over
+> the top or nod.
 >
 > **Carrier PCB:** a 50 × 70 mm, 4-layer, all-SMD KiCad board for the XIAO ESP32-S3 and a DFPlayer Mini with
 > XH connectors for both displays, power, nose, PIR, battery and speaker is in `hardware/traegerplatine/` (German documentation, JLCPCB-ready).

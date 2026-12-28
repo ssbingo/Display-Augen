@@ -48,7 +48,7 @@
   const blinzeln = (welche) => { const t = performance.now(); welche.forEach(w => blinzel[w] = t); };
   let letztesZw = S.G()._sim.zwinkern || 0, letztesRo = S.G()._sim.rollen || 0, letztesNi = S.G()._sim.nicken || 0, rollStart = 0, nickStart = 0;
   S.an(was => {
-    if (was === '/cligner') blinzeln(['L', 'R']); if (was === '/clin') blinzeln(['R']); if (was === '/rollen') rollStart = performance.now();
+    if (was === '/cligner') blinzeln(['L', 'R']); if (was === '/clin') blinzeln(['R']); if (was === '/rollen') rollStart = performance.now(); if (was === '/nicken') nickStart = performance.now();
     const zw = S.G()._sim.zwinkern || 0, ro = S.G()._sim.rollen || 0;  // Geste beim Ton
     if (zw !== letztesZw) { letztesZw = zw; blinzeln(['R']); }
     if (ro !== letztesRo) { letztesRo = ro; rollStart = performance.now(); }
