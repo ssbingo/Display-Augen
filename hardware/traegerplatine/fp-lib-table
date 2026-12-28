@@ -1,4 +1,4 @@
 (fp_lib_table
   (version 7)
-  (lib (name "Seeed_Studio_XIAO_Series")(type "KiCad")(uri "${KIPRJMOD}/bibliothek/Seeed_Studio_XIAO_Series.pretty")(options "")(descr "Seeed Studio OPL_Kicad_Library (CC BY-SA 4.0), angepasst"))
+  (lib (name "da_traeger")(type "KiCad")(uri "${KIPRJMOD}/bibliothek/da_traeger.pretty")(options "")(descr "Display-Augen Trägerplatine: SMD-Stecker, Buchsenleisten, Modulumrisse (werkzeug/footprints.py)"))
 )

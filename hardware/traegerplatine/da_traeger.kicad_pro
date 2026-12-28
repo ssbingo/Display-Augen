@@ -313,6 +313,18 @@
         "pattern": "/BAT+"
       },
       {
+        "netclass": "Power",
+        "pattern": "/PIR_VCC"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SPK1"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SPK2"
+      },
+      {
         "netclass": "Masse",
         "pattern": "GND"
       }

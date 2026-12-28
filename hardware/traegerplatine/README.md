@@ -1,16 +1,18 @@
 # Trägerplatine für XIAO ESP32-S3 (Display-Augen)
 
-Platine 50 × 50 mm, zweilagig, 1,6 mm, vier M3-Löcher in den Ecken (4 mm vom Rand). Der Seeed Studio XIAO ESP32-S3
-wird auf zwei Buchsenleisten gesteckt, alle Anschlüsse sind steckbar (JST-XH, Raster 2,5 mm). Die SMD-Bauteile
-bestückt JLCPCB, Buchsenleisten und Stecker werden von Hand gelötet.
+Platine **v2.0**: 50 × 70 mm, vierlagig, 1,6 mm, vier M3-Löcher in den Ecken (4 mm vom Rand). Der Seeed Studio
+XIAO ESP32-S3 und ein **DFPlayer Mini** (Ton bei Bewegung) werden auf SMD-Buchsenleisten gesteckt. Alle Anschlüsse
+sind steckbar (stehende XH-Stecker in SMD, Raster 2,54 mm). **Alle Teile sind SMD und werden von JLCPCB bestückt**,
+von Hand gelötet wird nichts mehr. Die zweilagige Fassung v1.0 (50 × 50 mm, ohne DFPlayer, THT-Stecker) steht in der
+Git-Geschichte (Stand vor PR #21).
 
 ![Oberseite](doku/platine_top.png)
 
 | Datei | Inhalt |
 |---|---|
 | `da_traeger.kicad_pro/_sch/_pcb` | KiCad-9-Projekt |
-| `fertigung/da_traeger_gerber_jlcpcb.zip` | Gerber- und Bohrdaten |
-| `fertigung/da_traeger_bom_jlcpcb.csv` | Stückliste mit LCSC-Nummern (JLCPCB „Basic Parts“) |
+| `fertigung/da_traeger_gerber_jlcpcb.zip` | Gerber- und Bohrdaten (4 Lagen) |
+| `fertigung/da_traeger_bom_jlcpcb.csv` | Stückliste mit LCSC-Nummern |
 | `fertigung/da_traeger_cpl_jlcpcb.csv` | Bestückungsliste (Positionen, Drehung) |
 | `doku/` | Schaltplan als PDF, Ansichten oben, unten, seitlich, Bohrbild der Befestigungslöcher (`befestigung.png/.pdf/.svg`), Bestückungszeichnung (`bestueckung.png`), 1:1-Ausdruck (`platine_1zu1.pdf`) |
 
@@ -25,16 +27,33 @@ bestückt JLCPCB, Buchsenleisten und Stecker werden von Hand gelötet.
 | J4 PIR | VCC (3,3 V oder 5 V, Schalter SW1), OUT, GND | Bewegungsmelder SR602 oder HC-SR505 an D9 |
 | J5 AKKU | BAT+, GND | LiPo 1S, Spannungsteiler 220k/220k an D0 |
 | J7 XIAO BAT | BAT+, GND | Kabel zu den BAT-Pads auf der XIAO-Unterseite |
+| J8 LAUTSPR. | SPK1, SPK2 | Lautsprecher 8 Ω (bis 3 W) am DFPlayer |
+| J9/J10 | Buchsenleisten 1 × 7, 8,5 mm | XIAO ESP32-S3, USB-C zeigt zur Oberkante |
+| J11/J12 | Buchsenleisten 1 × 8, 5,0 mm | DFPlayer Mini, SD-Schlitz zur Unterkante („SD“) |
 
-Die Pinnamen stehen neben den Display-Steckern auf beiden Seiten der Platine, die der kleinen Stecker auf der
+Die Pinnamen stehen neben den Display-Steckern auf beiden Seiten der Platine, die aller Stecker auf der
 Rückseite. Die Reihenfolge an J1/J2 folgt der Beschriftung der GC9A01-Module (VCC GND SCL SDA DC CS RST BLK).
 Vor dem Crimpen mit dem eigenen Display vergleichen: Manche Module haben eine andere Reihenfolge.
 
 Belegung wie in `src/config.h` (Block `CARTE_XIAO_S3`): SCK D8, MOSI D10, DC D3, RST D4, CS D1/D2, BLK D5,
-Nase D6, PIR D9, Akkumessung D0. Der PIR liegt auf D9 (GPIO8), weil nur GPIO0–21 den ESP32-S3 aus dem
+Nase D6, PIR D9, Akkumessung D0, DFPlayer D7. Der PIR liegt auf D9 (GPIO8), weil nur GPIO0–21 den ESP32-S3 aus dem
 Tiefschlaf wecken können (D7 = GPIO44 kann das nicht). Bewegungsmelder und Akkumessung sind in der Firmware
 eingebaut (`PIN_PIR` 8, `PIN_VBAT` 1 in `src/da_config.h`) und werden in der App unter Einstellungen → Sensoren
 oder in Home Assistant eingeschaltet, Standard ist aus.
+
+### Ton bei Bewegung (DFPlayer Mini)
+
+- Der DFPlayer steckt auf J11/J12 (Reihenabstand 18,03 mm, Maße nach der DFRobot-Zeichnung DFR0299 v1.1; HW-247A
+  und andere Nachbauten haben dieselbe Belegung). Pin 1 (VCC) oben links, der SD-Schlitz zeigt zur Unterkante, die
+  Karte lässt sich also wechseln, ohne das Modul abzuziehen.
+- D7 (GPIO44) → R5 1 kΩ → RX des DFPlayers. Die Firmware sendet nur (`src/da_ton.h`), TX und BUSY bleiben offen.
+  Der Widerstand dämpft das bekannte Brummen, wenn 3,3-V-Logik auf den 5-V-Player trifft.
+- Versorgung +5V mit C5 (22 µF) und C6 (100 nF) direkt am Modul. Im reinen Akkubetrieb ist +5V spannungslos,
+  dann spielt der DFPlayer nicht.
+- Lautsprecher an J8 (SPK1/SPK2, Polung egal). SPK1/SPK2 sind bei manchen Nachbauten gegenüber DFRobot vertauscht;
+  für einen einzelnen Lautsprecher spielt das keine Rolle.
+- SD-Karte (FAT32): Ordner `mp3` mit `0001.mp3`, `0002.mp3` … In der App unter Einstellungen → „Ton bei Bewegung“
+  die Anzahl der Titel eintragen; dort auch Modus (zufällig, nächster, fest), Lautstärke und Pause.
 
 ### Bewegungsmelder
 
@@ -56,16 +75,18 @@ oder in Home Assistant eingeschaltet, Standard ist aus.
 
 ![Bohrbild](doku/befestigung.png)
 
-4 × Ø 3,2 mm, Lochmitten 4,0 mm von den Kanten, Abstand 42,0 × 42,0 mm. `doku/befestigung.pdf` ist im Maßstab 1:1
+4 × Ø 3,2 mm, Lochmitten 4,0 mm von den Kanten, Abstand 42,0 × 62,0 mm. `doku/befestigung.pdf` ist im Maßstab 1:1
 (A4 ohne Skalierung drucken), `befestigung.svg` lässt sich direkt ins CAD importieren (Einheit mm).
 
 ## Strom
 
 - 5 V an J3 laufen über D1 (SS14) zum 5V-Pin des XIAO. Seeed verlangt diese Diode, weil der 5V-Pin direkt an
   VBUS hängt: Ohne sie würde bei gestecktem USB-Kabel in den Computer zurückgespeist.
+- D1 und C1 sitzen unter dem XIAO, ebenso der Spannungsteiler R2/R3/C2 der Akkumessung.
 - Die rote Betriebs-LED D2 hängt an 3,3 V (2,2 kΩ, etwa 0,7 mA) und leuchtet bei jeder Stromquelle.
 - Akku: Details im nächsten Abschnitt. Geladen wird der Akku vom XIAO, sobald 5 V an J3 oder USB anliegen.
-- Im reinen Akkubetrieb ist +5V spannungslos, die Nase (WS2812B) bleibt dann dunkel.
+- Im reinen Akkubetrieb ist +5V spannungslos, die Nase (WS2812B) bleibt dann dunkel und der DFPlayer stumm.
+- Lagenaufbau: oben Signale, In1 durchgehende Massefläche, In2 Signale und Masse, unten Signale und Masse.
 
 ## Akku anschließen (J5 und J7)
 
@@ -86,7 +107,7 @@ So wird es verdrahtet:
    dem Seeed-Pinout prüfen). Am besten, bevor der XIAO in die Buchsenleisten gesteckt wird.
 2. Die Litzen zwischen den Buchsenleisten nach außen führen und einen 2-poligen JST-XH-Stecker crimpen:
    BAT+ an Pin 1 (+), BAT− an Pin 2 (−), wie auf der Platine neben J7 beschriftet.
-3. Den Stecker in J7 „XIAO BAT“ stecken, den Akku in J5 „AKKU“.
+3. Den Stecker in J7 „XIAO-BAT“ stecken, den Akku in J5 „AKKU“.
 
 Damit fließt der Akkustrom J5 → Platine → J7 → XIAO. Ohne Akku bleiben J5 und J7 leer. Wird der Akku direkt an
 den XIAO gelötet, läuft die Figur auch, nur ohne Akkumessung.
@@ -95,25 +116,25 @@ den XIAO gelötet, läuft die Figur auch, nur ohne Akkumessung.
 
 ![Bestückung](doku/bestueckung.png)
 
-JLCPCB (SMD-Bestückung oben): Gerber-ZIP hochladen, „PCB Assembly“ wählen, BOM und CPL hochladen. Alle
+JLCPCB bestückt die ganze Oberseite: Gerber-ZIP hochladen, „PCB Assembly“ wählen, BOM und CPL hochladen. Alle
 Einstellungen stehen in [`fertigung/BESTELLEN.md`](fertigung/BESTELLEN.md), ein 1:1-Ausdruck zum Gegenhalten in
-`doku/platine_1zu1.pdf`. In der
-Bestückungsvorschau prüfen, dass der Kathodenstrich von D1 (SS14) und D2 (LED) zur Markierung im Bestückungsdruck
-zeigt. JLCPCB dreht manche Bauformen anders als KiCad. SW1 (C&K PCM12SMTR, LCSC C221841) ist kein „Basic Part“:
-JLCPCB berechnet dafür einmalig eine Rüstgebühr für „Extended Parts“. In der Vorschau prüfen, dass der Hebel zum
-PIR-Stecker hin zeigt.
+`doku/platine_1zu1.pdf`. Widerstände, Kondensatoren, D1 und D2 sind „Basic Parts“. SW1, die XH-Stecker und die
+Buchsenleisten sind „Extended Parts“ (einmalige Rüstgebühr je Teilenummer). In der Bestückungsvorschau Pin 1
+der Stecker, die Kathoden von D1/D2 und den Hebel von SW1 prüfen (Liste in `BESTELLEN.md`).
 
-Von Hand löten:
+| Teil | LCSC | Hinweis |
+|---|---|---|
+| XH 8-polig stehend SMD (J1, J2) | C146131 | BOOMELE, **Raster 2,54 mm** |
+| XH 3-polig stehend SMD (J4, J6) | C146126 | BOOMELE, Raster 2,54 mm |
+| XH 2-polig stehend SMD (J3, J5, J7, J8) | C146125 | BOOMELE, Raster 2,54 mm |
+| Buchsenleiste 1 × 7, 8,5 mm, SMD (J9, J10) | C46635843 | für den XIAO |
+| Buchsenleiste 1 × 8, 5,0 mm, SMD (J11, J12) | C55218892 | für den DFPlayer |
 
-| Anzahl | Teil |
-|---|---|
-| 2 | Buchsenleiste 1 × 7, 2,54 mm, 8,5 mm hoch (für den XIAO, Reihenabstand 15,24 mm) |
-| 2 | JST B8B-XH-A (8-polig, stehend) |
-| 2 | JST B3B-XH-A (3-polig, stehend) |
-| 3 | JST B2B-XH-A (2-polig, stehend) |
+Die SMD-XH-Stecker haben 2,54 mm Raster wie die üblichen „XH2.54“-Kabelsätze. Original-JST-XH hat 2,50 mm; bei
+2 und 3 Polen passt beides, beim 8-poligen Display-Stecker passende „XH2.54“-Gehäuse nehmen.
 
-Tipp: Den XIAO mit Stiftleisten in die Buchsenleisten stecken und erst dann die Buchsenleisten einlöten, dann stehen
-sie gerade.
+Von Hand bleibt nur: XIAO und DFPlayer aufstecken (beide mit Stiftleisten), Kabel crimpen, Akku-Litzen an den
+XIAO löten (siehe oben).
 
 ## Befestigung
 
@@ -128,6 +149,8 @@ Hülse lang ist. Durchmesser der Bohrung für die Hülse nach Angabe von Ruthex.
   Vor der Bestellung `doku/platine_1zu1.pdf` ohne Skalierung drucken und das Board darauflegen.
 - Pinreihenfolge der Display-Module (siehe oben).
 - Lage des 3D-Modells: per Rendering geprüft, nicht gegen echte Buchsenleisten gemessen.
+- Reihenabstand des gelieferten DFPlayers (Soll 18,03 mm Pinmitte zu Pinmitte) mit dem Messschieber prüfen.
+- Pinfolge und Drehung der SMD-Stecker in der JLCPCB-Vorschau (EasyEDA-Footprints als Vorlage).
 
 ## Neu erzeugen
 
@@ -137,20 +160,22 @@ Alles entsteht aus `werkzeug/bauteile.py` (Bauteile, Netze, Lage):
 ./bauen.sh /pfad/zu/freerouting.jar    # https://github.com/freerouting/freerouting/releases (getestet: 2.6.0)
 ```
 
-Das Skript holt die Seeed-Dateien (`werkzeug/hole_seeed.sh`) und erzeugt Bibliothek, Schaltplan und Platine.
+Das Skript holt die 3D-Modelle (`werkzeug/hole_seeed.sh`, `werkzeug/hole_easyeda.sh`) und erzeugt Bibliothek
+(Symbole: `werkzeug/bibliothek.py`, SMD-Footprints: `werkzeug/footprints.py`), Schaltplan und Platine.
 Danach prüft es ERC und DRC samt Schaltplanabgleich. Die Leiterbahnen zieht Freerouting, Masseflächen und
 Stitching-Vias setzt `werkzeug/routen.py`. Zum Schluss entstehen die Fertigungsdaten und die Ansichten.
-Voraussetzungen: KiCad 9 mit Python-Modul `pcbnew`, Java 21 oder neuer.
+Voraussetzungen: KiCad 9 mit Python-Modul `pcbnew`, Java 21 oder neuer, Python-venv (für `easyeda2kicad`).
 
 ## Lizenz und Herkunft
 
 - Diese Platine ist Teil von Display-Augen und steht wie das ganze Repository unter der
   **PolyForm Noncommercial License 1.0.0** (<https://polyformproject.org/licenses/noncommercial/1.0.0>, siehe
   `LICENSE` im Hauptordner). Keine kommerzielle Nutzung: kein Verkauf von Platinen, Geräten oder Bausätzen.
-- XIAO-Footprint `bibliothek/Seeed_Studio_XIAO_Series.pretty/XIAO-ESP32-S3-DIP.kicad_mod`: Seeed Studio,
-  [OPL_Kicad_Library](https://github.com/Seeed-Studio/OPL_Kicad_Library) (Commit `b0035c51`), Lizenz
-  **CC BY-SA 4.0**. Angepasst: SMD-Zusatzpads und Verweise auf fremde 3D-Modelle entfernt, Bauteilart
-  Durchsteckmontage, eigenes 3D-Modell. Die angepasste Datei steht ebenfalls unter CC BY-SA 4.0.
+- Footprints in `bibliothek/da_traeger.pretty`: eigene Arbeit (`werkzeug/footprints.py`); Padmaße nach den
+  Datenblättern bzw. den Landepads im JLCPCB/LCSC-Katalog. Die XIAO-Pinlage (Raster 2,54 mm, Reihen 15,24 mm,
+  Umriss) folgt der Seeed-Zeichnung, der Seeed-Footprint selbst wird nicht mehr verwendet.
 - 3D-Modell `XIAO-ESP32S3 v2.step`: von Seeed Studio, ohne Lizenzangabe. Deshalb nicht im Repository,
   `werkzeug/hole_seeed.sh` lädt es von files.seeedstudio.com nach `3d/`.
-- Symbol `XIAO_ESP32S3` und alle übrigen Teile: eigene Arbeit bzw. KiCad-Standardbibliotheken.
+- 3D-Modelle der SMD-Stecker und Buchsenleisten: aus dem EasyEDA/LCSC-Katalog, ohne Lizenzangabe. Nicht im
+  Repository, `werkzeug/hole_easyeda.sh` lädt sie mit `easyeda2kicad` nach `3d/`. Sie dienen nur den Ansichten.
+- Symbole `XIAO_ESP32S3`, `DFPlayer_Mini` und alle übrigen Teile: eigene Arbeit bzw. KiCad-Standardbibliotheken.

@@ -3,11 +3,11 @@
 	(generator "eeschema")
 	(generator_version "9.0")
 	(uuid "2b1b77c2-f2ac-508a-8832-97760eec3272")
-	(paper "A4")
+	(paper "A3")
 	(title_block
 		(title "Display-Augen Trägerplatine")
-		(date "2026-12-22")
-		(rev "1.0")
+		(date "2026-12-28")
+		(rev "2.0")
 		(company "Display-Augen (nicht-kommerziell)")
 		(comment 1 "PolyForm Noncommercial 1.0.0 – https://polyformproject.org/licenses/noncommercial/1.0.0")
 	)
@@ -315,6 +315,293 @@
 						)
 					)
 					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector_Generic:Conn_01x07"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x07"
+				(at 0 -10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Conn_01x07_1_1"
+				(rectangle
+					(start -1.27 8.89)
+					(end 1.27 -8.89)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1521,10 +1808,370 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "da_traeger:DFPlayer_Mini"
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board no)
+			(property "Reference" "U"
+				(at 0 12.7 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "DFPlayer_Mini"
+				(at 0 -12.7 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 -15.24 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://wiki.dfrobot.com/dfr0299"
+				(at 0 -17.78 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "DFPlayer Mini MP3-Modul (steckbar auf J11/J12)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "DFPlayer_Mini_0_1"
+				(rectangle
+					(start -12.7 11.43)
+					(end 12.7 -11.43)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(text "SD"
+					(at 0 10.16 0)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(symbol "DFPlayer_Mini_1_1"
+				(pin power_in line
+					(at -15.24 8.89 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 6.35 0)
+					(length 2.54)
+					(name "RX"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -15.24 3.81 0)
+					(length 2.54)
+					(name "TX"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -15.24 1.27 0)
+					(length 2.54)
+					(name "DAC_R"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -15.24 -1.27 0)
+					(length 2.54)
+					(name "DAC_L"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -15.24 -3.81 0)
+					(length 2.54)
+					(name "SPK1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -15.24 -6.35 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -15.24 -8.89 0)
+					(length 2.54)
+					(name "SPK2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 8.89 180)
+					(length 2.54)
+					(name "BUSY"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 6.35 180)
+					(length 2.54)
+					(name "USB-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 3.81 180)
+					(length 2.54)
+					(name "USB+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 15.24 1.27 180)
+					(length 2.54)
+					(name "ADKEY2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 15.24 -1.27 180)
+					(length 2.54)
+					(name "ADKEY1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 15.24 -3.81 180)
+					(length 2.54)
+					(name "IO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 -6.35 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 15.24 -8.89 180)
+					(length 2.54)
+					(name "IO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "da_traeger:XIAO_ESP32S3"
 			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
+			(in_bom no)
+			(on_board no)
 			(property "Reference" "U"
 				(at 0 11.43 0)
 				(effects
@@ -1541,7 +2188,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-ESP32-S3-DIP"
+			(property "Footprint" ""
 				(at 0 -13.97 0)
 				(effects
 					(font
@@ -1559,7 +2206,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Seeed Studio XIAO ESP32-S3 (steckbar, 14 Randpins)"
+			(property "Description" "Seeed Studio XIAO ESP32-S3 (steckbar auf J9/J10, 14 Randpins)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -2319,8 +2966,8 @@
 		(at 120.65 88.9 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(dnp no)
 		(uuid "904b1697-e24d-532f-8bc8-c27f83f12954")
 		(property "Reference" "U1"
@@ -2339,7 +2986,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-ESP32-S3-DIP"
+		(property "Footprint" ""
 			(at 120.65 88.9 0)
 			(effects
 				(font
@@ -2357,7 +3004,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "auf 2x Buchsenleiste 1x7, 2,54 mm, 8,5 mm hoch"
+		(property "Description" "steckt auf J9/J10"
 			(at 120.65 88.9 0)
 			(effects
 				(font
@@ -2868,9 +3515,2355 @@
 		)
 		(uuid "a6867268-4682-5ae7-909b-6c361f8d7e5e")
 	)
+	(wire
+		(pts
+			(xy 140.97 96.52)
+			(xy 143.51 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5289aea-5bc9-5a9c-ad8f-651bd403aa16")
+	)
+	(label "TON_TX"
+		(at 143.51 96.52 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b6da9355-8a50-59db-9cb4-7a4579774fd5")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x07")
+		(at 284.48 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "731f1654-e41e-52bc-ad43-302171b6b9af")
+		(property "Reference" "J9"
+			(at 284.48 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "XIAO links"
+			(at 284.48 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "da_traeger:DA_Buchse_SMD_1x07_P2.54_H8.5"
+			(at 284.48 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Buchsenleiste XIAO D0–D6 (Pin 1 = D0, oben)"
+			(at 284.48 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C46635843"
+			(at 284.48 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "84f91947-a647-52a7-9353-b596c40d3235")
+		)
+		(pin "2"
+			(uuid "821b1186-3d44-58ac-a3b8-971ca5c46097")
+		)
+		(pin "3"
+			(uuid "a94e2265-01f1-59d1-aa89-37c582a146b9")
+		)
+		(pin "4"
+			(uuid "d226de75-a3cf-5e9c-afa1-5df68a57872e")
+		)
+		(pin "5"
+			(uuid "6212b4b1-882a-56bd-ba55-9f7086d99504")
+		)
+		(pin "6"
+			(uuid "2bc4dad7-e2c9-5705-a6e0-81588aff76d4")
+		)
+		(pin "7"
+			(uuid "0fa690d1-8907-597d-a3d8-0a2b1f4cbf67")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "J9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 279.4 43.18)
+			(xy 276.86 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25ec6b57-25e7-553b-919e-56d5da7ef162")
+	)
+	(label "VBAT_ADC"
+		(at 276.86 43.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ba81c575-11a1-52ae-bdc3-a8f7d9ed772b")
+	)
+	(wire
+		(pts
+			(xy 279.4 45.72)
+			(xy 276.86 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d37bb43d-6620-5a07-917e-5c414379499b")
+	)
+	(label "CS_L"
+		(at 276.86 45.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "da4f0131-cac0-5c1c-a3c0-16fcf0eb0fd5")
+	)
+	(wire
+		(pts
+			(xy 279.4 48.26)
+			(xy 276.86 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51ac3365-66b4-5837-8cfd-ffcfe64ec9ad")
+	)
+	(label "CS_R"
+		(at 276.86 48.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "45aaa8dd-f616-557b-8369-56faae09c2ab")
+	)
+	(wire
+		(pts
+			(xy 279.4 50.8)
+			(xy 276.86 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce97983a-e1c1-5d57-99f2-255b55660f02")
+	)
+	(label "DC"
+		(at 276.86 50.8 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a01d55e6-4c70-54d3-9f09-83495a254158")
+	)
+	(wire
+		(pts
+			(xy 279.4 53.34)
+			(xy 276.86 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f17cb4fe-81ff-5cfd-add9-d1d9a0b6f5f7")
+	)
+	(label "RST"
+		(at 276.86 53.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b48784a4-89cd-540e-9aed-12361f7c04c2")
+	)
+	(wire
+		(pts
+			(xy 279.4 55.88)
+			(xy 276.86 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82202b76-7e9c-53e4-92f9-7047463fd983")
+	)
+	(label "BLK"
+		(at 276.86 55.88 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a93f15e2-1a74-530e-96eb-ee6cd71eac21")
+	)
+	(wire
+		(pts
+			(xy 279.4 58.42)
+			(xy 276.86 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d882bdd0-01d2-5ddd-9236-a3cff234a585")
+	)
+	(label "NOSE_IO"
+		(at 276.86 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7ec75665-1898-5545-b1f1-cff84c25e3b6")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x07")
+		(at 335.28 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b88e5e0e-807c-534e-bd11-18bd0e78b812")
+		(property "Reference" "J10"
+			(at 335.28 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "XIAO rechts"
+			(at 335.28 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "da_traeger:DA_Buchse_SMD_1x07_P2.54_H8.5"
+			(at 335.28 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Buchsenleiste XIAO 5V, GND, 3V3, D10–D7 (Pin 1 = 5V, oben)"
+			(at 335.28 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C46635843"
+			(at 335.28 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ed95fb7c-e78c-5204-83cf-d3936a34064e")
+		)
+		(pin "2"
+			(uuid "c856205d-cb20-5d5f-9179-c76167d1efd2")
+		)
+		(pin "3"
+			(uuid "5e0b2169-b3aa-51a1-95fb-73b69d879cd5")
+		)
+		(pin "4"
+			(uuid "78f4dfdb-dd73-54dc-a06e-05fce36ffbb5")
+		)
+		(pin "5"
+			(uuid "2a7421ae-cbda-5801-ba66-674be0efaf86")
+		)
+		(pin "6"
+			(uuid "6a9fc3f0-99fa-5fc5-8d8d-005115d7c64c")
+		)
+		(pin "7"
+			(uuid "a56d4062-241a-5a1f-aa69-aee2c629d1c0")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "J10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 330.2 43.18)
+			(xy 327.66 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9545d2f-79b0-54fb-9089-b719034882f3")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 327.66 43.18 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "76d968a3-af66-5207-908a-f24ef5d3aa1b")
+		(property "Reference" "#PWR04"
+			(at 327.66 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 322.58 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.66 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.66 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 327.66 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "90eb4f14-553f-599b-9c7f-aaec8cbcc681")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 330.2 45.72)
+			(xy 327.66 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e10e7ed-402b-56a1-b81c-3dbbbda2b1c0")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 327.66 45.72 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "1bc39fda-0c46-51aa-9738-9fbe34d5512a")
+		(property "Reference" "#PWR05"
+			(at 327.66 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 322.58 45.72 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.66 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.66 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 327.66 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d81a7992-3431-5e51-990b-953b7f6b7880")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 330.2 48.26)
+			(xy 327.66 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5627de5-afe0-5289-8b64-5ec7239ea8ce")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 327.66 48.26 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "da9b58d2-da97-5123-aa56-01be9eafb1f0")
+		(property "Reference" "#PWR06"
+			(at 327.66 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 322.58 48.26 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.66 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.66 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 327.66 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a52eeb8b-c161-59b8-91e1-0575983ab6cf")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 330.2 50.8)
+			(xy 327.66 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5869541b-ec5d-5328-ad61-cfe7163b7c3e")
+	)
+	(label "MOSI"
+		(at 327.66 50.8 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0e0e0a51-fa15-531b-87ac-86317fa1148f")
+	)
+	(wire
+		(pts
+			(xy 330.2 53.34)
+			(xy 327.66 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b41e3c24-4c98-5f93-a719-22262b67c29b")
+	)
+	(label "PIR"
+		(at 327.66 53.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0541bd7a-35e2-51af-bf46-dc3619e3701b")
+	)
+	(wire
+		(pts
+			(xy 330.2 55.88)
+			(xy 327.66 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e812be0-507d-57b4-a47f-0ffdd7eed0d4")
+	)
+	(label "SCK"
+		(at 327.66 55.88 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5fe90a90-b07a-518e-b655-a5e33af6b721")
+	)
+	(wire
+		(pts
+			(xy 330.2 58.42)
+			(xy 327.66 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc03345a-2d8b-520a-95b1-7a6bd9501ce2")
+	)
+	(label "TON_TX"
+		(at 327.66 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "80adf90b-519a-53df-a12a-1509c5967745")
+	)
+	(symbol
+		(lib_id "da_traeger:DFPlayer_Mini")
+		(at 309.88 116.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "640bbd82-53f3-57f4-b336-3da363663ac8")
+		(property "Reference" "U2"
+			(at 309.88 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DFPlayer Mini"
+			(at 309.88 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 309.88 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "steckt auf J11/J12"
+			(at 309.88 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b3baab80-3230-5b73-8c9a-a0cc202f55ba")
+		)
+		(pin "2"
+			(uuid "d50e85c7-c166-5e94-9e7e-a541e1a23db4")
+		)
+		(pin "3"
+			(uuid "217e30a5-9f0f-5e31-9ae0-55ff94443b5c")
+		)
+		(pin "4"
+			(uuid "d1b39d33-4a3c-59c0-9d0e-66510f5612b3")
+		)
+		(pin "5"
+			(uuid "3ef8c8a1-40c1-5ec5-be94-4ade62c38d0f")
+		)
+		(pin "6"
+			(uuid "61aa80d7-aea7-5f7b-b848-22c431608a71")
+		)
+		(pin "7"
+			(uuid "e7dba600-35fd-544d-a8b8-b0a315b904c4")
+		)
+		(pin "8"
+			(uuid "2d299735-7f95-5808-b3a0-45a604372bff")
+		)
+		(pin "16"
+			(uuid "7b77fa46-aaa0-5181-9854-b405eed210df")
+		)
+		(pin "15"
+			(uuid "12aaacc9-7abb-5ca2-9ee3-a9f219c3951f")
+		)
+		(pin "14"
+			(uuid "8ee46bd3-e40d-58d9-90cc-42d23fa98cf2")
+		)
+		(pin "13"
+			(uuid "fd19b8fe-d28d-5cdb-918e-149a9e8ac9f7")
+		)
+		(pin "12"
+			(uuid "8c25063f-2903-5649-9d09-dc180d75fab3")
+		)
+		(pin "11"
+			(uuid "a48f03d9-fe53-53ae-a30d-fa1a7a032ba5")
+		)
+		(pin "10"
+			(uuid "cda9b75a-eb90-5d76-8cec-b976f70f2914")
+		)
+		(pin "9"
+			(uuid "64395da1-f62d-5702-ab41-9bef7ddbbbc1")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 294.64 107.95)
+			(xy 292.1 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a60c037-5e85-5d34-a8ab-95036af18c4c")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 292.1 107.95 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "9f565f66-a351-5d2e-8459-29a4d22420ff")
+		(property "Reference" "#PWR07"
+			(at 292.1 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 287.02 107.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 292.1 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0ff2c6fa-7683-52ad-85d5-749f0a9c5a20")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 294.64 110.49)
+			(xy 292.1 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d57b4092-ba34-5813-b9bb-04ece41bec05")
+	)
+	(label "DFP_RX"
+		(at 292.1 110.49 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "41a3c266-d058-53e7-94fc-522da6358b03")
+	)
 	(no_connect
-		(at 140.97 96.52)
-		(uuid "ac27512a-ac08-53a6-841e-ffcda85fe408")
+		(at 294.64 113.03)
+		(uuid "cafafc8d-9874-5651-ab2a-dbd63688e859")
+	)
+	(no_connect
+		(at 294.64 115.57)
+		(uuid "b80b8e5f-bd14-56e3-82ae-1113c6352bc5")
+	)
+	(no_connect
+		(at 294.64 118.11)
+		(uuid "56004903-5bab-596d-a9e0-2c29d9635675")
+	)
+	(wire
+		(pts
+			(xy 294.64 120.65)
+			(xy 292.1 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c35be631-aa9d-5b60-ab08-f915808ea888")
+	)
+	(label "SPK1"
+		(at 292.1 120.65 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4132cbcf-1a77-59bc-9727-e9d94db488dc")
+	)
+	(wire
+		(pts
+			(xy 294.64 123.19)
+			(xy 292.1 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98b181d3-a0d6-572a-aab7-97fe66448e81")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 292.1 123.19 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "514dc1bf-0dc4-54f3-b173-4b484871e0e5")
+		(property "Reference" "#PWR08"
+			(at 292.1 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 287.02 123.19 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 292.1 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "24fa6625-7d0a-5dda-a066-269c492a78c7")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 294.64 125.73)
+			(xy 292.1 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6551c87b-8c70-5d39-b326-8634e14e3cba")
+	)
+	(label "SPK2"
+		(at 292.1 125.73 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ebcf33de-f528-51c1-b54a-0aa2988a94c1")
+	)
+	(no_connect
+		(at 325.12 107.95)
+		(uuid "65327c68-3ca7-57ef-8caf-fcf14841180f")
+	)
+	(no_connect
+		(at 325.12 110.49)
+		(uuid "d009973b-64a2-5ec3-9369-3d5c07c7d07c")
+	)
+	(no_connect
+		(at 325.12 113.03)
+		(uuid "dc35a381-c1c9-51ea-8411-b366fe0cfe03")
+	)
+	(no_connect
+		(at 325.12 115.57)
+		(uuid "db4e8d16-a646-5820-ab57-4e9cc8c2d952")
+	)
+	(no_connect
+		(at 325.12 118.11)
+		(uuid "da960776-6976-5562-a5d1-2649a6d6c9f0")
+	)
+	(no_connect
+		(at 325.12 120.65)
+		(uuid "9efe5843-e92c-593a-a869-e8e0690d6911")
+	)
+	(wire
+		(pts
+			(xy 325.12 123.19)
+			(xy 327.66 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2b6dcc2-a569-57d0-a087-009d88cad90e")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 327.66 123.19 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "33b40068-307f-5f18-8f83-0717955b0571")
+		(property "Reference" "#PWR09"
+			(at 327.66 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 332.74 123.19 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.66 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.66 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 327.66 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9391b99e-0907-5a8c-8671-f3dedd18b276")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 325.12 125.73)
+		(uuid "b280fa10-a4b8-5375-9e58-3332dd04d5cc")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x08")
+		(at 284.48 165.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0f3cca35-da7c-51d4-97c6-7806a167eb78")
+		(property "Reference" "J11"
+			(at 284.48 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DFPlayer links"
+			(at 284.48 179.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "da_traeger:DA_Buchse_SMD_1x08_P2.54_H5.0"
+			(at 284.48 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Buchsenleiste DFPlayer VCC … SPK2 (Pin 1 = VCC, oben)"
+			(at 284.48 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C55218892"
+			(at 284.48 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7d0dcd25-bbaf-5359-a950-f73f6a4b8a4c")
+		)
+		(pin "2"
+			(uuid "3b402a4d-2410-5631-afe1-61ba740b4cdc")
+		)
+		(pin "3"
+			(uuid "61bd9997-e69e-5f8e-a59a-269f1b6e8bb2")
+		)
+		(pin "4"
+			(uuid "cf4d6f36-4697-52d0-9901-123c12fcd292")
+		)
+		(pin "5"
+			(uuid "85faf93c-2add-56cd-9b7a-186ac7e1d99a")
+		)
+		(pin "6"
+			(uuid "836a8a62-8b57-5767-b0b2-380007142ce2")
+		)
+		(pin "7"
+			(uuid "c5d3f2a5-3585-5d74-bf80-6d56e3841348")
+		)
+		(pin "8"
+			(uuid "156dbe5d-337e-5806-8882-101a6f42092d")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "J11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 279.4 157.48)
+			(xy 276.86 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82bd78cc-22f9-5839-a55f-bd7574093af6")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 276.86 157.48 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "a960e780-c189-5164-b673-1704328a28f6")
+		(property "Reference" "#PWR10"
+			(at 276.86 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 271.78 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 276.86 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 276.86 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 276.86 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8d83f98c-beb0-514b-836d-98cf01a6015b")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 279.4 160.02)
+			(xy 276.86 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af677244-8dae-5272-b2c7-dde3f98adb0a")
+	)
+	(label "DFP_RX"
+		(at 276.86 160.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "db210c48-b543-58bb-b025-077b5deec1a8")
+	)
+	(no_connect
+		(at 279.4 162.56)
+		(uuid "5ec84d86-e04e-51d0-a65d-e0e8c261b77c")
+	)
+	(no_connect
+		(at 279.4 165.1)
+		(uuid "61a6c1f9-8982-54e1-8f21-be91c91a8df7")
+	)
+	(no_connect
+		(at 279.4 167.64)
+		(uuid "19c0277a-1f68-508b-bf66-f512037bfc00")
+	)
+	(wire
+		(pts
+			(xy 279.4 170.18)
+			(xy 276.86 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7d3a6c7-4c59-5cc9-ba8c-e687112915ab")
+	)
+	(label "SPK1"
+		(at 276.86 170.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b331cb60-da9f-5ad5-865d-85b6eeca9ff3")
+	)
+	(wire
+		(pts
+			(xy 279.4 172.72)
+			(xy 276.86 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8aa40954-0c1f-54ed-a757-0cba1383f8c8")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 276.86 172.72 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "d74ce9c0-4bea-5e4e-a91c-2eac07b97477")
+		(property "Reference" "#PWR11"
+			(at 276.86 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 271.78 172.72 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 276.86 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 276.86 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 276.86 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3191d0af-9670-5722-9a4d-743d8d74a60a")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 279.4 175.26)
+			(xy 276.86 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6159c40d-eb6f-55ee-b110-84905c941f0f")
+	)
+	(label "SPK2"
+		(at 276.86 175.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c8bd8049-f842-5375-98cc-cf370b277a93")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x08")
+		(at 335.28 165.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6ebaf88e-07ce-5885-8ebb-671199368501")
+		(property "Reference" "J12"
+			(at 335.28 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DFPlayer rechts"
+			(at 335.28 179.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "da_traeger:DA_Buchse_SMD_1x08_P2.54_H5.0"
+			(at 335.28 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Buchsenleiste DFPlayer BUSY … IO1 (Pin 1 = BUSY, oben)"
+			(at 335.28 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C55218892"
+			(at 335.28 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "460e492b-c2b0-515e-8eee-13bcad404097")
+		)
+		(pin "2"
+			(uuid "ac94a28d-e3fe-5e75-9532-54faa7e848fe")
+		)
+		(pin "3"
+			(uuid "e391f7b9-7be2-510b-a282-0f94751c3561")
+		)
+		(pin "4"
+			(uuid "b9acf8b1-2231-5a89-96ae-c1d1d7bcc0da")
+		)
+		(pin "5"
+			(uuid "7287f72b-6641-5878-96bf-f8c9f825d0c0")
+		)
+		(pin "6"
+			(uuid "b6fa510b-fc85-5d2a-a406-10e14eeae352")
+		)
+		(pin "7"
+			(uuid "adc18b7b-7ea5-5928-9610-920b80ef72a5")
+		)
+		(pin "8"
+			(uuid "e4c96789-321b-5701-a3d2-3b605c730c12")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 330.2 157.48)
+		(uuid "57d6b31e-7918-5d25-b526-e98c6777e619")
+	)
+	(no_connect
+		(at 330.2 160.02)
+		(uuid "48f0723a-bee3-5ff4-81f6-0dfa7eba12c8")
+	)
+	(no_connect
+		(at 330.2 162.56)
+		(uuid "74b40cf3-adfa-5b8b-b951-bca51b2c663f")
+	)
+	(no_connect
+		(at 330.2 165.1)
+		(uuid "36b0dbf6-ec4e-53ca-8a3c-c0ee61b2bc37")
+	)
+	(no_connect
+		(at 330.2 167.64)
+		(uuid "30e21b83-1a75-514b-a418-3c09b3e8de58")
+	)
+	(no_connect
+		(at 330.2 170.18)
+		(uuid "0ea0f43a-3398-54f3-9082-9d8b0e621e54")
+	)
+	(wire
+		(pts
+			(xy 330.2 172.72)
+			(xy 327.66 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af3f3ca6-45b1-52e2-8a0b-81689a7f4ca6")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 327.66 172.72 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "559bb245-d254-542a-b1e7-9992ff6d3742")
+		(property "Reference" "#PWR12"
+			(at 327.66 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 322.58 172.72 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.66 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.66 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 327.66 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "eaf2852b-59c5-5d09-b61d-0d0df589e927")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 330.2 175.26)
+		(uuid "8bf9fd80-a955-57ec-a5fd-ce75bbb6123b")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 365.76 109.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "98e884af-59cf-5b7e-a023-5f96b82ac488")
+		(property "Reference" "R5"
+			(at 368.3 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 368.3 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 365.76 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 365.76 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Serienwiderstand TX → RX des DFPlayers (gegen Brummen)"
+			(at 365.76 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 365.76 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "70e6c6e9-3a93-57b0-b9fd-9290d3deee65")
+		)
+		(pin "2"
+			(uuid "1c22b1bf-ba02-5fd3-82c5-9a722293b1b4")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 365.76 105.41)
+			(xy 365.76 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0291307-0f03-5559-a2b7-7923659cb474")
+	)
+	(label "TON_TX"
+		(at 365.76 102.87 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "503ea3bb-b99c-5e41-8ef9-e57caaf2f127")
+	)
+	(wire
+		(pts
+			(xy 365.76 113.03)
+			(xy 365.76 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b761f5c9-0855-5785-b261-516db964e776")
+	)
+	(label "DFP_RX"
+		(at 365.76 115.57 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3ce83e58-39d6-5d16-ac44-9c6ba4d57089")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 365.76 142.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "aa4e7e7e-8875-5bce-b60d-6a42664c64a6")
+		(property "Reference" "C5"
+			(at 368.3 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22u"
+			(at 368.3 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 365.76 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 365.76 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Puffer DFPlayer"
+			(at 365.76 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 365.76 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ab55e3fd-145b-5d4b-8e63-9a58c2e258d4")
+		)
+		(pin "2"
+			(uuid "51961bd5-6340-52c4-9469-b6e83cdf8f46")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 365.76 138.43)
+			(xy 365.76 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4b6af06-79d2-5772-b9ad-9d4a5757a006")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 365.76 135.89 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "9a5ed0ee-6b7a-5e25-a0da-d1ef3d5ac2f0")
+		(property "Reference" "#PWR13"
+			(at 365.76 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 365.76 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 365.76 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 365.76 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 365.76 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f7768beb-9dd0-5876-ae12-abe7a8152599")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 365.76 146.05)
+			(xy 365.76 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93421cf4-5f19-557a-9d01-63a90eafb698")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 365.76 148.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "56df3de9-43da-5890-a643-528bd0f8c7c9")
+		(property "Reference" "#PWR14"
+			(at 365.76 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 365.76 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 365.76 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 365.76 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 365.76 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9f700e65-2313-5f12-8065-2e9fc2d804e4")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 378.46 142.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "892a9430-3496-52d1-b2b9-0d0d7c57906f")
+		(property "Reference" "C6"
+			(at 381 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 381 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 378.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 378.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Entkopplung DFPlayer"
+			(at 378.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 378.46 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1faf60f0-e3a6-5026-ad11-f82cc1a03c87")
+		)
+		(pin "2"
+			(uuid "c8076b5e-1ddb-57a1-9378-f93dc7d7487f")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 378.46 138.43)
+			(xy 378.46 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3891370b-4cb4-58ed-876c-a0fc8dbb7650")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 378.46 135.89 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "754817b8-d2be-5906-95e4-f4305e32a37c")
+		(property "Reference" "#PWR15"
+			(at 378.46 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 378.46 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 378.46 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 378.46 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 378.46 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "432d78a5-8694-5470-ace9-27f1820f0ed9")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 378.46 146.05)
+			(xy 378.46 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f540f5e-17c7-5f4d-914a-8c20f897e766")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 378.46 148.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "fe60772e-2823-54bf-b62d-844144a0df27")
+		(property "Reference" "#PWR16"
+			(at 378.46 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 378.46 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 378.46 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 378.46 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 378.46 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "76ca9f72-000c-5f41-8b84-899a132181b9")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "#PWR16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 378.46 109.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e87476ce-bafb-5471-bdb0-926055a35edf")
+		(property "Reference" "J8"
+			(at 378.46 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LAUTSPRECHER"
+			(at 378.46 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "da_traeger:DA_XH_SMD_1x02_P2.54_Vertical"
+			(at 378.46 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 378.46 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Lautsprecher 8 Ω, bis 3 W"
+			(at 378.46 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C146125"
+			(at 378.46 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c62d7254-3df6-5b56-8df3-32e8b42dca5b")
+		)
+		(pin "2"
+			(uuid "08eee0f3-55d8-5df5-b7ec-1918cb1fffba")
+		)
+		(instances
+			(project "da_traeger"
+				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 373.38 109.22)
+			(xy 370.84 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96e64a92-2c41-5860-8f22-f8d01bc5851f")
+	)
+	(label "SPK1"
+		(at 370.84 109.22 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1576def0-d20c-5b30-8a01-5963a88aef32")
+	)
+	(wire
+		(pts
+			(xy 373.38 111.76)
+			(xy 370.84 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f7f16c5-1c6c-5a1b-be6e-141f397ab022")
+	)
+	(label "SPK2"
+		(at 370.84 111.76 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a1ad4c6e-8af6-5862-820a-f546648605e1")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x08")
@@ -2897,7 +5890,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical"
+		(property "Footprint" "da_traeger:DA_XH_SMD_1x08_P2.54_Vertical"
 			(at 205.74 63.5 0)
 			(effects
 				(font
@@ -2916,6 +5909,15 @@
 			)
 		)
 		(property "Description" "GC9A01 linkes Auge (VCC GND SCL SDA DC CS RST BLK)"
+			(at 205.74 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C146131"
 			(at 205.74 63.5 0)
 			(effects
 				(font
@@ -2977,7 +5979,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "c0a5dda5-c27a-5683-930e-ac78b07fa4e2")
-		(property "Reference" "#PWR04"
+		(property "Reference" "#PWR17"
 			(at 198.12 55.88 0)
 			(effects
 				(font
@@ -3028,7 +6030,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR04")
+					(reference "#PWR17")
 					(unit 1)
 				)
 			)
@@ -3054,7 +6056,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "51a42e58-a7ce-5e11-af0f-032347679b7b")
-		(property "Reference" "#PWR05"
+		(property "Reference" "#PWR18"
 			(at 198.12 58.42 0)
 			(effects
 				(font
@@ -3105,7 +6107,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR05")
+					(reference "#PWR18")
 					(unit 1)
 				)
 			)
@@ -3268,7 +6270,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical"
+		(property "Footprint" "da_traeger:DA_XH_SMD_1x08_P2.54_Vertical"
 			(at 205.74 104.14 0)
 			(effects
 				(font
@@ -3287,6 +6289,15 @@
 			)
 		)
 		(property "Description" "GC9A01 rechtes Auge (VCC GND SCL SDA DC CS RST BLK)"
+			(at 205.74 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C146131"
 			(at 205.74 104.14 0)
 			(effects
 				(font
@@ -3348,7 +6359,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "897f3dd4-ab11-501f-9a21-f6bdb19cd404")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR19"
 			(at 198.12 96.52 0)
 			(effects
 				(font
@@ -3399,7 +6410,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR06")
+					(reference "#PWR19")
 					(unit 1)
 				)
 			)
@@ -3425,7 +6436,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "da5a59c5-da96-503b-9eb5-2ef140169b35")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR20"
 			(at 198.12 99.06 0)
 			(effects
 				(font
@@ -3476,7 +6487,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR07")
+					(reference "#PWR20")
 					(unit 1)
 				)
 			)
@@ -3639,7 +6650,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+		(property "Footprint" "da_traeger:DA_XH_SMD_1x02_P2.54_Vertical"
 			(at 25.4 139.7 0)
 			(effects
 				(font
@@ -3658,6 +6669,15 @@
 			)
 		)
 		(property "Description" "Stromversorgung 5 V"
+			(at 25.4 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C146125"
 			(at 25.4 139.7 0)
 			(effects
 				(font
@@ -3723,7 +6743,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "f26861d4-5ad8-5635-b443-dac120eb3217")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR21"
 			(at 17.78 142.24 0)
 			(effects
 				(font
@@ -3774,7 +6794,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR08")
+					(reference "#PWR21")
 					(unit 1)
 				)
 			)
@@ -3823,7 +6843,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Schutz gegen Rückspeisung in den USB-Port"
+		(property "Description" "Schutz gegen Rückspeisung in den USB-Port (unter dem XIAO)"
 			(at 55.88 137.16 0)
 			(effects
 				(font
@@ -3876,7 +6896,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "fd4284c3-1738-51a7-90b7-a76e118a1277")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR22"
 			(at 49.53 137.16 0)
 			(effects
 				(font
@@ -3927,7 +6947,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR09")
+					(reference "#PWR22")
 					(unit 1)
 				)
 			)
@@ -4000,7 +7020,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Puffer 5 V"
+		(property "Description" "Puffer 5 V (unter dem XIAO)"
 			(at 86.36 144.78 0)
 			(effects
 				(font
@@ -4053,7 +7073,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "bb1e8a01-2af7-57ca-830b-78b66e56e37e")
-		(property "Reference" "#PWR10"
+		(property "Reference" "#PWR23"
 			(at 86.36 138.43 0)
 			(effects
 				(font
@@ -4103,7 +7123,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR10")
+					(reference "#PWR23")
 					(unit 1)
 				)
 			)
@@ -4129,7 +7149,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "153c9887-249d-52ca-afb3-4069829ba33b")
-		(property "Reference" "#PWR11"
+		(property "Reference" "#PWR24"
 			(at 86.36 151.13 0)
 			(effects
 				(font
@@ -4179,7 +7199,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR11")
+					(reference "#PWR24")
 					(unit 1)
 				)
 			)
@@ -4283,7 +7303,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "1d81227d-235c-59d1-bf2f-9c4041f0d4f0")
-		(property "Reference" "#PWR12"
+		(property "Reference" "#PWR25"
 			(at 124.46 133.35 0)
 			(effects
 				(font
@@ -4333,7 +7353,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR12")
+					(reference "#PWR25")
 					(unit 1)
 				)
 			)
@@ -4457,7 +7477,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "ba44999e-3abd-5181-bc2e-2b37761f30e2")
-		(property "Reference" "#PWR13"
+		(property "Reference" "#PWR26"
 			(at 133.35 147.32 0)
 			(effects
 				(font
@@ -4508,7 +7528,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR13")
+					(reference "#PWR26")
 					(unit 1)
 				)
 			)
@@ -4561,7 +7581,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+		(property "Footprint" "da_traeger:DA_XH_SMD_1x02_P2.54_Vertical"
 			(at 25.4 50.8 0)
 			(effects
 				(font
@@ -4580,6 +7600,15 @@
 			)
 		)
 		(property "Description" "LiPo 1S"
+			(at 25.4 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C146125"
 			(at 25.4 50.8 0)
 			(effects
 				(font
@@ -4645,7 +7674,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "c502471c-007c-5eae-acbd-2bfe7e4cb810")
-		(property "Reference" "#PWR14"
+		(property "Reference" "#PWR27"
 			(at 17.78 53.34 0)
 			(effects
 				(font
@@ -4696,7 +7725,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR14")
+					(reference "#PWR27")
 					(unit 1)
 				)
 			)
@@ -4727,7 +7756,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+		(property "Footprint" "da_traeger:DA_XH_SMD_1x02_P2.54_Vertical"
 			(at 25.4 76.2 0)
 			(effects
 				(font
@@ -4746,6 +7775,15 @@
 			)
 		)
 		(property "Description" "Kabel zu den BAT-Pads auf der XIAO-Unterseite"
+			(at 25.4 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C146125"
 			(at 25.4 76.2 0)
 			(effects
 				(font
@@ -4811,7 +7849,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "5e95a8ff-e28f-57a0-af98-8398574e46ba")
-		(property "Reference" "#PWR15"
+		(property "Reference" "#PWR28"
 			(at 17.78 78.74 0)
 			(effects
 				(font
@@ -4862,7 +7900,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR15")
+					(reference "#PWR28")
 					(unit 1)
 				)
 			)
@@ -4913,7 +7951,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Spannungsteiler oben"
+		(property "Description" "Spannungsteiler oben (unter dem XIAO)"
 			(at 60.96 50.8 0)
 			(effects
 				(font
@@ -5035,7 +8073,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Spannungsteiler unten"
+		(property "Description" "Spannungsteiler unten (unter dem XIAO)"
 			(at 60.96 83.82 0)
 			(effects
 				(font
@@ -5110,7 +8148,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "f4a96f0a-f7f8-5683-ac90-a4105c989f71")
-		(property "Reference" "#PWR16"
+		(property "Reference" "#PWR29"
 			(at 60.96 90.17 0)
 			(effects
 				(font
@@ -5160,7 +8198,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR16")
+					(reference "#PWR29")
 					(unit 1)
 				)
 			)
@@ -5211,7 +8249,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Glättung Akkumessung"
+		(property "Description" "Glättung Akkumessung (unter dem XIAO)"
 			(at 76.2 83.82 0)
 			(effects
 				(font
@@ -5286,7 +8324,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "54af7693-9536-59d8-8174-48dc7b2ef111")
-		(property "Reference" "#PWR17"
+		(property "Reference" "#PWR30"
 			(at 76.2 90.17 0)
 			(effects
 				(font
@@ -5336,7 +8374,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR17")
+					(reference "#PWR30")
 					(unit 1)
 				)
 			)
@@ -5367,7 +8405,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+		(property "Footprint" "da_traeger:DA_XH_SMD_1x03_P2.54_Vertical"
 			(at 205.74 139.7 0)
 			(effects
 				(font
@@ -5386,6 +8424,15 @@
 			)
 		)
 		(property "Description" "WS2812B (5 V, DIN, GND)"
+			(at 205.74 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C146126"
 			(at 205.74 139.7 0)
 			(effects
 				(font
@@ -5432,7 +8479,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "1815a3a8-a44c-5c3a-b54a-ded824ae2e5c")
-		(property "Reference" "#PWR18"
+		(property "Reference" "#PWR31"
 			(at 198.12 137.16 0)
 			(effects
 				(font
@@ -5483,7 +8530,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR18")
+					(reference "#PWR31")
 					(unit 1)
 				)
 			)
@@ -5531,7 +8578,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "13314c6d-3f77-5f8b-a66b-555759292cdf")
-		(property "Reference" "#PWR19"
+		(property "Reference" "#PWR32"
 			(at 198.12 142.24 0)
 			(effects
 				(font
@@ -5582,7 +8629,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR19")
+					(reference "#PWR32")
 					(unit 1)
 				)
 			)
@@ -5735,7 +8782,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+		(property "Footprint" "da_traeger:DA_XH_SMD_1x03_P2.54_Vertical"
 			(at 243.84 139.7 0)
 			(effects
 				(font
@@ -5754,6 +8801,15 @@
 			)
 		)
 		(property "Description" "Bewegungsmelder SR602 (3,3 V) oder HC-SR505 (5 V, SW1 umschalten) – VCC, OUT, GND"
+			(at 243.84 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C146126"
 			(at 243.84 139.7 0)
 			(effects
 				(font
@@ -5844,7 +8900,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "31cd3c2d-0cad-500c-bce8-fdc3f21268ed")
-		(property "Reference" "#PWR20"
+		(property "Reference" "#PWR33"
 			(at 236.22 142.24 0)
 			(effects
 				(font
@@ -5895,7 +8951,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR20")
+					(reference "#PWR33")
 					(unit 1)
 				)
 			)
@@ -6022,7 +9078,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "cb8ab0bb-5a25-5b5c-adb9-511742ca150c")
-		(property "Reference" "#PWR21"
+		(property "Reference" "#PWR34"
 			(at 241.3 167.64 0)
 			(effects
 				(font
@@ -6073,7 +9129,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR21")
+					(reference "#PWR34")
 					(unit 1)
 				)
 			)
@@ -6099,7 +9155,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "fc754cb2-f0a9-5b20-8fac-38239ce8ea2b")
-		(property "Reference" "#PWR22"
+		(property "Reference" "#PWR35"
 			(at 241.3 172.72 0)
 			(effects
 				(font
@@ -6150,7 +9206,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR22")
+					(reference "#PWR35")
 					(unit 1)
 				)
 			)
@@ -6276,7 +9332,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "346570e9-9a92-57d7-b76e-6518828cffbf")
-		(property "Reference" "#PWR23"
+		(property "Reference" "#PWR36"
 			(at 256.54 179.07 0)
 			(effects
 				(font
@@ -6326,7 +9382,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR23")
+					(reference "#PWR36")
 					(unit 1)
 				)
 			)
@@ -6452,7 +9508,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "7724d1aa-e886-5889-803b-378a35fd5632")
-		(property "Reference" "#PWR24"
+		(property "Reference" "#PWR37"
 			(at 269.24 179.07 0)
 			(effects
 				(font
@@ -6502,7 +9558,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR24")
+					(reference "#PWR37")
 					(unit 1)
 				)
 			)
@@ -6839,7 +9895,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "0ccca8c2-859d-58c2-a088-a7bd808aa6f9")
-		(property "Reference" "#PWR25"
+		(property "Reference" "#PWR38"
 			(at 30.48 182.88 0)
 			(effects
 				(font
@@ -6889,7 +9945,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR25")
+					(reference "#PWR38")
 					(unit 1)
 				)
 			)
@@ -6982,7 +10038,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "96eeb100-2b18-58ee-98d0-da86a3627e6d")
-		(property "Reference" "#PWR26"
+		(property "Reference" "#PWR39"
 			(at 45.72 182.88 0)
 			(effects
 				(font
@@ -7032,7 +10088,7 @@
 		(instances
 			(project "da_traeger"
 				(path "/2b1b77c2-f2ac-508a-8832-97760eec3272"
-					(reference "#PWR26")
+					(reference "#PWR39")
 					(unit 1)
 				)
 			)
@@ -7216,7 +10272,7 @@
 		)
 		(uuid "f083038e-f64b-53f8-b0b6-ff0586b91922")
 	)
-	(text "Display-Augen – Trägerplatine für XIAO ESP32-S3 (50 x 50 mm)"
+	(text "Display-Augen – Trägerplatine für XIAO ESP32-S3 mit DFPlayer Mini (50 x 70 mm, 4 Lagen, SMD)"
 		(exclude_from_sim no)
 		(at 25.4 22.86 0)
 		(effects
@@ -7227,7 +10283,7 @@
 		)
 		(uuid "027b4253-206e-5db9-b3e2-2f2ea1979155")
 	)
-	(text "Pins wie src/config.h (CARTE_XIAO_S3): SCK D8, MOSI D10, DC D3, RST D4, CS_L D1, CS_R D2, BLK D5, Nase D6, PIR D9, Akku D0"
+	(text "Pins wie src/config.h (CARTE_XIAO_S3): SCK D8, MOSI D10, DC D3, RST D4, CS_L D1, CS_R D2, BLK D5, Nase D6, PIR D9, Akku D0, Ton D7"
 		(exclude_from_sim no)
 		(at 25.4 27.94 0)
 		(effects
@@ -7271,7 +10327,7 @@
 		)
 		(uuid "406f0d61-f4da-5389-8d47-170ff5e4c921")
 	)
-	(text "Footprint U1: Seeed Studio OPL_Kicad_Library (CC BY-SA 4.0), angepasst. Lizenz des Projekts: PolyForm Noncommercial 1.0.0"
+	(text "U1 (XIAO) steckt auf J9/J10, U2 (DFPlayer) auf J11/J12 – U1/U2 nur im Schaltplan. Lizenz: PolyForm Noncommercial 1.0.0"
 		(exclude_from_sim no)
 		(at 25.4 39.37 0)
 		(effects
@@ -7281,6 +10337,17 @@
 			(justify left bottom)
 		)
 		(uuid "a0c64c28-3416-5a7d-b8f5-37fe0ac7a1d2")
+	)
+	(text "DFPlayer: D7 (PIN_TON) -> R5 1k -> RX, nur senden. Lautsprecher 8 Ohm an J8. SD-Karte /mp3/0001.mp3 …; ohne 5 V (Akkubetrieb) kein Ton"
+		(exclude_from_sim no)
+		(at 25.4 46.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "61943f0c-425b-53be-9d18-5b7df37511f3")
 	)
 	(sheet_instances
 		(path "/"

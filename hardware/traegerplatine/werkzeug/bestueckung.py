@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Bestückungszeichnung der Oberseite (doku/bestueckung.png): von JLCPCB bestückte SMD-Teile gelb hinterlegt,
-# Lötpaste grau, Gehäuseumrisse und Polarität aus der Fab-Lage blau. Ersatz für ein 3D-Bild, solange die
-# KiCad-3D-Modelle der SMD-Teile nicht installiert sind. Aufruf aus bauen.sh (KICAD_CONFIG_HOME gesetzt).
+# Lötpaste grau, Gehäuseumrisse, Modulumrisse und Polarität aus der Fab-Lage blau.
+# Aufruf aus bauen.sh (KICAD_CONFIG_HOME gesetzt).
 import os
 import re
 import subprocess
@@ -12,7 +12,7 @@ import pcbnew
 HIER = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
-from bauteile import LCSC, PROJEKT  # noqa: E402
+from bauteile import BREITE, HOEHE, LCSC, PROJEKT, VERSION  # noqa: E402
 
 BAU = os.path.join(PROJ, 'bau', 'bestueckung')
 # Lage, Farbe – in dieser Reihenfolge übereinander gelegt
@@ -46,21 +46,23 @@ def main():
         s = open(os.path.join(BAU, 'b-%s.svg' % n), encoding='utf-8').read()
         open(os.path.join(BAU, 'c-%s.svg' % n), 'w', encoding='utf-8').write(re.sub(r'#[0-9A-Fa-f]{6}', farbe, s))
     n_teile = len(LCSC)
+    breite = 1100
+    hoehe = round(breite * HOEHE / BREITE)
     bilder = ''.join('<img src="c-%s.svg">' % n for n, _ in FARBEN)
     html = '''<html><head><meta charset="utf-8"><style>
 body{margin:0;background:#fff;font-family:DejaVu Sans,Arial,sans-serif;width:1800px}
 h1{font-size:40px;margin:30px 40px 8px}p{font-size:24px;margin:4px 40px;color:#333}
-.st{position:relative;width:1500px;height:1526px;margin:20px 150px}.st img{position:absolute;left:0;top:0;width:1500px}
+.st{position:relative;width:%dpx;height:%dpx;margin:20px 350px}.st img{position:absolute;left:0;top:0;width:%dpx}
 .lg{font-size:26px;margin:10px 40px}.lg span{display:inline-block;width:34px;height:22px;vertical-align:middle;margin:0 10px 0 30px;border:1px solid #888}
 </style></head><body>
 <h1>Bestückung durch JLCPCB – Oberseite</h1>
-<p>Display-Augen Trägerplatine v1.0 · %d SMD-Teile von JLCPCB, XIAO-Buchsenleisten und JST-Stecker selbst löten</p>
+<p>Display-Augen Trägerplatine v%s · %d SMD-Teile von JLCPCB, auch Stecker und Buchsenleisten · XIAO und DFPlayer nur aufstecken</p>
 <div class="lg"><span style="background:#ffd75e"></span>von JLCPCB bestückt<span style="background:#7d7d7d"></span>Lötpaste (SMD-Pads)<span style="background:#fff;border-color:#123a8c;border-width:3px"></span>Gehäuseumriss, Wert, Polarität</div>
-<div class="st">%s</div></body></html>''' % (n_teile, bilder)
+<div class="st">%s</div></body></html>''' % (breite, hoehe + 26, breite, VERSION, n_teile, bilder)
     seite = os.path.join(BAU, 'vorschau.html')
     open(seite, 'w', encoding='utf-8').write(html)
     subprocess.run([os.environ.get('CHROMIUM', 'chromium'), '--headless', '--no-sandbox', '--disable-gpu',
-                    '--allow-file-access-from-files', '--hide-scrollbars', '--window-size=1800,1800',
+                    '--allow-file-access-from-files', '--hide-scrollbars', '--window-size=1800,%d' % (hoehe + 300),
                     '--screenshot=' + os.path.join(PROJ, 'doku', 'bestueckung.png'), 'file://' + seite],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     print(os.path.join(PROJ, 'doku', 'bestueckung.png'))
