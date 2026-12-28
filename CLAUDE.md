@@ -123,7 +123,7 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 - Auslösung beim Anstieg des Bewegungsmelders (auch beim Aufwachen durch ihn); **Ruhezeit nach Zeitplan**
   (`programmeVoulu() == 0` → still), Pause zwischen zwei Tönen. Testknopf spielt immer.
 - Einstellungen (Standard): an/aus (aus), Modus zufällig/nächster/fest (zufällig), fester Titel (1), Lautstärke 0–30 (20),
-  Pause 0–600 s (30), Anzahl Titel (1), **Geste beim Ton** keine/zwinkern/Augen rollen/zufällig (zwinkern) beim Start
+  Pause 0–600 s (30), Anzahl Titel (1), **Geste beim Ton** keine/zwinkern/Augen rollen/nicken/zufällig (zwinkern) beim Start
   des Titels, wichtig für sprechende Figuren wie den Schneemann. NVS `da_ton`, `da_ton_mod`, `da_ton_nr`, `da_ton_vol`,
   `da_ton_pau`, `da_ton_anz`, `da_ton_ges` (ohne Eintrag aus dem alten `da_ton_zw` übernommen).
 - Befehl `POST /ton {an, modus, titel, vol, pause, anzahl, geste, test}` (`zwinkern: bool` wird noch verstanden);
@@ -131,12 +131,14 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
   select „Ton-Modus“ und „Geste beim Ton“ (ersetzt den alten switch `ton_zw`), numbers, button „Ton abspielen“.
 - Befehle an den DFPlayer ohne `delay()` (Schrittfolge in `daTonBoucle`), damit der Render-Pfad nicht stockt.
 
-## Augenrollen (src/da_rollen.h)
+## Augenrollen und Nicken (src/da_rollen.h)
 
 - `daAugenRollen()`: Blick zur Seite, im Bogen über oben auf die andere Seite, zurück zur Mitte (1,4 s); `daRollenBoucle(t)`
   läuft in `loop()` direkt nach `majRegard2()` und überschreibt nur `E.gx`/`E.gy` (kein Render-Pfad).
 - Auslöser: App-Knopf „Augen rollen“ neben Blinzeln/Zwinkern (`POST /rollen`), MQTT button „Augen rollen“ (`<BASE>/rollen`),
   Geste beim Ton.
+- `daAugenNicken()`: Blick zweimal nach unten und hoch (1 s), nur als Geste beim Ton. Gesten-Nummern bleiben fest
+  (0 keine, 1 zwinkern, 2 rollen, 3 zufällig, 4 nicken); die Anzeigereihenfolge steht in `DA_GESTE_REIHE`.
 
 ## Updates und Upstream
 

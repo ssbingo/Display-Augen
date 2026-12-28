@@ -588,15 +588,15 @@ $('pirOn').checked=!!z.pir;$('akkuOn').checked=!!z.akku;$('pirN').textContent=tx
 // DA: Ton bei Bewegung (POST /ton), Status aus /etat → ton; Karte nur, wenn die Platine einen DFPlayer vorsieht
 const DTN={
 de:{t:'Ton bei Bewegung',n:'Spielt einen Titel von der SD-Karte des DFPlayers, wenn der Bewegungsmelder auslöst – nicht außerhalb des Zeitplans. Der Bewegungsmelder muss eingeschaltet sein.',
-ges:'Geste beim Ton',gesN:'{c} macht die Geste, sobald der Titel startet – wie beim Losreden.',gests:['Keine','Zwinkern','Rollen','Zufällig'],
+ges:'Geste beim Ton',gesN:'{c} macht die Geste, sobald der Titel startet – wie beim Losreden.',gests:['Keine','Zwinkern','Rollen','Nicken','Zufällig'],
 mod:'Titel',mods:['Zufällig','Nächster','Fest'],nr:'Fester Titel',anz:'Anzahl Titel',pau:'Pause (s)',vol:'Lautstärke',test:'Ton abspielen',
 sd:'SD-Karte: Ordner „mp3“ mit 0001.mp3, 0002.mp3 … Die Anzahl der Titel hier eintragen.'},
 en:{t:'Sound on motion',n:'Plays a track from the DFPlayer\'s SD card when the motion sensor triggers – not outside the schedule. The motion sensor must be switched on.',
-ges:'Gesture with sound',gesN:'{c} makes the gesture as soon as the track starts – like starting to talk.',gests:['None','Wink','Roll','Random'],
+ges:'Gesture with sound',gesN:'{c} makes the gesture as soon as the track starts – like starting to talk.',gests:['None','Wink','Roll','Nod','Random'],
 mod:'Track',mods:['Random','Next','Fixed'],nr:'Fixed track',anz:'Number of tracks',pau:'Pause (s)',vol:'Volume',test:'Play sound',
 sd:'SD card: folder “mp3” with 0001.mp3, 0002.mp3 … Enter the number of tracks here.'},
 fr:{t:'Son au passage',n:'Joue un morceau de la carte SD du DFPlayer quand le détecteur de mouvement se déclenche – pas en dehors de la programmation. Le détecteur de mouvement doit être activé.',
-ges:'Geste avec le son',gesN:'{c} fait le geste dès que le morceau commence, comme pour se mettre à parler.',gests:['Aucun','Clin d\'œil','Rouler','Au hasard'],
+ges:'Geste avec le son',gesN:'{c} fait le geste dès que le morceau commence, comme pour se mettre à parler.',gests:['Aucun','Clin d\'œil','Rouler','Hocher','Au hasard'],
 mod:'Morceau',mods:['Au hasard','Suivant','Fixe'],nr:'Morceau fixe',anz:'Nombre de morceaux',pau:'Pause (s)',vol:'Volume',test:'Jouer un son',
 sd:'Carte SD : dossier « mp3 » avec 0001.mp3, 0002.mp3 … Indiquer ici le nombre de morceaux.'}}[LG];
 $('tonT').textContent=DTN.t;$('tonN').textContent=DTN.n;$('tonModL').textContent=DTN.mod;$('tonNrL').textContent=DTN.nr;$('tonAnzL').textContent=DTN.anz;
@@ -608,7 +608,7 @@ $('tonVol').oninput=e=>{slide.tonVol=1;fill(e.target);$('tonVolV').textContent=e
 $('tonVol').onchange=e=>{clearTimeout(tmr.tonVol);post('/ton',{vol:+e.target.value}).then(()=>slide.tonVol=0)};
 $('tonTest').onclick=()=>post('/ton',{test:true});
 function drawTon(){const z=S.ton;$('tonCard').style.display=z&&z.pin>=0?'':'none';if(!z||z.pin<0)return;$('tonOn').checked=!!z.an;$('tonGesN').textContent=tx(DTN.gesN);
-const sg=$('tonGes');if(K.tg!==(K.tg=z.geste)){sg.innerHTML='';DTN.gests.forEach((l,i)=>{const b=el('button',z.geste==i?'on':'',l);b.onclick=()=>post('/ton',{geste:i});sg.appendChild(b)})}
+const sg=$('tonGes');if(K.tg!==(K.tg=z.geste)){sg.innerHTML='';DTN.gests.forEach((l,j)=>{const i=[0,1,2,4,3][j];/* DA: Nummern wie DA_GESTE_REIHE */const b=el('button',z.geste==i?'on':'',l);b.onclick=()=>post('/ton',{geste:i});sg.appendChild(b)})}
 const sb=$('tonMod');if(K.tm!==(K.tm=z.modus)){sb.innerHTML='';DTN.mods.forEach((l,i)=>{const b=el('button',z.modus==i?'on':'',l);b.onclick=()=>post('/ton',{modus:i});sb.appendChild(b)})}
 $('tonNrF').style.display=z.modus==2?'':'none';
 [['tonNr',z.titel],['tonAnz',z.anzahl],['tonPau',z.pause]].forEach(([id,v])=>{if(document.activeElement!==$(id))$(id).value=v});

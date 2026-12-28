@@ -23,7 +23,7 @@
 > **Sound on motion:** with a DFPlayer Mini on the carrier PCB (serial line on D7), the figure plays a track from the
 > SD card (`/mp3/0001.mp3`, `0002.mp3` …) when the motion sensor triggers, never outside the schedule. Mode random,
 > next or fixed track, volume, pause and number of tracks are set in the app or in Home Assistant; off by default.
-> When the track starts the figure can wink, roll its eyes or pick one at random (gesture with sound).
+> When the track starts the figure can wink, roll its eyes, nod or pick one at random (gesture with sound).
 >
 > **Eye roll:** a third button next to blink and wink (also a Home Assistant button) makes the eyes roll over the top.
 >

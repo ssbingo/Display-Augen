@@ -86,9 +86,9 @@
       if (t.pin < 0) return;
       if (typeof d.an === 'boolean') t.an = d.an;
       if (typeof d.zwinkern === 'boolean') t.geste = d.zwinkern ? 1 : 0;   // ältere App
-      if (typeof d.geste === 'number') t.geste = z(d.geste, 0, 3);
-      else if (typeof d.geste === 'string' && ['keine', 'zwinkern', 'Augen rollen', 'zufällig'].includes(d.geste)) t.geste = ['keine', 'zwinkern', 'Augen rollen', 'zufällig'].indexOf(d.geste);
-      t.geste_n = ['keine', 'zwinkern', 'Augen rollen', 'zufällig'][t.geste];
+      if (typeof d.geste === 'number') t.geste = z(d.geste, 0, 4);
+      else if (typeof d.geste === 'string' && ['keine', 'zwinkern', 'Augen rollen', 'zufällig', 'nicken'].includes(d.geste)) t.geste = ['keine', 'zwinkern', 'Augen rollen', 'zufällig', 'nicken'].indexOf(d.geste);
+      t.geste_n = ['keine', 'zwinkern', 'Augen rollen', 'zufällig', 'nicken'][t.geste];
       if (typeof d.modus === 'number') t.modus = z(d.modus, 0, 2);
       if (typeof d.titel === 'number') t.titel = z(d.titel, 1, 255);
       if (typeof d.vol === 'number') t.vol = z(d.vol, 0, 30);
@@ -177,10 +177,11 @@
     let nr = t.modus === 2 ? t.titel : t.modus === 1 ? s.tonLetzter % n + 1 : 1;
     if (t.modus === 0 && n > 1) do nr = 1 + Math.floor(Math.random() * n); while (nr === s.tonLetzter);
     s.tonLetzter = nr; s.tonZuletzt = jetzt;
-    const g = t.geste === 3 ? 1 + Math.floor(Math.random() * 2) : t.geste;   // zufällig: zwinkern oder Augen rollen
-    s.tonInfo = `♪ spielt /mp3/${String(nr).padStart(4, '0')}.mp3 bei Lautstärke ${t.vol}${['', ', zwinkert', ', rollt die Augen'][g]}${test ? ' (Test)' : ''}`;
+    const g = t.geste === 3 ? [1, 2, 4][Math.floor(Math.random() * 3)] : t.geste;   // zufällig: zwinkern, rollen oder nicken
+    s.tonInfo = `♪ spielt /mp3/${String(nr).padStart(4, '0')}.mp3 bei Lautstärke ${t.vol}${['', ', zwinkert', ', rollt die Augen', '', ', nickt'][g]}${test ? ' (Test)' : ''}`;
     if (g === 1) s.zwinkern = jetzt;                                   // sim.js lässt ein Auge zwinkern
     if (g === 2) s.rollen = jetzt;                                     // sim.js lässt die Augen rollen
+    if (g === 4) s.nicken = jetzt;                                     // sim.js lässt die Augen nicken
     return true;
   }
 

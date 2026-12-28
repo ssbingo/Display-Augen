@@ -46,12 +46,14 @@
   // Blick und Blinzeln: leichte Augenbewegung wie das Gerät, Tempo nach „Charakter“
   let gx = 0, gy = 0, zx = 0, zy = 0, naechster = 0, blinzel = { L: 0, R: 0 }, t0 = performance.now();
   const blinzeln = (welche) => { const t = performance.now(); welche.forEach(w => blinzel[w] = t); };
-  let letztesZw = S.G()._sim.zwinkern || 0, letztesRo = S.G()._sim.rollen || 0, rollStart = 0;
+  let letztesZw = S.G()._sim.zwinkern || 0, letztesRo = S.G()._sim.rollen || 0, letztesNi = S.G()._sim.nicken || 0, rollStart = 0, nickStart = 0;
   S.an(was => {
     if (was === '/cligner') blinzeln(['L', 'R']); if (was === '/clin') blinzeln(['R']); if (was === '/rollen') rollStart = performance.now();
     const zw = S.G()._sim.zwinkern || 0, ro = S.G()._sim.rollen || 0;  // Geste beim Ton
     if (zw !== letztesZw) { letztesZw = zw; blinzeln(['R']); }
     if (ro !== letztesRo) { letztesRo = ro; rollStart = performance.now(); }
+    const ni = S.G()._sim.nicken || 0;
+    if (ni !== letztesNi) { letztesNi = ni; nickStart = performance.now(); }
     zeichnen();
   });
 
@@ -98,6 +100,11 @@
       else if (u < .8) { const a = Math.PI + Math.PI * gl((u - .2) / .6); gx = rx * Math.cos(a); gy = ry * Math.sin(a); }
       else { gx = rx * (1 - gl((u - .8) / .2)); gy = 0; }
       if (rollStart) naechster = t + 600;
+    }
+    if (nickStart) {                                                   // Nicken wie daRollenBoucle (da_rollen.h)
+      const u = (t - nickStart) / 1000, gl = v => v * v * (3 - 2 * v), w = gl(Math.min(u / .1, 1)) * gl(Math.min(Math.max(1 - u, 0) / .15, 1)), s4 = Math.sin(4 * Math.PI * u);
+      if (u >= 1) { nickStart = 0; gx = gy = zx = zy = 0; naechster = t + 600; }
+      else { gx *= 1 - Math.min(u / .15, 1); gy = 10 * w * s4 * (s4 > 0 ? 1 : .5); naechster = t + 600; }
     }
     const k = 0.35 + 0.65 * y.brightness / 255;
     const c = y.effect === 'arc-en-ciel' ? `hsl(${(t / 20) % 360} 90% ${35 * k}%)` : rgb(y.color, k * 1.4);

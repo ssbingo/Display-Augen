@@ -4,7 +4,7 @@
 // SD-Karte: Ordner /mp3 mit 0001.mp3, 0002.mp3, … (Befehl 0x12 spielt /mp3/<nnnn>.mp3).
 // Ausgelöst wird beim Anstieg des Bewegungsmelders (auch beim Aufwachen durch ihn), nur wenn „Ton bei Bewegung“ an
 // ist, der Zeitplan die Figur nicht gerade ausgeschaltet hat und die Pause seit dem letzten Ton um ist.
-// Beim Start des Titels macht die Figur eine Geste (wie beim Losreden): keine, zwinkern, Augen rollen oder zufällig eins davon.
+// Beim Start des Titels macht die Figur eine Geste (wie beim Losreden): keine, zwinkern, Augen rollen, nicken oder zufällig eins davon.
 // NVS: da_ton, da_ton_mod, da_ton_nr, da_ton_vol, da_ton_pau, da_ton_anz, da_ton_ges (früher da_ton_zw).
 // Eingebunden in main.cpp nach da_rollen.h.
 #pragma once
@@ -16,8 +16,10 @@
 
 enum : uint8_t { DA_TON_ZUFALL = 0, DA_TON_NAECHSTER = 1, DA_TON_FEST = 2, DA_TON_MODI = 3 };
 static const char* const DA_TON_MODUS[DA_TON_MODI] = {"zufällig", "nächster", "fest"};   // Home-Assistant-Select
-enum : uint8_t { DA_GESTE_KEINE = 0, DA_GESTE_ZWINKERN = 1, DA_GESTE_ROLLEN = 2, DA_GESTE_ZUFALL = 3, DA_GESTEN = 4 };
-static const char* const DA_TON_GESTE[DA_GESTEN] = {"keine", "zwinkern", "Augen rollen", "zufällig"};
+// Nummern bleiben fest (NVS da_ton_ges): Nicken kam nach „zufällig“ dazu und bekommt die 4.
+enum : uint8_t { DA_GESTE_KEINE = 0, DA_GESTE_ZWINKERN = 1, DA_GESTE_ROLLEN = 2, DA_GESTE_ZUFALL = 3, DA_GESTE_NICKEN = 4, DA_GESTEN = 5 };
+static const char* const DA_TON_GESTE[DA_GESTEN] = {"keine", "zwinkern", "Augen rollen", "zufällig", "nicken"};
+static const uint8_t DA_GESTE_REIHE[DA_GESTEN] = {0, 1, 2, 4, 3};      // Anzeigereihenfolge (App, Home Assistant)
 
 struct DaTon {
   bool an = false;                                                     // Standard aus, wie Bewegungsmelder und Akku
@@ -117,7 +119,7 @@ inline void daTonBoucle(uint32_t t) {                                  // ohne d
   else {
     daTonBefehl(0x12, daTonNaechsterTitel); daTonSchritt = 0;          // /mp3/<nnnn>.mp3
     uint8_t g = daTon.geste;                                           // Geste, wenn die Figur „zu sprechen beginnt“
-    if (g == DA_GESTE_ZUFALL) g = random(DA_GESTE_ZWINKERN, DA_GESTE_ROLLEN + 1);
-    if (g == DA_GESTE_ZWINKERN) clinDoeil(); else if (g == DA_GESTE_ROLLEN) daAugenRollen();
+    if (g == DA_GESTE_ZUFALL) { static const uint8_t w[3] = {DA_GESTE_ZWINKERN, DA_GESTE_ROLLEN, DA_GESTE_NICKEN}; g = w[random(3)]; }
+    if (g == DA_GESTE_ZWINKERN) clinDoeil(); else if (g == DA_GESTE_ROLLEN) daAugenRollen(); else if (g == DA_GESTE_NICKEN) daAugenNicken();
   }
 }
