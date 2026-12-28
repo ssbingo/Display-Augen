@@ -20,6 +20,10 @@
 > Optional eyebrows with changing expressions and blinking on larger gaze changes (switch "Eyebrows" in the app or in
 > Home Assistant).
 >
+> **Sound on motion:** with a DFPlayer Mini on the carrier PCB (serial line on D7), the figure plays a track from the
+> SD card (`/mp3/0001.mp3`, `0002.mp3` …) when the motion sensor triggers, never outside the schedule. Mode random,
+> next or fixed track, volume, pause and number of tracks are set in the app or in Home Assistant; off by default.
+>
 > **Carrier PCB:** a 50 × 50 mm KiCad board for the XIAO ESP32-S3 with JST-XH connectors for both displays,
 > power, nose, PIR and battery is in `hardware/traegerplatine/` (German documentation, JLCPCB-ready).
 >

@@ -139,11 +139,14 @@ void daFigureAnnoncer();                                               // DA: da
 bool daFigureRecu(const String& sujet, const String& v);
 void daSensorenAnnoncer();                                             // DA: da_sensoren_web.h
 bool daSensorenRecu(const String& sujet, const String& v);
+void daTonAnnoncer();                                                  // DA: da_ton_web.h
+bool daTonRecu(const String& sujet, const String& v);
 
 static void recu(char* sujet, byte* data, unsigned int n) {
   String s(sujet), v((const char*)data, n);
   if (daFigureRecu(s, v)) return;                                      // DA: Augenstellung, Lidfarbe
   if (daSensorenRecu(s, v)) return;                                    // DA: Bewegungsmelder, Akkumessung
+  if (daTonRecu(s, v)) return;                                         // DA: Ton bei Bewegung
   if (s.endsWith("/cligner")) { cligner(); return; }
   if (s.endsWith("/clin")) { clinDoeil(); return; }
   if (s.endsWith("/maj/installer")) { majDemander(); return; }
@@ -190,6 +193,7 @@ static void connecterMQTT() {
   etatYeux(); etatNez(); etatAnim(); etatProg(); etatMaj(); publierBatterie(vbat_mV());
   daFigureAnnoncer();                                                  // DA: Augenstellung, Lidfarbe
   daSensorenAnnoncer();                                                // DA: Bewegungsmelder, Akkumessung
+  daTonAnnoncer();                                                     // DA: Ton bei Bewegung
 }
 
 // ------------------------------------------------------------------ démarrage et boucle

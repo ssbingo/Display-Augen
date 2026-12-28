@@ -50,6 +50,7 @@ static void envoyerEtat() {
   d["pa_min"] = batterieExterne() ? 0 : PA_DUREE_MIN; d["pa"] = paOn;
   daRemplirEtat(d["da"].to<JsonObject>());
   daRemplirSensoren(d["sensoren"].to<JsonObject>());                 // DA: Bewegungsmelder, Akkumessung
+  daRemplirTon(d["ton"].to<JsonObject>());                           // DA: Ton bei Bewegung
   daRemplirFigure(d["figure"].to<JsonObject>());                      // DA: Figurenprofil                            // DA: Status der WLAN-Einrichtung
   String out; serializeJson(d, out);
   srv.sendHeader("Cache-Control", "no-store");
@@ -98,6 +99,7 @@ static void demarrerServeur() {
   srv.on("/anim", HTTP_POST, [] { commande(commandeAnim); });
   srv.on("/figure", HTTP_POST, [] { commande(daCommandeFigure); });  // DA: Figurenprofil
   srv.on("/sensoren", HTTP_POST, [] { commande(daCommandeSensoren); });  // DA: Bewegungsmelder, Akkumessung
+  srv.on("/ton", HTTP_POST, [] { commande(daCommandeTon); });          // DA: Ton bei Bewegung
   srv.on("/prog", HTTP_POST, [] { commande(commandeProg); });
   srv.on("/heure", HTTP_POST, [] { JsonDocument d; if (!lire(d)) return; reglerHeure((time_t)d["t"].as<uint32_t>()); envoyerEtat(); });
   srv.on("/langue", HTTP_POST, [] {                                   // {"l": "fr" | "en" | "de"} : langue du téléphone, pour l'écran de test

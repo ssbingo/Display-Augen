@@ -484,6 +484,8 @@ void sauver() {
 #include "maj.h"           // mise à jour en ligne (GitHub)
 #include "da_figure_web.h" // DA: Befehle für das Figurenprofil (App, Home Assistant)
 #include "da_sensoren_web.h" // DA: Bewegungsmelder/Akkumessung schalten (App, Home Assistant)
+#include "da_ton.h"          // DA: Ton bei Bewegung (DFPlayer Mini an PIN_TON)
+#include "da_ton_web.h"      // DA: Ton einstellen (App, Home Assistant)
 #include "da_wlan.h"       // DA: Einrichtung über Hotspot, Hotspot nur als Notfall, Zugangsdaten auf den Augen
 #include "web.h"           // point d'accès GlowEyes + appli web
 
@@ -492,6 +494,7 @@ void charger() {
   reseauCharger(); programmeCharger();
   daFigureCharger(prefs);                                              // DA: Figurenprofil (braucht PR.creature für die Übernahme)
   daSensorenCharger(prefs);                                            // DA: Bewegungsmelder, Akkumessung
+  daTonCharger(prefs);                                                 // DA: Ton bei Bewegung
   langue = prefs.getUChar("langue", 0) % 4;                         // DA: 3 = de
   choisirCaractere(prefs.getUChar("carac", CARACTERE)); A.style = prefs.getUChar("style", STYLE_YEUX) % NB_STYLES;
   if (!prefs.isKey("teinte")) return;                                  // premier démarrage : valeurs de config.h
@@ -574,6 +577,7 @@ void setup() {
   else if (teinteIdx == TEINTE_ARC) choisirArcEnCiel();
   else choisirRGB(teintePerso[0], teintePerso[1], teintePerso[2]);
   daPirPin();                                                          // DA: nur wenn in der App eingeschaltet (Pulldown)
+  daTonDemarrer();                                                     // DA: serielle Leitung zum DFPlayer
   reseauDemarrer();
   paDemarrer();
   if (E.yeuxOn) {
@@ -598,13 +602,14 @@ void loop() {
   if (t - dernier < 33) return;                                        // ~30 images/s au plus
   dernier = t;
   programmeBoucle(t);
+  daTonBoucle(t);                                                      // DA: ausstehende Befehle an den DFPlayer
   const bool seul = !reseauConfigure() && !paActif() && !batterieExterne();   // personne ne peut le joindre : veille profonde permise
                                                                        // (jamais sur batterie externe : elle se couperait faute de courant)
   float repos = 0;
 #if PIN_PIR >= 0
   static bool passageAvant = false;
   bool passage = daPirAktiv() && digitalRead(PIN_PIR);                 // DA: Melder in der App schaltbar
-  if (passage != passageAvant) { passageAvant = passage; publierPassage(passage); }
+  if (passage != passageAvant) { passageAvant = passage; publierPassage(passage); if (passage) daTonBewegung(); }   // DA: Ton bei Bewegung
   if (passage) {
     E.dernierPassage = t;
     if (E.endormi) { E.endormi = false; if (yeuxVisibles()) ouvrirYeux(); }  // quelqu'un passe : le renne se réveille

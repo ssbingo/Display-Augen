@@ -1,5 +1,5 @@
 // Display-Augen – simuliertes Gerät für die App im Browser (ohne ESP32).
-// Fängt fetch() und XMLHttpRequest der App ab und beantwortet /etat, /yeux, /nez, /anim, /prog, /figure, /sensoren,
+// Fängt fetch() und XMLHttpRequest der App ab und beantwortet /etat, /yeux, /nez, /anim, /prog, /figure, /sensoren, /ton,
 // /reseau, /scan, /maj … so wie die Firmware (src/web.h, commandes.h, programme.h, da_*_web.h).
 // Der Zustand bleibt beim Neuladen erhalten (sessionStorage), weil die App nach WLAN-Änderung und Update neu lädt.
 (() => {
@@ -23,8 +23,9 @@
     ips: 31.4, memoire: 182000, bloc: 110000, pa_min: 0, pa: false,
     da: { sta: 'ok', raison: 0, pa: false, pa_arret_s: -1 },
     sensoren: { pir: false, akku: false, pir_pin: 8, akku_pin: 1 },
+    ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, pin: 44 },
     figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7', brauen: false },
-    _sim: { offline: false, akkuMv: 3920, neueVersion: '1.9-da.8' },
+    _sim: { offline: false, akkuMv: 3920, neueVersion: '1.9-da.8', tonLetzter: 0, tonZuletzt: 0, tonInfo: '' },
   });
   let G;
   try { G = JSON.parse(sessionStorage.getItem(SCHLUESSEL)) || neu(); } catch (e) { G = neu(); }
@@ -80,6 +81,18 @@
       if (typeof d.pir === 'boolean' && s.pir_pin >= 0) s.pir = d.pir;
       if (typeof d.akku === 'boolean' && s.akku_pin >= 0) s.akku = d.akku;
     },
+    '/ton': d => {                                                     // wie daCommandeTon (da_ton_web.h)
+      const t = G.ton, z = (v, a, b) => Math.min(b, Math.max(a, Math.round(v)));
+      if (t.pin < 0) return;
+      if (typeof d.an === 'boolean') t.an = d.an;
+      if (typeof d.modus === 'number') t.modus = z(d.modus, 0, 2);
+      if (typeof d.titel === 'number') t.titel = z(d.titel, 1, 255);
+      if (typeof d.vol === 'number') t.vol = z(d.vol, 0, 30);
+      if (typeof d.pause === 'number') t.pause = z(d.pause, 0, 600);
+      if (typeof d.anzahl === 'number') t.anzahl = z(d.anzahl, 1, 255);
+      t.modus_n = ['zufällig', 'nächster', 'fest'][t.modus];
+      if (d.test === true) tonSpielen(true);
+    },
     '/maj/verifier': () => {
       const m = G.maj; m.derniere = G._sim.neueVersion; m.dispo = m.derniere !== G.version; m.erreur = '';
       m.notes = m.dispo ? 'Simuliertes Update ' + m.derniere : '';
@@ -134,7 +147,7 @@
   }
 
   // ---------------------------------------------------------------- fetch und XMLHttpRequest umleiten
-  const eigen = u => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^\/(etat|scan|yeux|nez|anim|prog|figure|sensoren|heure|langue|cligner|clin|reseau|maj)/.test(x.pathname) ? x.pathname : null; } catch (e) { return null; } };
+  const eigen = u => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^\/(etat|scan|yeux|nez|anim|prog|figure|sensoren|ton|heure|langue|cligner|clin|reseau|maj)/.test(x.pathname) ? x.pathname : null; } catch (e) { return null; } };
   const echtFetch = window.fetch.bind(window);
   window.fetch = (u, opt) => { const p = eigen(typeof u === 'string' ? u : u.url); return p ? geraet(p, opt) : echtFetch(u, opt); };
 
@@ -152,7 +165,20 @@
     }
   };
 
+  // Ton wie daTonAusloesen (da_ton.h): Zeitplan und Pause zählen nur ohne Test
+  function tonSpielen(test) {
+    const t = G.ton, s = G._sim, n = t.anzahl, jetzt = Date.now();
+    if (t.pin < 0) return false;
+    if (!test && (!t.an || !G.sensoren.pir || (s.tonZuletzt && jetzt - s.tonZuletzt < t.pause * 1000))) return false;
+    let nr = t.modus === 2 ? t.titel : t.modus === 1 ? s.tonLetzter % n + 1 : 1;
+    if (t.modus === 0 && n > 1) do nr = 1 + Math.floor(Math.random() * n); while (nr === s.tonLetzter);
+    s.tonLetzter = nr; s.tonZuletzt = jetzt;
+    s.tonInfo = `♪ spielt /mp3/${String(nr).padStart(4, '0')}.mp3 bei Lautstärke ${t.vol}${test ? ' (Test)' : ''}`;
+    return true;
+  }
+
   window.DA_SIM = {
+    bewegung: () => { const ok = tonSpielen(false); if (!ok) G._sim.tonInfo = G.ton.an && G.sensoren.pir ? 'Bewegung: Pause läuft, kein Ton' : 'Bewegung: kein Ton (Ton oder Bewegungsmelder aus)'; melden('sim'); },
     G: () => G, an: f => hoerer.push(f), melden, neu: () => { G = neu(); melden('neu'); },
     setze: (f) => { f(G); melden('sim'); },
   };

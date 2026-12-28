@@ -272,6 +272,19 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <div class="top" id="akkuRow" style="margin-top:14px"><div><h2 id="akkuL" style="font-size:16px"></h2><small id="akkuN"></small></div><label class="tog"><input type="checkbox" id="akkuOn"><span></span></label></div>
 </div>
 
+<!-- DA: Ton bei Bewegung über den DFPlayer Mini (da_ton.h), nur wenn die Platine ihn vorsieht -->
+<div class="card" id="tonCard" style="display:none">
+<div class="top"><span class="ic" data-i="vol"></span><div><h2 id="tonT"></h2><small id="tonN"></small></div><label class="tog"><input type="checkbox" id="tonOn"><span></span></label></div>
+<div class="f" style="margin-top:12px"><label id="tonModL"></label><div class="seg" id="tonMod"></div></div>
+<div class="two"><div class="f" id="tonNrF"><label id="tonNrL"></label><input type="number" id="tonNr" min="1" max="255"></div>
+<div class="f"><label id="tonAnzL"></label><input type="number" id="tonAnz" min="1" max="255"></div>
+<div class="f"><label id="tonPauL"></label><input type="number" id="tonPau" min="0" max="600"></div></div>
+<div class="lbl"><span id="tonVolL"></span><b id="tonVolV"></b></div>
+<div class="sl"><span data-i="vol"></span><input type="range" id="tonVol" min="0" max="30"><span data-i="vol"></span></div>
+<div class="btns"><button class="btn" id="tonTest"></button></div>
+<div class="note" id="tonSd"></div>
+</div>
+
 <details class="card"><summary class="top"><span class="ic" data-i="home"></span><div><h2>Home Assistant</h2><small id="haSub"></small></div><span class="chev" data-i="chev"></span></summary>
 <div class="two"><div class="f" style="flex:3"><label data-t="host"></label><input type="text" id="mhost" placeholder="192.168.1.10"></div>
 <div class="f"><label>Port</label><input type="number" id="mport"></div></div>
@@ -348,7 +361,8 @@ const DE={brun:'braun',noisette:'haselnuss',vert:'grün',bleu:'blau',gris:'grau'
 fixe:'fest',pulsation:'pulsieren',clignote:'blinken',scintille:'flackern','arc-en-ciel':'Regenbogen'};   // DA
 const nm=s=>FR?s:((LG=='de'?DE:EN)[s]||s),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // icônes (traits 24 x 24)
-const IC={eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+const IC={/* DA: Lautsprecher für die Ton-Karte */vol:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 nose:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
 gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
@@ -474,7 +488,7 @@ picker(nb,nc,!known,'glow',c=>post('/nez',{color:{r:c[0],g:c[1],b:c[2]}}))}
 for(const[id,v]of[['noseLum',n.brightness],['eyesLum',y.brightness]]){const e=$(id);if(!slide[id]){e.value=v;fill(e)}$(id+'V').textContent=Math.round(e.value/2.55)+' %'}
 const fx=$('fx');if(K.f!==(K.f=n.effect)){fx.innerHTML='';S.effets.forEach(e=>{const b=el('button','chip'+(n.effect==e?' on':''));
 b.innerHTML=`<i class="fx fx-${e}"></i>${cap(nm(e))}`;b.onclick=()=>{fx.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');post('/nez',{effect:e})};fx.appendChild(b)})}
-drawProg();drawNet();drawUpd();drawFig();drawSens();/* DA: drawFig, drawSens */$('foot').textContent=`GlowEyes ${S.version} · ${S.carte}`}
+drawProg();drawNet();drawUpd();drawFig();drawSens();drawTon();/* DA: drawFig, drawSens, drawTon */$('foot').textContent=`GlowEyes ${S.version} · ${S.carte}`}
 function drawProg(){const p=S.prog;$('progOn').checked=p.actif;
 $('progNow').textContent=!p.actif?T.progOff:!p.plages.length?T.progNone:p.voulu==1?'● '+T.nowOn:p.voulu==0?'○ '+T.nowOff:'';
 const d=p.heure?new Date(p.heure*1000):null;
@@ -568,6 +582,29 @@ $('akkuOn').onchange=e=>post('/sensoren',{akku:e.target.checked});
 function drawSens(){const z=S.sensoren;if(!z)return;const p=z.pir_pin>=0,a=z.akku_pin>=0;
 $('sensCard').style.display=p||a?'':'none';$('pirRow').style.display=p?'':'none';$('akkuRow').style.display=a?'':'none';
 $('pirOn').checked=!!z.pir;$('akkuOn').checked=!!z.akku;$('pirN').textContent=tx(DS.pirN);$('akkuN').textContent=tx(DS.akkuN)}
+// DA: Ton bei Bewegung (POST /ton), Status aus /etat → ton; Karte nur, wenn die Platine einen DFPlayer vorsieht
+const DTN={
+de:{t:'Ton bei Bewegung',n:'Spielt einen Titel von der SD-Karte des DFPlayers, wenn der Bewegungsmelder auslöst – nicht außerhalb des Zeitplans. Der Bewegungsmelder muss eingeschaltet sein.',
+mod:'Titel',mods:['Zufällig','Nächster','Fest'],nr:'Fester Titel',anz:'Anzahl Titel',pau:'Pause (s)',vol:'Lautstärke',test:'Ton abspielen',
+sd:'SD-Karte: Ordner „mp3“ mit 0001.mp3, 0002.mp3 … Die Anzahl der Titel hier eintragen.'},
+en:{t:'Sound on motion',n:'Plays a track from the DFPlayer\'s SD card when the motion sensor triggers – not outside the schedule. The motion sensor must be switched on.',
+mod:'Track',mods:['Random','Next','Fixed'],nr:'Fixed track',anz:'Number of tracks',pau:'Pause (s)',vol:'Volume',test:'Play sound',
+sd:'SD card: folder “mp3” with 0001.mp3, 0002.mp3 … Enter the number of tracks here.'},
+fr:{t:'Son au passage',n:'Joue un morceau de la carte SD du DFPlayer quand le détecteur de mouvement se déclenche – pas en dehors de la programmation. Le détecteur de mouvement doit être activé.',
+mod:'Morceau',mods:['Au hasard','Suivant','Fixe'],nr:'Morceau fixe',anz:'Nombre de morceaux',pau:'Pause (s)',vol:'Volume',test:'Jouer un son',
+sd:'Carte SD : dossier « mp3 » avec 0001.mp3, 0002.mp3 … Indiquer ici le nombre de morceaux.'}}[LG];
+$('tonT').textContent=DTN.t;$('tonN').textContent=DTN.n;$('tonModL').textContent=DTN.mod;$('tonNrL').textContent=DTN.nr;$('tonAnzL').textContent=DTN.anz;
+$('tonPauL').textContent=DTN.pau;$('tonVolL').textContent=DTN.vol;$('tonTest').textContent=DTN.test;$('tonSd').textContent=DTN.sd;
+$('tonOn').onchange=e=>post('/ton',{an:e.target.checked});
+[['tonNr','titel'],['tonAnz','anzahl'],['tonPau','pause']].forEach(([id,k])=>$(id).onchange=e=>{const v=Math.round(+e.target.value);if(!isNaN(v))post('/ton',{[k]:v})});
+$('tonVol').oninput=e=>{slide.tonVol=1;fill(e.target);$('tonVolV').textContent=e.target.value;clearTimeout(tmr.tonVol);tmr.tonVol=setTimeout(()=>post('/ton',{vol:+e.target.value}),150)};
+$('tonVol').onchange=e=>{clearTimeout(tmr.tonVol);post('/ton',{vol:+e.target.value}).then(()=>slide.tonVol=0)};
+$('tonTest').onclick=()=>post('/ton',{test:true});
+function drawTon(){const z=S.ton;$('tonCard').style.display=z&&z.pin>=0?'':'none';if(!z||z.pin<0)return;$('tonOn').checked=!!z.an;
+const sb=$('tonMod');if(K.tm!==(K.tm=z.modus)){sb.innerHTML='';DTN.mods.forEach((l,i)=>{const b=el('button',z.modus==i?'on':'',l);b.onclick=()=>post('/ton',{modus:i});sb.appendChild(b)})}
+$('tonNrF').style.display=z.modus==2?'':'none';
+[['tonNr',z.titel],['tonAnz',z.anzahl],['tonPau',z.pause]].forEach(([id,v])=>{if(document.activeElement!==$(id))$(id).value=v});
+if(!slide.tonVol){$('tonVol').value=z.vol;fill($('tonVol'));$('tonVolV').textContent=z.vol}}
 // DA: Einrichtung des Heim-WLANs über den Hotspot (da_wlan.h). Ablauf: WLAN wählen → /reseau → Neustart →
 // Ergebnis aus /etat → da.sta (ok | mdp | reseau | echec | connexion). Der Wartezustand übersteht ein Neuladen (sessionStorage).
 const DT={
