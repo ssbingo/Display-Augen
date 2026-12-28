@@ -123,9 +123,11 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 - Auslösung beim Anstieg des Bewegungsmelders (auch beim Aufwachen durch ihn); **Ruhezeit nach Zeitplan**
   (`programmeVoulu() == 0` → still), Pause zwischen zwei Tönen. Testknopf spielt immer.
 - Einstellungen (Standard): an/aus (aus), Modus zufällig/nächster/fest (zufällig), fester Titel (1), Lautstärke 0–30 (20),
-  Pause 0–600 s (30), Anzahl Titel (1). NVS `da_ton`, `da_ton_mod`, `da_ton_nr`, `da_ton_vol`, `da_ton_pau`, `da_ton_anz`.
-- Befehl `POST /ton {an, modus, titel, vol, pause, anzahl, test}`; `/etat` → `ton` (mit `pin`, −1 = keine Karte in der App);
-  MQTT switch „Ton bei Bewegung“, select „Ton-Modus“, numbers, button „Ton abspielen“.
+  Pause 0–600 s (30), Anzahl Titel (1), **Zwinkern beim Ton** (an: `clinDoeil()` beim Start des Titels, wichtig für
+  sprechende Figuren wie den Schneemann). NVS `da_ton`, `da_ton_mod`, `da_ton_nr`, `da_ton_vol`, `da_ton_pau`,
+  `da_ton_anz`, `da_ton_zw`.
+- Befehl `POST /ton {an, modus, titel, vol, pause, anzahl, zwinkern, test}`; `/etat` → `ton` (mit `pin`, −1 = keine Karte in der App);
+  MQTT switch „Ton bei Bewegung“ und „Zwinkern beim Ton“, select „Ton-Modus“, numbers, button „Ton abspielen“.
 - Befehle an den DFPlayer ohne `delay()` (Schrittfolge in `daTonBoucle`), damit der Render-Pfad nicht stockt.
 
 ## Updates und Upstream

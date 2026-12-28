@@ -46,7 +46,13 @@
   // Blick und Blinzeln: leichte Augenbewegung wie das Gerät, Tempo nach „Charakter“
   let gx = 0, gy = 0, zx = 0, zy = 0, naechster = 0, blinzel = { L: 0, R: 0 }, t0 = performance.now();
   const blinzeln = (welche) => { const t = performance.now(); welche.forEach(w => blinzel[w] = t); };
-  S.an(was => { if (was === '/cligner') blinzeln(['L', 'R']); if (was === '/clin') blinzeln(['R']); zeichnen(); });
+  let letztesZw = S.G()._sim.zwinkern || 0;
+  S.an(was => {
+    if (was === '/cligner') blinzeln(['L', 'R']); if (was === '/clin') blinzeln(['R']);
+    const zw = S.G()._sim.zwinkern || 0;                               // Ton mit „Zwinkern beim Ton“
+    if (zw !== letztesZw) { letztesZw = zw; blinzeln(['R']); }
+    zeichnen();
+  });
 
   function zeichnen() {
     const G = S.G(), y = G.yeux, f = G.figure, st = G.anim.style;
