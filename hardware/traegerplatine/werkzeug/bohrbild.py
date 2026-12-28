@@ -10,9 +10,10 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HIER)
 sys.path.insert(0, HIER)
 from platine import ECKE  # noqa: E402
+from bauteile import VERSION  # noqa: E402
 
 OX, OY = 32.0, 34.0           # Lage der linken oberen Platinenecke auf dem Blatt
-BLATT_B, BLATT_H = 125.0, 150.0
+BLATT_B, BLATT_H = 125.0, 170.0
 SCHRIFT = 2.4
 LINIE = 0.25
 DUENN = 0.13
@@ -147,7 +148,7 @@ def main():
     for i, t in enumerate(['Platine %s × %s mm, Dicke 1,6 mm. Alle Maße in mm, Toleranz der Fertigung etwa ±0,1 mm.'
                            % (mm(w), mm(h)),
                            'Befestigung: M3 × 10 in Ruthex-Einpresshülsen (Bohrung im Druckteil nach Ruthex-Angabe).',
-                           'Maßstab 1:1 (A4 ohne Skalierung drucken). Display-Augen Trägerplatine v1.0 · PolyForm NC 1.0.0']):
+                           'Maßstab 1:1 (A4 ohne Skalierung drucken). Display-Augen Trägerplatine v' + VERSION + ' · PolyForm NC 1.0.0']):
         s.text(OX - 13, ty2 + i * 4.0, t, anker='start', groesse=2.0)
     s.add('</g></svg>')
     ziel = os.path.join(PROJ, 'doku', 'befestigung.svg')

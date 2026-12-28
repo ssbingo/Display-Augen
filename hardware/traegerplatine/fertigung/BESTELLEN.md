@@ -4,11 +4,11 @@ Alle Dateien in diesem Ordner erzeugt `../bauen.sh` aus `../werkzeug/bauteile.py
 
 | Datei | Wofür | Wo hochladen |
 |---|---|---|
-| `da_traeger_gerber_jlcpcb.zip` | Kupfer, Lötstopp, Bestückungsdruck, Pastenmaske beider Seiten, Kontur, Bohrdaten (PTH und NPTH getrennt) | „Add gerber file“ |
-| `da_traeger_bom_jlcpcb.csv` | Stückliste der SMD-Teile mit LCSC-Nummern | PCB Assembly → „Add BOM File“ |
+| `da_traeger_gerber_jlcpcb.zip` | Kupfer (4 Lagen), Lötstopp, Bestückungsdruck, Pastenmaske beider Seiten, Kontur, Bohrdaten (PTH und NPTH getrennt) | „Add gerber file“ |
+| `da_traeger_bom_jlcpcb.csv` | Stückliste aller Teile mit LCSC-Nummern | PCB Assembly → „Add BOM File“ |
 | `da_traeger_cpl_jlcpcb.csv` | Lage und Drehung der SMD-Teile | PCB Assembly → „Add CPL File“ |
 
-Vor der Bestellung `../doku/platine_1zu1.pdf` **ohne Skalierung** ausdrucken (A4 quer) und XIAO, Stecker und
+Vor der Bestellung `../doku/platine_1zu1.pdf` **ohne Skalierung** ausdrucken und XIAO, DFPlayer, Stecker und
 Schrauben darauflegen. Das Bohrbild der Befestigungslöcher liegt in `../doku/befestigung.pdf`.
 
 ## Leiterplatte
@@ -16,8 +16,8 @@ Schrauben darauflegen. Das Bohrbild der Befestigungslöcher liegt in `../doku/be
 | Einstellung | Wert |
 |---|---|
 | Base Material | FR-4 |
-| Layers | 2 |
-| Dimension | 50 × 50 mm (wird aus der Gerber-Datei erkannt) |
+| Layers | 4 |
+| Dimension | 50 × 70 mm (wird aus der Gerber-Datei erkannt) |
 | PCB Qty | 5 (Mindestmenge) |
 | Different Design | 1 |
 | Delivery Format | Single PCB |
@@ -25,27 +25,34 @@ Schrauben darauflegen. Das Bohrbild der Befestigungslöcher liegt in `../doku/be
 | PCB Color | beliebig (Grün ist am schnellsten) |
 | Surface Finish | LeadFree HASL (oder HASL with lead) |
 | Outer Copper Weight | 1 oz |
-| Via Covering | Tented |
+| Inner Copper Weight | 0.5 oz |
+| Impedance Control / Layer Stackup | No / Standard (z. B. JLC04161H-7628) |
+| Via Covering | Tented (bei 4 Lagen ggf. „Epoxy Filled & Capped“ angeboten – nicht nötig) |
 | Min via hole size/diameter | 0.3 mm / (0.4/0.45 mm) – Platine: 0,35 mm Bohrung, 0,7 mm Durchmesser |
 | Board Outline Tolerance | ±0.2 mm (Standard) |
 | Mark on PCB | „Remove Mark“ kostet extra; sonst setzt JLCPCB die Auftragsnummer an eine freie Stelle |
-| Castellated Holes, Gold Fingers, Impedance | No |
+| Castellated Holes, Gold Fingers | No |
 
 Die Platine hält die Standardregeln von JLCPCB ein: Leiterbahnen ≥ 0,3 mm, Abstand ≥ 0,2 mm, kleinste Bohrung
-0,35 mm (Vias), Befestigungslöcher 3,2 mm ohne Kupfer (NPTH).
+0,35 mm (Vias), Befestigungslöcher 3,2 mm ohne Kupfer (NPTH). Lagen: F.Cu Signale, In1.Cu Masse (durchgehend),
+In2.Cu Signale/Masse, B.Cu Signale/Masse. Die Gerber-Dateien heißen `-F_Cu`, `-In1_Cu`, `-In2_Cu`, `-B_Cu`; JLCPCB
+erkennt die Reihenfolge daran.
 
 ## Bestückung (PCB Assembly)
 
 | Einstellung | Wert |
 |---|---|
-| PCBA Type | Economic |
+| PCBA Type | Economic (falls für diese Platine nicht angeboten: Standard) |
 | Assembly Side | Top Side |
 | PCBA Qty | 2 oder 5 (nach Bedarf) |
 | Tooling holes | Added by JLCPCB |
 | Confirm Parts Placement | Yes (empfohlen: JLCPCB prüft die Drehung vor der Fertigung) |
 
-Bestückt werden 11 Teile (9 Zeilen in der Stückliste): R1–R4, C1–C4, D1, D2 und SW1. Bis auf SW1 sind alle „Basic Parts“.
-SW1 (C&K PCM12SMTR, C221841) ist ein „Extended Part“ und kostet einmalig etwa 3 $ Rüstgebühr pro Auftrag.
+Bestückt werden 26 Teile (16 Zeilen in der Stückliste): R1–R5, C1–C6, D1, D2, SW1, die Stecker J1–J8 und die
+Buchsenleisten J9–J12. Widerstände, Kondensatoren, D1 und D2 sind „Basic Parts“. Sechs Teilenummern sind
+„Extended Parts“ mit je etwa 3 $ einmaliger Rüstgebühr pro Auftrag: SW1 (C221841), XH 8/3/2-polig (C146131, C146126,
+C146125), Buchsenleisten 1 × 7 (C46635843) und 1 × 8 (C55218892). Vor dem Bestellen den Lagerbestand prüfen
+(Stand 2026-12-28: alle vorrätig, C146131 mit etwa 580 Stück am knappsten).
 
 Zum Vergleich: `../doku/bestueckung.png` zeigt alle von JLCPCB bestückten Teile mit Lage und Polarität.
 
@@ -53,21 +60,23 @@ In der Bestückungsvorschau prüfen:
 
 - **D1 (SS14)** und **D2 (LED)**: Kathodenstrich zeigt zur Markierung im Bestückungsdruck.
 - **SW1**: Der Schiebehebel zeigt nach unten zum PIR-Stecker, die drei Anschlussbeine nach oben.
+- **J1–J8 (XH-Stecker)**: Die Signalbeine liegen auf den Pads zur Platinenmitte hin, die beiden Haltelaschen auf den
+  großen Pads außen. Pin 1 mit dem Bestückungsdruck (Pinnamen) vergleichen.
+- **J9/J10 (XIAO) und J11/J12 (DFPlayer)**: Buchsenleisten mit wechselseitigen Beinen; die Beine müssen auf den
+  Pads liegen.
 - Alle anderen Teile (R, C) sind ungepolt.
 
 Falls ein Teil gedreht erscheint, in der Vorschau korrigieren und die Korrektur in `werkzeug/jlcpcb.py`
 (`DREHUNG_KORREKTUR`, nach Footprint-Name) eintragen, damit die nächste CPL-Datei stimmt.
 
-## Selbst löten (nicht bei JLCPCB)
+## Selbst besorgen (nicht bei JLCPCB)
 
 | Anzahl | Teil |
 |---|---|
-| 2 | Buchsenleiste 1 × 7, 2,54 mm, 8,5 mm hoch (für den XIAO) |
-| 2 | JST B8B-XH-A (8-polig, stehend) – Displays |
-| 2 | JST B3B-XH-A (3-polig, stehend) – Nase, PIR |
-| 3 | JST B2B-XH-A (2-polig, stehend) – 5 V, Akku, XIAO-BAT |
-
-Dazu passende XH-Gehäuse und Crimpkontakte für die Kabel sowie 4 × M3 × 10 und 4 Ruthex-Einpresshülsen M3.
+| 1 | Seeed Studio XIAO ESP32-S3 mit eingelöteten Stiftleisten |
+| 1 | DFPlayer Mini (z. B. HW-247A) mit Stiftleisten, microSD-Karte (FAT32), Lautsprecher 8 Ω |
+| – | XH-Gehäuse (Raster 2,54 mm) und Crimpkontakte für die Kabel |
+| 4 | Schrauben M3 × 10 und Ruthex-Einpresshülsen M3 |
 
 ## Lizenz
 

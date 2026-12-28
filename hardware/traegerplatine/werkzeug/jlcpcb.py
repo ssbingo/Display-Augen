@@ -16,14 +16,18 @@ def main():
     pos, ziel = sys.argv[1], sys.argv[2]
     os.makedirs(ziel, exist_ok=True)
     teile = {ref: (wert, fp.split(':')[1]) for ref, _, wert, fp, *_ in BAUTEILE if ref in LCSC}
-    gruppen = {}
+    ordnung = lambda r: (r.rstrip('0123456789'), int(r[len(r.rstrip('0123456789')):]))
+    gruppen, werte = {}, {}
+    for ref, (wert, fp) in sorted(teile.items()):              # gleiche LCSC-Nummer = eine Zeile (Stecker heißen je Platz anders)
+        werte.setdefault((fp, LCSC[ref]), set()).add(wert)
     for ref, (wert, fp) in sorted(teile.items()):
-        gruppen.setdefault((wert, fp, LCSC[ref]), []).append(ref)
+        k = (fp, LCSC[ref])
+        gruppen.setdefault((wert if len(werte[k]) == 1 else fp.replace('DA_', '').replace('_', ' '), fp, LCSC[ref]), []).append(ref)
     with open(os.path.join(ziel, 'da_traeger_bom_jlcpcb.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
-        for (wert, fp, lcsc), refs in sorted(gruppen.items(), key=lambda g: g[1][0]):
-            w.writerow([wert, ','.join(refs), fp, lcsc])
+        for (wert, fp, lcsc), refs in sorted(gruppen.items(), key=lambda g: ordnung(min(g[1], key=ordnung))):
+            w.writerow([wert, ','.join(sorted(refs, key=ordnung)), fp, lcsc])
     with open(pos, encoding='utf-8') as f, open(os.path.join(ziel, 'da_traeger_cpl_jlcpcb.csv'), 'w', newline='', encoding='utf-8') as g:
         w = csv.writer(g)
         w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])

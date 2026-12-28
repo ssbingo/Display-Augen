@@ -3,7 +3,7 @@
 # Jeder Pin bekommt einen kurzen Draht mit Netzlabel (Versorgung: GND/+3V3/+5V-Symbol), dadurch keine kreuzenden Linien.
 import os
 
-from bauteile import BAUTEILE, LCSC, PROJEKT, uid
+from bauteile import BAUTEILE, BREITE, HOEHE, LCSC, NUR_SCHALTPLAN, PROJEKT, VERSION, uid
 from sexpr import Q, kind, kinder, lesen, schreiben
 
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -74,8 +74,8 @@ def feldlage(lib_id, x, y):
 def symbol_instanz(lib_id, ref, wert, fp, x, y, schluessel, verborgen_ref=False, beschreibung='', drehung=0, felder=None):
     (rx, ry, rj), (vx, vy, vj) = felder or feldlage(lib_id, x, y)
     instanz = ['symbol', ['lib_id', Q(lib_id)], ['at', x, y, drehung], ['unit', 1],
-               ['exclude_from_sim', 'no'], ['in_bom', 'no' if ref.startswith(('#', 'H')) else 'yes'],
-               ['on_board', 'no' if ref.startswith('#') else 'yes'], ['dnp', 'no'], ['uuid', Q(uid('sym/' + schluessel))],
+               ['exclude_from_sim', 'no'], ['in_bom', 'no' if ref.startswith(('#', 'H')) or ref in NUR_SCHALTPLAN else 'yes'],
+               ['on_board', 'no' if ref.startswith('#') or ref in NUR_SCHALTPLAN else 'yes'], ['dnp', 'no'], ['uuid', Q(uid('sym/' + schluessel))],
                ['property', Q('Reference'), Q(ref), ['at', rx, ry, 0], eff(verborgen=verborgen_ref, justify=rj)],
                ['property', Q('Value'), Q(wert), ['at', vx, vy, (360 - drehung) % 180], eff(justify=vj)],   # Text bleibt waagrecht
                ['property', Q('Footprint'), Q(fp), ['at', x, y, 0], eff(verborgen=True)],
@@ -142,19 +142,20 @@ def main():
             teile.append(['label', Q(netz), ['at', x, r(y + RASTER), 270], ['fields_autoplaced', 'yes'],
                           eff(justify=['right', 'bottom']), ['uuid', Q(uid('flaglabel/' + netz))]])
     notizen = [
-        ('Display-Augen – Trägerplatine für XIAO ESP32-S3 (50 x 50 mm)', 25.4, 22.86, 2.0),
-        ('Pins wie src/config.h (CARTE_XIAO_S3): SCK D8, MOSI D10, DC D3, RST D4, CS_L D1, CS_R D2, BLK D5, Nase D6, PIR D9, Akku D0', 25.4, 27.94, 1.27),
+        ('Display-Augen – Trägerplatine für XIAO ESP32-S3 mit DFPlayer Mini (%g x %g mm, 4 Lagen, SMD)' % (BREITE, HOEHE), 25.4, 22.86, 2.0),
+        ('Pins wie src/config.h (CARTE_XIAO_S3): SCK D8, MOSI D10, DC D3, RST D4, CS_L D1, CS_R D2, BLK D5, Nase D6, PIR D9, Akku D0, Ton D7', 25.4, 27.94, 1.27),
         ('Akku: BAT+/BAT- liegen nur als Pads auf der XIAO-Unterseite -> Kabel von dort an J7; Akku an J5. Teiler 220k/220k -> D0 (PIN_VBAT 1)', 25.4, 31.75, 1.27),
         ('5 V über J3 nur durch D1 (Seeed: sonst Rückspeisung in den USB-Port). Im reinen Akkubetrieb ist +5V spannungslos (Nase dunkel)', 25.4, 35.56, 1.27),
         ('PIR an J4: SW1 3V3 = SR602 (Standard), 5V = HC-SR505 (nur mit 5 V an J3/USB). C3/C4 gegen WLAN-Störungen', 25.4, 43.18, 1.27),
-        ('Footprint U1: Seeed Studio OPL_Kicad_Library (CC BY-SA 4.0), angepasst. Lizenz des Projekts: PolyForm Noncommercial 1.0.0', 25.4, 39.37, 1.27),
+        ('U1 (XIAO) steckt auf J9/J10, U2 (DFPlayer) auf J11/J12 – U1/U2 nur im Schaltplan. Lizenz: PolyForm Noncommercial 1.0.0', 25.4, 39.37, 1.27),
+        ('DFPlayer: D7 (PIN_TON) -> R5 1k -> RX, nur senden. Lautsprecher 8 Ohm an J8. SD-Karte /mp3/0001.mp3 …; ohne 5 V (Akkubetrieb) kein Ton', 25.4, 46.99, 1.27),
     ]
     for i, (t, x, y, g) in enumerate(notizen):
         teile.append(['text', Q(t), ['exclude_from_sim', 'no'], ['at', x, y, 0], eff(g, justify=['left', 'bottom']),
                       ['uuid', Q(uid('notiz/%d' % i))]])
     sch = ['kicad_sch', ['version', 20250114], ['generator', Q('eeschema')], ['generator_version', Q('9.0')],
-           ['uuid', Q(uid('wurzel'))], ['paper', Q('A4')],
-           ['title_block', ['title', Q('Display-Augen Trägerplatine')], ['date', Q('2026-12-22')], ['rev', Q('1.0')],
+           ['uuid', Q(uid('wurzel'))], ['paper', Q('A3')],
+           ['title_block', ['title', Q('Display-Augen Trägerplatine')], ['date', Q('2026-12-28')], ['rev', Q(VERSION)],
             ['company', Q('Display-Augen (nicht-kommerziell)')],
             ['comment', 1, Q('PolyForm Noncommercial 1.0.0 – https://polyformproject.org/licenses/noncommercial/1.0.0')]],
            ['lib_symbols', *[eingebettet(l) for l in sorted(libs)]],

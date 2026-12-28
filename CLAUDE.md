@@ -101,12 +101,16 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 
 ## Trägerplatine (hardware/traegerplatine)
 
-- KiCad 9, 50 × 50 mm, XIAO steckbar (Seeed-Footprint `XIAO-ESP32-S3-DIP`, CC BY-SA 4.0, angepasst), alle Anschlüsse
-  JST-XH, Status-LED fest an 3,3 V. SMD-Teile (R, C, D, LED) als JLCPCB-„Basic Parts“ mit LCSC-Nummer; Stecker und
-  Buchsenleisten THT zum Handlöten. Befestigung M3 × 10 in Ruthex-Einpresshülsen, kupferfreier Ring um die Löcher.
+- KiCad 9, **v2.0: 50 × 70 mm, 4 Lagen** (In1 = durchgehende GND-Ebene), **so weit wie möglich SMD**: alle Teile
+  bestückt JLCPCB mit LCSC-Nummer, auch die XH-Stecker (stehend SMD, BOOMELE, Raster 2,54 mm) und die SMD-Buchsenleisten.
+  XIAO (J9/J10, 1×7, 8,5 mm) und DFPlayer Mini (J11/J12, 1×8, 5,0 mm, Reihen 18,03 mm, SD-Schlitz zur Unterkante)
+  werden nur aufgesteckt; ihre Symbole U1/U2 stehen nur im Schaltplan. Status-LED fest an 3,3 V.
+  Befestigung M3 × 10 in Ruthex-Einpresshülsen, kupferfreier Ring um die Löcher (Abstand 42 × 62 mm).
+- Footprints sind eigene Arbeit (`werkzeug/footprints.py`, Maße aus Datenblatt/LCSC); Ursprung und Ausrichtung wie
+  bei EasyEDA, damit die JLCPCB-Drehung passt. 3D-Modelle (Seeed, EasyEDA) ohne Lizenz → nur lokal in `3d/`.
 - Einzige Quelle ist `werkzeug/bauteile.py`; alles andere erzeugt `./bauen.sh <freerouting.jar>` neu und prüft ERC/DRC
   mit Schaltplanabgleich. Nicht von Hand in den generierten KiCad-Dateien ändern.
-- Das Seeed-STEP-Modell hat keine Lizenzangabe und wird nicht committet (`3d/` in `.gitignore`).
+- Die STEP-Modelle (Seeed, EasyEDA) haben keine Lizenzangabe und werden nicht committet (`3d/` in `.gitignore`).
 - Pinbelegung muss zu `src/config.h` (Block `CARTE_XIAO_S3`) passen.
 - Bewegungsmelder: **SR602** (Standard, 3,3 V) und als Alternative **HC-SR505** (5 V), umschaltbar mit Schiebeschalter
   SW1 (C&K PCM12SMTR, Extended Part) an J4, dazu C3/C4 gegen WLAN-Störungen. In Doku und App nur diese beiden nennen.

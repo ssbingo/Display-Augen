@@ -24,8 +24,8 @@
 > SD card (`/mp3/0001.mp3`, `0002.mp3` …) when the motion sensor triggers, never outside the schedule. Mode random,
 > next or fixed track, volume, pause and number of tracks are set in the app or in Home Assistant; off by default.
 >
-> **Carrier PCB:** a 50 × 50 mm KiCad board for the XIAO ESP32-S3 with JST-XH connectors for both displays,
-> power, nose, PIR and battery is in `hardware/traegerplatine/` (German documentation, JLCPCB-ready).
+> **Carrier PCB:** a 50 × 70 mm, 4-layer, all-SMD KiCad board for the XIAO ESP32-S3 and a DFPlayer Mini with
+> XH connectors for both displays, power, nose, PIR, battery and speaker is in `hardware/traegerplatine/` (German documentation, JLCPCB-ready).
 >
 > Changes in this fork are marked `// DA:` in the original files or live in `src/da_*` files.
 > Releases of this repository contain only this modified firmware. The original description follows.

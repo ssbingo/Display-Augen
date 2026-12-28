@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Leiterbahnen mit Freerouting (Autorouter, GPL-3) ziehen, danach GND-Flächen auf beiden Lagen und Stitching-Vias.
+# Leiterbahnen mit Freerouting (Autorouter, GPL-3) ziehen. 4 Lagen: In1 ist eine durchgehende GND-Ebene (Freerouting führt die
+# Masse-Pads per Via dorthin), F.Cu/In2/B.Cu tragen Signale; danach GND-Flächen auf allen Lagen und Stitching-Vias.
 # Aufruf: python3 routen.py <freerouting.jar>
 import math
 import os
@@ -20,15 +21,6 @@ RAND = 0.5                  # Abstand der Masseflächen vom Platinenrand
 
 def P(x, y):
     return pcbnew.VECTOR2I(pcbnew.FromMM(X0 + x), pcbnew.FromMM(Y0 + y))
-
-
-def ohne_masse(dsn):
-    """GND aus der Netzliste des Routers nehmen: Masse kommt über die Flächen."""
-    t = open(dsn, encoding='utf-8').read()
-    t, n = re.subn(r'\(net\s+"?%s"?\s*\(pins[^)]*\)\s*\)' % re.escape(MASSE), '', t)
-    assert n == 1, 'GND-Netz im DSN nicht gefunden'
-    t = re.sub(r'(\(class\s+\S+[^()]*?)\s"?%s"?(?=[\s)])' % re.escape(MASSE), r'\1', t)
-    open(dsn, 'w', encoding='utf-8').write(t)
 
 
 def flaeche(b, layer, netz):
@@ -83,8 +75,12 @@ def main():
         if not z.GetIsRuleArea():                  # Sperrflächen aus platine.py bleiben
             b.Remove(z)
     dsn, ses = os.path.join(BAU, PROJEKT + '.dsn'), os.path.join(BAU, PROJEKT + '.ses')
+    gnd = b.GetNetInfo().GetNetItem(MASSE)
+    ebene = flaeche(b, pcbnew.In1_Cu, gnd)                 # GND-Ebene vor dem Export: Freerouting kennt sie als Plane
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     assert pcbnew.ExportSpecctraDSN(b, dsn), 'DSN-Export fehlgeschlagen'
-    ohne_masse(dsn)
+    t = open(dsn, encoding='utf-8').read()
+    assert '(plane' in t and '(type power)' in t, 'GND-Ebene fehlt im DSN'
     if os.path.exists(ses):
         os.remove(ses)
     subprocess.run(['java', '-Djava.awt.headless=true', '-jar', jar, '-de', dsn, '-do', ses, '-mp', '40', '-mt', '1',
@@ -92,8 +88,7 @@ def main():
                    stderr=subprocess.STDOUT, timeout=1800)
     assert pcbnew.ImportSpecctraSES(b, ses), 'SES-Import fehlgeschlagen'
 
-    gnd = b.GetNetInfo().GetNetItem(MASSE)
-    zonen = [flaeche(b, pcbnew.F_Cu, gnd), flaeche(b, pcbnew.B_Cu, gnd)]
+    zonen = [flaeche(b, pcbnew.F_Cu, gnd), flaeche(b, pcbnew.In2_Cu, gnd), flaeche(b, pcbnew.B_Cu, gnd)]
     filler = pcbnew.ZONE_FILLER(b)
     filler.Fill(b.Zones())
     zonen = [z for z in b.Zones() if not z.GetIsRuleArea()]
