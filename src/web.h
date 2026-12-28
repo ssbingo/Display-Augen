@@ -52,6 +52,7 @@ static void envoyerEtat() {
   daRemplirSensoren(d["sensoren"].to<JsonObject>());                 // DA: Bewegungsmelder, Akkumessung
   daRemplirTon(d["ton"].to<JsonObject>());                           // DA: Ton bei Bewegung
   d["iobroker"] = daIoAn;                                            // DA: ioBroker-Themen
+  d["id"] = ID;                                                       // DA: feste Geräte-ID (MAC-Ende) für den ioBroker-Adapter
   daRemplirFigure(d["figure"].to<JsonObject>());                      // DA: Figurenprofil                            // DA: Status der WLAN-Einrichtung
   String out; serializeJson(d, out);
   srv.sendHeader("Cache-Control", "no-store");
