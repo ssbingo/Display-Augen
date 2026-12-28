@@ -101,7 +101,7 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
 
 ## Trägerplatine (hardware/traegerplatine)
 
-- KiCad 9, **v2.0: 50 × 70 mm, 4 Lagen** (In1 = durchgehende GND-Ebene), **so weit wie möglich SMD**: alle Teile
+- KiCad 9, **v2.1: 50 × 70 mm, 4 Lagen** (In1 = durchgehende GND-Ebene), **so weit wie möglich SMD**: alle Teile
   bestückt JLCPCB mit LCSC-Nummer, auch die XH-Stecker (stehend SMD, BOOMELE, Raster 2,54 mm) und die SMD-Buchsenleisten.
   XIAO (J9/J10, 1×7, 8,5 mm) und DFPlayer Mini (J11/J12, 1×8, 5,0 mm, Reihen 18,03 mm, SD-Schlitz zur Unterkante)
   werden nur aufgesteckt; ihre Symbole U1/U2 stehen nur im Schaltplan. Status-LED fest an 3,3 V.

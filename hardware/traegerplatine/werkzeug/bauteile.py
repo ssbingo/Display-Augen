@@ -7,7 +7,7 @@ import uuid
 PROJEKT = 'da_traeger'
 BREITE, HOEHE = 50.0, 70.0
 LOCH = 4.0          # Abstand der Befestigungslöcher (M3) vom Rand
-VERSION = '2.0'
+VERSION = '2.1'
 
 XH = 'da_traeger:DA_XH_SMD_1x%02d_P2.54_Vertical'
 R0603 = 'Resistor_SMD:R_0603_1608Metric'
@@ -61,8 +61,8 @@ BAUTEILE = [
      (55.88, 137.16), (25.0, 5.6, 90), 'Schutz gegen Rückspeisung in den USB-Port (unter dem XIAO)'),
     ('C1', 'Device:C', '22u 25V', 'Capacitor_SMD:C_1206_3216Metric', {'1': '+5V', '2': 'GND'},
      (86.36, 144.78), (25.0, 12.0, 90), 'Puffer 5 V (unter dem XIAO)'),
-    ('R4', 'Device:R', '2k2', R0603, {'1': '+3V3', '2': 'LED_A'}, (124.46, 139.7), (27.4, 22.9, 0), 'LED-Vorwiderstand (~0,7 mA)'),
-    ('D2', 'Device:LED', 'LED rot', 'LED_SMD:LED_0603_1608Metric', {'1': 'GND', '2': 'LED_A'}, (139.7, 147.32), (22.6, 22.9, 180),
+    ('R4', 'Device:R', '2k2', R0603, {'1': '+3V3', '2': 'LED_A'}, (124.46, 139.7), (27.4, 24.9, 0), 'LED-Vorwiderstand (~0,7 mA)'),
+    ('D2', 'Device:LED', 'LED rot', 'LED_SMD:LED_0603_1608Metric', {'1': 'GND', '2': 'LED_A'}, (139.7, 147.32), (22.6, 24.9, 180),
      'Betriebsanzeige an 3,3 V'),
     ('J5', 'Connector_Generic:Conn_01x02', 'AKKU', XH % 2, {'1': 'BAT+', '2': 'GND'}, (25.4, 50.8), (6.0, 13.2, 90),
      'LiPo 1S'),
