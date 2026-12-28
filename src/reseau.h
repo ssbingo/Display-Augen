@@ -143,9 +143,12 @@ void daAugenRollen();                                                  // DA: da
 void daAugenNicken();
 void daTonAnnoncer();                                                  // DA: da_ton_web.h
 bool daTonRecu(const String& sujet, const String& v);
+void daIoAnnoncer();                                                   // DA: da_iobroker.h
+bool daIoRecu(const String& sujet, const String& v);
 
 static void recu(char* sujet, byte* data, unsigned int n) {
   String s(sujet), v((const char*)data, n);
+  if (daIoRecu(s, v)) return;                                          // DA: ioBroker-Themen
   if (daFigureRecu(s, v)) return;                                      // DA: Augenstellung, Lidfarbe
   if (daSensorenRecu(s, v)) return;                                    // DA: Bewegungsmelder, Akkumessung
   if (daTonRecu(s, v)) return;                                         // DA: Ton bei Bewegung
@@ -200,6 +203,7 @@ static void connecterMQTT() {
   daFigureAnnoncer();                                                  // DA: Augenstellung, Lidfarbe
   daSensorenAnnoncer();                                                // DA: Bewegungsmelder, Akkumessung
   daTonAnnoncer();                                                     // DA: Ton bei Bewegung
+  daIoAnnoncer();                                                      // DA: ioBroker-Themen
 }
 
 // ------------------------------------------------------------------ démarrage et boucle

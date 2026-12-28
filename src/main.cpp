@@ -487,6 +487,7 @@ void sauver() {
 #include "da_rollen.h"       // DA: Augenrollen (App-Knopf, Home Assistant, Geste beim Ton)
 #include "da_ton.h"          // DA: Ton bei Bewegung (DFPlayer Mini an PIN_TON)
 #include "da_ton_web.h"      // DA: Ton einstellen (App, Home Assistant)
+#include "da_iobroker.h"     // DA: Einzelwert-Themen für ioBroker (MQTT)
 #include "da_wlan.h"       // DA: Einrichtung über Hotspot, Hotspot nur als Notfall, Zugangsdaten auf den Augen
 #include "web.h"           // point d'accès GlowEyes + appli web
 
@@ -496,6 +497,7 @@ void charger() {
   daFigureCharger(prefs);                                              // DA: Figurenprofil (braucht PR.creature für die Übernahme)
   daSensorenCharger(prefs);                                            // DA: Bewegungsmelder, Akkumessung
   daTonCharger(prefs);                                                 // DA: Ton bei Bewegung
+  daIoCharger(prefs);                                                  // DA: ioBroker-Themen
   langue = prefs.getUChar("langue", 0) % 4;                         // DA: 3 = de
   choisirCaractere(prefs.getUChar("carac", CARACTERE)); A.style = prefs.getUChar("style", STYLE_YEUX) % NB_STYLES;
   if (!prefs.isKey("teinte")) return;                                  // premier démarrage : valeurs de config.h
@@ -595,6 +597,7 @@ void setup() {
 void loop() {
   static uint32_t dernier = 0, controleBatt = 0;
   reseauBoucle();
+  daIoBoucle();                                                        // DA: geänderte Werte an ioBroker
   paBoucle();
   daWlanBoucle();                                                      // DA: Hotspot an/aus je nach Heim-WLAN
   majBoucle();

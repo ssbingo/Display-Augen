@@ -288,13 +288,15 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <div class="note" id="tonSd"></div>
 </div>
 
-<details class="card"><summary class="top"><span class="ic" data-i="home"></span><div><h2>Home Assistant</h2><small id="haSub"></small></div><span class="chev" data-i="chev"></span></summary>
+<details class="card"><summary class="top"><span class="ic" data-i="home"></span><div><h2>Home Assistant · ioBroker</h2><!-- DA: ioBroker --><small id="haSub"></small></div><span class="chev" data-i="chev"></span></summary>
 <div class="two"><div class="f" style="flex:3"><label data-t="host"></label><input type="text" id="mhost" placeholder="192.168.1.10"></div>
 <div class="f"><label>Port</label><input type="number" id="mport"></div></div>
 <div class="two"><div class="f"><label data-t="user"></label><input type="text" id="muser" autocomplete="off"></div>
 <div class="f"><label data-t="pass"></label><input type="password" id="mpass" autocomplete="new-password"></div></div>
 <div class="btns"><button class="btn main" id="mqSave" data-t="saveRestart"></button></div>
 <div class="note" data-t="haNote"></div>
+<!-- DA: ioBroker-Themen (da_iobroker.h) -->
+<div class="top" style="margin-top:14px"><div><h2 id="iobL" style="font-size:16px"></h2><small id="iobN"></small></div><label class="tog"><input type="checkbox" id="iobOn"><span></span></label></div>
 </details>
 <footer><div class="v" id="foot"></div><div class="credit"><span data-t="by"></span> <a href="https://3dprintmyidea.fr" target="_blank" rel="noopener">3DPrint My Idea</a><br><a href="https://makerworld.com/en/@3DPrintMyIDea" target="_blank" rel="noopener" data-t="mwLike"></a></div></footer>
 </section>
@@ -493,7 +495,7 @@ picker(nb,nc,!known,'glow',c=>post('/nez',{color:{r:c[0],g:c[1],b:c[2]}}))}
 for(const[id,v]of[['noseLum',n.brightness],['eyesLum',y.brightness]]){const e=$(id);if(!slide[id]){e.value=v;fill(e)}$(id+'V').textContent=Math.round(e.value/2.55)+' %'}
 const fx=$('fx');if(K.f!==(K.f=n.effect)){fx.innerHTML='';S.effets.forEach(e=>{const b=el('button','chip'+(n.effect==e?' on':''));
 b.innerHTML=`<i class="fx fx-${e}"></i>${cap(nm(e))}`;b.onclick=()=>{fx.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');post('/nez',{effect:e})};fx.appendChild(b)})}
-drawProg();drawNet();drawUpd();drawFig();drawSens();drawTon();/* DA: drawFig, drawSens, drawTon */$('foot').textContent=`GlowEyes ${S.version} · ${S.carte}`}
+drawProg();drawNet();drawUpd();drawFig();drawSens();drawTon();drawIob();/* DA: drawFig, drawSens, drawTon, drawIob */$('foot').textContent=`GlowEyes ${S.version} · ${S.carte}`}
 function drawProg(){const p=S.prog;$('progOn').checked=p.actif;
 $('progNow').textContent=!p.actif?T.progOff:!p.plages.length?T.progNone:p.voulu==1?'● '+T.nowOn:p.voulu==0?'○ '+T.nowOff:'';
 const d=p.heure?new Date(p.heure*1000):null;
@@ -615,6 +617,13 @@ const sb=$('tonMod');if(K.tm!==(K.tm=z.modus)){sb.innerHTML='';DTN.mods.forEach(
 $('tonNrF').style.display=z.modus==2?'':'none';
 [['tonNr',z.titel],['tonAnz',z.anzahl],['tonPau',z.pause]].forEach(([id,v])=>{if(document.activeElement!==$(id))$(id).value=v});
 if(!slide.tonVol){$('tonVol').value=z.vol;fill($('tonVol'));$('tonVolV').textContent=z.vol}}
+// DA: ioBroker-Themen ein-/ausschalten (POST /iobroker), Status aus /etat → iobroker
+const DIO={
+de:{l:'ioBroker-Themen',n:'Sendet zusätzlich jeden Wert als eigenes MQTT-Thema (gloweyes/…/io/…). Der ioBroker-Adapter „mqtt“ legt daraus Datenpunkte an, über die sich {c} auch steuern lässt.'},
+en:{l:'ioBroker topics',n:'Also sends every value as its own MQTT topic (gloweyes/…/io/…). The ioBroker “mqtt” adapter turns them into data points that can also control {c}.'},
+fr:{l:'Sujets ioBroker',n:'Envoie aussi chaque valeur dans son propre sujet MQTT (gloweyes/…/io/…). L\'adaptateur ioBroker « mqtt » en fait des points de données qui permettent aussi de piloter {c}.'}}[LG];
+$('iobL').textContent=DIO.l;$('iobOn').onchange=e=>post('/iobroker',{an:e.target.checked});
+function drawIob(){$('iobOn').checked=!!S.iobroker;$('iobN').textContent=tx(DIO.n)}
 // DA: Einrichtung des Heim-WLANs über den Hotspot (da_wlan.h). Ablauf: WLAN wählen → /reseau → Neustart →
 // Ergebnis aus /etat → da.sta (ok | mdp | reseau | echec | connexion). Der Wartezustand übersteht ein Neuladen (sessionStorage).
 const DT={

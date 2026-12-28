@@ -5,7 +5,7 @@ const fs = require('fs');
 const { chromium } = require(process.env.PW_CORE);
 
 const html = fs.readFileSync(process.argv[2], 'utf8');
-let scen = 'ok', etat, offlineBis = 0, reseauPosts = [], figurPosts = [], sensorPosts = [], tonPosts = [], rollPosts = 0, nickPosts = 0, angefragt = [];
+let scen = 'ok', etat, offlineBis = 0, reseauPosts = [], figurPosts = [], sensorPosts = [], tonPosts = [], rollPosts = 0, nickPosts = 0, iobPosts = [], angefragt = [];
 
 function frisch() {
   offlineBis = 0;
@@ -24,6 +24,7 @@ function frisch() {
     figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7' },
     sensoren: { pir: false, akku: false, pir_pin: 8, akku_pin: 1 },
     ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, geste: 1, geste_n: 'zwinkern', pin: 44 },
+    iobroker: false,
   };
 }
 
@@ -69,6 +70,13 @@ const srv = http.createServer((req, res) => {
       const o = JSON.parse(b); tonPosts.push(o);
       for (const k of ['an', 'modus', 'titel', 'vol', 'pause', 'anzahl', 'geste']) if (k in o) etat.ton[k] = o[k];
       etat.ton.modus_n = ['zufällig', 'nächster', 'fest'][etat.ton.modus];
+      res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(etat));
+    });
+    return;
+  }
+  if (req.url === '/iobroker' && req.method === 'POST') {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+      const o = JSON.parse(b); iobPosts.push(o); if (typeof o.an === 'boolean') etat.iobroker = o.an;
       res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(etat));
     });
     return;
@@ -235,6 +243,22 @@ const pruefe = (ok, was) => { console.log((ok ? 'OK    ' : 'FEHLER') + ' ' + was
   pruefe((await text(p, '#roll')) === 'Roll eyes' && (await text(p, '#nod')) === 'Nod', 'Englisch: „Roll eyes“, „Nod“');
   await p.evaluate(() => { localStorage.setItem('lang', 'fr'); }); await p.reload(); await p.waitForSelector('main', { state: 'visible' });
   pruefe((await text(p, '#roll')) === 'Rouler des yeux' && (await text(p, '#nod')) === 'Hocher la tête', 'Französisch: „Rouler des yeux“, „Hocher la tête“');
+  await p.context().close();
+  // 7c. Schalter „ioBroker-Themen“ in der Karte Home Assistant · ioBroker (POST /iobroker), dreisprachig
+  frisch(); etat.reseau.ssid = 'HeimNetz'; etat.reseau.connecte = true; etat.da.sta = 'ok';
+  p = await neu();
+  await p.waitForSelector('main', { state: 'visible' });
+  pruefe((await text(p, '#iobL')) === 'ioBroker-Themen' && (await text(p, '#iobN')).includes('ioBroker-Adapter „mqtt“'), 'ioBroker-Schalter: Text Deutsch');
+  pruefe(!(await p.locator('#iobOn').isChecked()), 'ioBroker-Schalter: aus wie /etat');
+  await p.locator('nav button').nth(3).click();
+  await p.evaluate(() => { const d = document.querySelector('#iobOn').closest('details'); if (d) d.open = true; });
+  await p.locator('#iobOn + span').click(); await p.waitForTimeout(400);
+  pruefe(JSON.stringify(iobPosts.at(-1)) === '{"an":true}', 'POST /iobroker {an:true}');
+  pruefe(await p.locator('#iobOn').isChecked(), 'ioBroker-Schalter: an nach Antwort');
+  await p.evaluate(() => { localStorage.setItem('lang', 'en'); }); await p.reload(); await p.waitForSelector('main', { state: 'visible' });
+  pruefe((await p.locator('#iobL').textContent()) === 'ioBroker topics', 'Englisch: „ioBroker topics“');
+  await p.evaluate(() => { localStorage.setItem('lang', 'fr'); }); await p.reload(); await p.waitForSelector('main', { state: 'visible' });
+  pruefe((await p.locator('#iobL').textContent()) === 'Sujets ioBroker', 'Französisch: „Sujets ioBroker“');
   await p.context().close();
   // 8. Ton bei Bewegung: Schalter, Modus, fester Titel nur bei „Fest“, Zahlen, Lautstärke, Test; Karte nur mit Pin
   frisch(); etat.reseau.ssid = 'HeimNetz'; etat.reseau.connecte = true; etat.da.sta = 'ok';

@@ -28,6 +28,10 @@
 > **Eye roll and nod:** two more buttons next to blink and wink (also Home Assistant buttons) make the eyes roll over
 > the top or nod.
 >
+> **ioBroker:** a switch “ioBroker topics” (app, Home Assistant) makes the device also publish every value as a plain,
+> writable MQTT topic `gloweyes/<id>/io/<key>`, which the ioBroker `mqtt` adapter turns into data points. Off by default;
+> topic list in [docs/IOBROKER.md](docs/IOBROKER.md).
+>
 > **Carrier PCB:** a 50 × 70 mm, 4-layer, all-SMD KiCad board for the XIAO ESP32-S3 and a DFPlayer Mini with
 > XH connectors for both displays, power, nose, PIR, battery and speaker is in `hardware/traegerplatine/` (German documentation, JLCPCB-ready).
 >
