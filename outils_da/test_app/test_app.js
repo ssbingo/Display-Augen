@@ -245,11 +245,19 @@ const pruefe = (ok, was) => { console.log((ok ? 'OK    ' : 'FEHLER') + ' ' + was
   await p.locator('#tonOn + span').click();
   await p.waitForFunction(() => document.getElementById('tonOn').checked);
   pruefe(JSON.stringify(tonPosts.at(-1)) === '{"an":true}', 'POST /ton {an:true}');
-  pruefe((await text(p, '#tonGesL')) === 'Geste beim Ton' && (await p.locator('#tonGes button').allTextContents()).join() === 'Keine,Zwinkern,Rollen,Zufällig'
+  pruefe((await text(p, '#tonGesL')) === 'Geste beim Ton' && (await p.locator('#tonGes button').allTextContents()).join() === 'Keine,Zwinkern,Rollen,Nicken,Zufällig'
     && (await p.locator('#tonGes button.on').textContent()) === 'Zwinkern', 'Auswahl „Geste beim Ton“, Zwinkern gewählt');
   await p.locator('#tonGes button').nth(2).click();
   await p.waitForFunction(() => document.querySelector('#tonGes button.on')?.textContent === 'Rollen');
   pruefe(JSON.stringify(tonPosts.at(-1)) === '{"geste":2}', 'POST /ton {geste:2}');
+  await p.locator('#tonGes button').nth(3).click();
+  await p.waitForFunction(() => document.querySelector('#tonGes button.on')?.textContent === 'Nicken');
+  pruefe(JSON.stringify(tonPosts.at(-1)) === '{"geste":4}', 'Nicken: POST /ton {geste:4}');
+  await p.locator('#tonGes button').nth(4).click();
+  await p.waitForFunction(() => document.querySelector('#tonGes button.on')?.textContent === 'Zufällig');
+  pruefe(JSON.stringify(tonPosts.at(-1)) === '{"geste":3}', 'Zufällig: POST /ton {geste:3}');
+  await p.locator('#tonGes button').nth(2).click();
+  await p.waitForFunction(() => document.querySelector('#tonGes button.on')?.textContent === 'Rollen');
   await p.locator('#tonMod button').nth(2).click();
   await p.waitForSelector('#tonNr', { state: 'visible' });
   pruefe(JSON.stringify(tonPosts.at(-1)) === '{"modus":2}', 'POST /ton {modus:2}, fester Titel sichtbar');

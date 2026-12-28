@@ -2,7 +2,7 @@
 // Eingebunden von main.cpp nach da_ton.h.
 //   JSON  {"an": bool, "modus": 0–2, "titel": 1–255, "vol": 0–30, "pause": 0–600, "anzahl": 1–255,
 //          "geste": 0–3 oder Name, "test": true}
-//         modus: 0 zufällig, 1 nächster, 2 fest; geste: 0 keine, 1 zwinkern, 2 Augen rollen, 3 zufällig
+//         modus: 0 zufällig, 1 nächster, 2 fest; geste: 0 keine, 1 zwinkern, 2 Augen rollen, 3 zufällig, 4 nicken
 //         ("zwinkern": bool aus da.9 wird noch verstanden); test spielt sofort einen Ton (Prüfung von Lautstärke und SD-Karte)
 //   MQTT  switch „Ton bei Bewegung“, select „Geste beim Ton“, select „Ton-Modus“, number „Ton-Lautstärke“, „Ton-Pause“, „Fester Titel“,
 //         „Anzahl Titel“, button „Ton abspielen“ – nur wenn die Platine einen DFPlayer vorsieht. Status auf <BASE>/ton
@@ -58,7 +58,7 @@ void daTonAnnoncer() {
   retirer("switch", "ton_zw");                                         // ersetzt durch „Geste beim Ton“
   { JsonDocument d; appareil(d, "Geste beim Ton", "ton_geste");
     d["cmd_t"] = BASE + "/ton/geste/set"; d["stat_t"] = BASE + "/ton"; d["val_tpl"] = "{{ value_json.geste_n }}";
-    JsonArray o = d["options"].to<JsonArray>(); for (auto g : DA_TON_GESTE) o.add(g);
+    JsonArray o = d["options"].to<JsonArray>(); for (auto i : DA_GESTE_REIHE) o.add(DA_TON_GESTE[i]);
     d["icon"] = "mdi:emoticon-wink-outline"; d["ent_cat"] = "config"; annoncer("select", "ton_geste", d); }
   { JsonDocument d; appareil(d, "Ton-Modus", "ton_modus");
     d["cmd_t"] = BASE + "/ton/modus/set"; d["stat_t"] = BASE + "/ton"; d["val_tpl"] = "{{ value_json.modus_n }}";
