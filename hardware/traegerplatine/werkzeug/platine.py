@@ -78,7 +78,7 @@ def umriss(b):
 
 
 REF_LAGE = {'R1': (15.2, 33.0, 0), 'R2': (22.6, 19.6, 0), 'R3': (25.0, 19.6, 0), 'C2': (27.4, 19.6, 0),
-            'D1': (21.6, 5.6, 90), 'C1': (22.4, 12.0, 90), 'D2': (19.8, 22.9, 0), 'R4': (30.2, 22.9, 0),
+            'D1': (21.6, 5.6, 90), 'C1': (22.4, 12.0, 90), 'D2': (19.8, 24.9, 0), 'R4': (30.2, 24.9, 0),
             'C3': (21.8, 33.0, 0), 'C4': (19.4, 33.0, 0), 'SW1': (31.6, 30.7, 0),
             'R5': (27.0, 54.9, 90), 'C5': (21.6, 54.9, 90), 'C6': (24.1, 54.9, 90)}
 
@@ -173,10 +173,9 @@ def main():
     text(b, '5V', 34.8, 30.7, 0.8)
     text(b, 'USB-C', 25.0, 1.2, 0.8)
     text(b, 'SD', 25.0, 69.0, 0.8)                  # SD-Karte des DFPlayers wird hier eingeschoben
-    text(b, 'DISPLAY-AUGEN', 25.0, 24.7, 1.3, dicke=0.2)
-    text(b, 'Träger v' + VERSION, 25.0, 26.5, 0.8)
-    text(b, 'nicht-kommerziell', 25.0, 27.8, 0.8)
-    text(b, 'PolyForm NC 1.0.0', 25.0, 29.0, 0.8)
+    text(b, 'DISPLAY-AUGEN', 25.0, 26.9, 1.3, dicke=0.2)          # unter der Betriebs-LED (Lichtleiter darüber)
+    text(b, 'Träger v' + VERSION + ' · nicht-kommerziell', 25.0, 28.3, 0.8)
+    text(b, 'PolyForm NC 1.0.0', 25.0, 29.5, 0.8)
     for i, t in enumerate(['Display-Augen v' + VERSION, 'PolyForm Noncommercial 1.0.0', '4 Lagen · SMD bei JLCPCB']):
         text(b, t, 25.0, 25.0 + 1.5 * i, 0.8, layer=pcbnew.B_SilkS)
 

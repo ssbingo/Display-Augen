@@ -1,6 +1,6 @@
 # Trägerplatine für XIAO ESP32-S3 (Display-Augen)
 
-Platine **v2.0**: 50 × 70 mm, vierlagig, 1,6 mm, vier M3-Löcher in den Ecken (4 mm vom Rand). Der Seeed Studio
+Platine **v2.1**: 50 × 70 mm, vierlagig, 1,6 mm, vier M3-Löcher in den Ecken (4 mm vom Rand). Der Seeed Studio
 XIAO ESP32-S3 und ein **DFPlayer Mini** (Ton bei Bewegung) werden auf SMD-Buchsenleisten gesteckt. Alle Anschlüsse
 sind steckbar (stehende XH-Stecker in SMD, Raster 2,54 mm). **Alle Teile sind SMD und werden von JLCPCB bestückt**,
 von Hand gelötet wird nichts mehr. Die zweilagige Fassung v1.0 (50 × 50 mm, ohne DFPlayer, THT-Stecker) steht in der
@@ -84,6 +84,8 @@ oder in Home Assistant eingeschaltet, Standard ist aus.
   VBUS hängt: Ohne sie würde bei gestecktem USB-Kabel in den Computer zurückgespeist.
 - D1 und C1 sitzen unter dem XIAO, ebenso der Spannungsteiler R2/R3/C2 der Akkumessung.
 - Die rote Betriebs-LED D2 hängt an 3,3 V (2,2 kΩ, etwa 0,7 mA) und leuchtet bei jeder Stromquelle.
+  Mitte bei x 22,6 / y 24,9 mm (von links oben), etwa 3,3 mm unter der XIAO-Kante: Platz für einen Lichtleiter
+  Ø 3 mm genau darüber, ohne den XIAO zu streifen (ab v2.1, vorher 2 mm höher).
 - Akku: Details im nächsten Abschnitt. Geladen wird der Akku vom XIAO, sobald 5 V an J3 oder USB anliegen.
 - Im reinen Akkubetrieb ist +5V spannungslos, die Nase (WS2812B) bleibt dann dunkel und der DFPlayer stumm.
 - Lagenaufbau: oben Signale, In1 durchgehende Massefläche, In2 Signale und Masse, unten Signale und Masse.
