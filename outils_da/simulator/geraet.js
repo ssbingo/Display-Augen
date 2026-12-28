@@ -25,6 +25,7 @@
     sensoren: { pir: false, akku: false, pir_pin: 8, akku_pin: 1 },
     ton: { an: false, modus: 0, modus_n: 'zufällig', titel: 1, vol: 20, pause: 30, anzahl: 1, geste: 1, geste_n: 'zwinkern', pin: 44 },
     figure: { face: false, stellung: 'seitlich', paup: '#cdb6a7', brauen: false },
+    iobroker: false,
     _sim: { offline: false, akkuMv: 3920, neueVersion: '1.9-da.9', tonLetzter: 0, tonZuletzt: 0, tonInfo: '' },
   });
   let G;
@@ -76,6 +77,7 @@
       else if (typeof d.paup === 'string' && /^#[0-9a-f]{6}$/i.test(d.paup)) f.paup = d.paup.toLowerCase();
       if (typeof d.brauen === 'boolean') f.brauen = d.brauen;
     },
+    '/iobroker': d => { if (typeof d.an === 'boolean') G.iobroker = d.an; },
     '/sensoren': d => {
       const s = G.sensoren;
       if (typeof d.pir === 'boolean' && s.pir_pin >= 0) s.pir = d.pir;
@@ -151,7 +153,7 @@
   }
 
   // ---------------------------------------------------------------- fetch und XMLHttpRequest umleiten
-  const eigen = u => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^\/(etat|scan|yeux|nez|anim|prog|figure|sensoren|ton|heure|langue|cligner|clin|rollen|nicken|reseau|maj)/.test(x.pathname) ? x.pathname : null; } catch (e) { return null; } };
+  const eigen = u => { try { const x = new URL(u, location.href); return x.origin === location.origin && /^\/(etat|scan|yeux|nez|anim|prog|figure|sensoren|ton|iobroker|heure|langue|cligner|clin|rollen|nicken|reseau|maj)/.test(x.pathname) ? x.pathname : null; } catch (e) { return null; } };
   const echtFetch = window.fetch.bind(window);
   window.fetch = (u, opt) => { const p = eigen(typeof u === 'string' ? u : u.url); return p ? geraet(p, opt) : echtFetch(u, opt); };
 

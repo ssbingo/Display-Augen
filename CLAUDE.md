@@ -141,6 +141,16 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
   (`<BASE>/nicken`) und Geste beim Ton. Gesten-Nummern bleiben fest
   (0 keine, 1 zwinkern, 2 rollen, 3 zufällig, 4 nicken); die Anzeigereihenfolge steht in `DA_GESTE_REIHE`.
 
+## ioBroker (src/da_iobroker.h, docs/IOBROKER.md)
+
+- Schalter „ioBroker-Themen“ (Standard aus, NVS `da_iob`; App-Karte „Home Assistant · ioBroker“, `POST /iobroker {an}`,
+  MQTT switch „ioBroker-Themen“ `<BASE>/iobroker/set`; `/etat` → `iobroker`). An: jeder Wert zusätzlich als Klartext,
+  retained auf `<BASE>/io/<key>`; Schreiben auf dasselbe Thema steuert, das Gerät bestätigt mit dem echten Wert.
+  Eigenes Echo wird am Wert erkannt (`daIoAlt`). Beim Verbinden erst senden, dann `io/+` abonnieren (keine alten Befehle).
+- Schlüssel englisch (ioBroker-Regel); Liste `DA_IO_KEY`. Neue Einstellungen/Befehle dort und in `docs/IOBROKER.md` nachziehen.
+- Werte alle 0,5 s verglichen, nur Änderungen gesendet; Ausschalten löscht die retained Themen.
+- Geplant: eigener ioBroker-Adapter (HTTP-API, saubere Objekte, 11 Sprachen) – siehe globale ioBroker-Regeln.
+
 ## Updates und Upstream
 
 - **Online-Update** kommt aus dem eigenen Repo `ssbingo/Display-Augen` (öffentlich, sonst kann das Gerät die Releases
