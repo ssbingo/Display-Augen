@@ -140,6 +140,7 @@ bool daFigureRecu(const String& sujet, const String& v);
 void daSensorenAnnoncer();                                             // DA: da_sensoren_web.h
 bool daSensorenRecu(const String& sujet, const String& v);
 void daAugenRollen();                                                  // DA: da_rollen.h
+void daAugenNicken();
 void daTonAnnoncer();                                                  // DA: da_ton_web.h
 bool daTonRecu(const String& sujet, const String& v);
 
@@ -151,6 +152,7 @@ static void recu(char* sujet, byte* data, unsigned int n) {
   if (s.endsWith("/cligner")) { cligner(); return; }
   if (s.endsWith("/clin")) { clinDoeil(); return; }
   if (s.endsWith("/rollen")) { daAugenRollen(); return; }             // DA: Augenrollen
+  if (s.endsWith("/nicken")) { daAugenNicken(); return; }             // DA: Nicken
   if (s.endsWith("/maj/installer")) { majDemander(); return; }
   if (s.endsWith("/prog/set")) { JsonDocument d; d["actif"] = v == "ON"; commandeProg(d.as<JsonVariantConst>()); return; }
   const String a = BASE + "/anim/";
@@ -176,6 +178,7 @@ static void connecterMQTT() {
   annoncerBouton("Cligner", "cligner", "mdi:eye-refresh");
   annoncerBouton("Clin d'œil", "clin", "mdi:emoticon-wink");
   annoncerBouton("Augen rollen", "rollen", "mdi:eye-circle-outline");  // DA: Augenrollen
+  annoncerBouton("Nicken", "nicken", "mdi:arrow-up-down");             // DA: Nicken
   { JsonDocument d; appareil(d, "Caractère", "caractere");
     d["cmd_t"] = BASE + "/anim/caractere/set"; d["stat_t"] = BASE + "/anim"; d["val_tpl"] = "{{ value_json.caractere_nom }}";
     JsonArray o = d["options"].to<JsonArray>(); for (int i = 0; i < NB_CARACTERES; i++) o.add(CARACTERES[i].nom);
@@ -191,7 +194,7 @@ static void connecterMQTT() {
     d["stat_t"] = BASE + "/maj"; d["cmd_t"] = BASE + "/maj/installer"; d["pl_inst"] = "install";
     d["dev_cla"] = "firmware"; d["ent_cat"] = "config"; annoncer("update", "maj", d); }
   // DA: Passage/Batterie meldet daSensorenAnnoncer() an, nur solange in der App eingeschaltet
-  for (const char* t : {"/yeux/set", "/nez/set", "/cligner", "/clin", "/rollen", "/anim/+/set", "/prog/set", "/maj/installer"})   // DA: /rollen
+  for (const char* t : {"/yeux/set", "/nez/set", "/cligner", "/clin", "/rollen", "/nicken", "/anim/+/set", "/prog/set", "/maj/installer"})   // DA: /rollen, /nicken
     mqtt.subscribe((BASE + t).c_str());
   etatYeux(); etatNez(); etatAnim(); etatProg(); etatMaj(); publierBatterie(vbat_mV());
   daFigureAnnoncer();                                                  // DA: Augenstellung, Lidfarbe

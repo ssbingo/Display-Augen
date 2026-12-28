@@ -2,7 +2,7 @@
 // zurück zur Mitte (etwa 1,4 s). Nicken: der Blick geht zweimal nach unten und wieder hoch (etwa 1 s).
 // Danach übernimmt wieder die normale Blicksteuerung (majRegard2).
 // Auslöser Rollen: App (POST /rollen), Home Assistant (button „Augen rollen“), Geste beim Ton (da_ton.h).
-// Auslöser Nicken: Geste beim Ton.
+// Auslöser Nicken: App (POST /nicken), Home Assistant (button „Nicken“), Geste beim Ton.
 // Läuft im Takt der Hauptschleife und rechnet nur zwei Werte pro Bild (kein Render-Pfad).
 // Eingebunden in main.cpp nach da_mimik.h, Hook nach majRegard2().
 #pragma once

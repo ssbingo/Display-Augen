@@ -137,7 +137,8 @@ Vor jedem Commit muss `pio run -e xiao_s3` fehlerfrei durchlaufen. Andere Envs n
   läuft in `loop()` direkt nach `majRegard2()` und überschreibt nur `E.gx`/`E.gy` (kein Render-Pfad).
 - Auslöser: App-Knopf „Augen rollen“ neben Blinzeln/Zwinkern (`POST /rollen`), MQTT button „Augen rollen“ (`<BASE>/rollen`),
   Geste beim Ton.
-- `daAugenNicken()`: Blick zweimal nach unten und hoch (1 s), nur als Geste beim Ton. Gesten-Nummern bleiben fest
+- `daAugenNicken()`: Blick zweimal nach unten und hoch (1 s); App-Knopf „Nicken“ (`POST /nicken`), MQTT button „Nicken“
+  (`<BASE>/nicken`) und Geste beim Ton. Gesten-Nummern bleiben fest
   (0 keine, 1 zwinkern, 2 rollen, 3 zufällig, 4 nicken); die Anzeigereihenfolge steht in `DA_GESTE_REIHE`.
 
 ## Updates und Upstream

@@ -5,7 +5,7 @@ const fs = require('fs');
 const { chromium } = require(process.env.PW_CORE);
 
 const html = fs.readFileSync(process.argv[2], 'utf8');
-let scen = 'ok', etat, offlineBis = 0, reseauPosts = [], figurPosts = [], sensorPosts = [], tonPosts = [], rollPosts = 0, angefragt = [];
+let scen = 'ok', etat, offlineBis = 0, reseauPosts = [], figurPosts = [], sensorPosts = [], tonPosts = [], rollPosts = 0, nickPosts = 0, angefragt = [];
 
 function frisch() {
   offlineBis = 0;
@@ -74,6 +74,7 @@ const srv = http.createServer((req, res) => {
     return;
   }
   if (req.url === '/rollen' && req.method === 'POST') rollPosts++;
+  if (req.url === '/nicken' && req.method === 'POST') nickPosts++;
   if (req.method === 'POST') { res.writeHead(204); res.end(); return; }
   res.writeHead(404); res.end();
 });
@@ -227,12 +228,13 @@ const pruefe = (ok, was) => { console.log((ok ? 'OK    ' : 'FEHLER') + ' ' + was
   frisch(); etat.reseau.ssid = 'HeimNetz'; etat.reseau.connecte = true; etat.da.sta = 'ok';
   p = await neu();
   await p.waitForSelector('main', { state: 'visible' });
-  pruefe((await p.locator('#eyesActs .act').allTextContents()).join() === 'Blinzeln,Zwinkern,Augen rollen', 'Knöpfe Blinzeln/Zwinkern/Augen rollen');
+  pruefe((await p.locator('#eyesActs .act').allTextContents()).join() === 'Blinzeln,Zwinkern,Augen rollen,Nicken', 'Knöpfe Blinzeln/Zwinkern/Augen rollen/Nicken');
   { const n = rollPosts; await p.locator('#roll').click(); await p.waitForTimeout(300); pruefe(rollPosts === n + 1, 'Augen rollen: POST /rollen'); }
+  { const n = nickPosts; await p.locator('#nod').click(); await p.waitForTimeout(300); pruefe(nickPosts === n + 1, 'Nicken: POST /nicken'); }
   await p.evaluate(() => { localStorage.setItem('lang', 'en'); }); await p.reload(); await p.waitForSelector('main', { state: 'visible' });
-  pruefe((await text(p, '#roll')) === 'Roll eyes', 'Englisch: „Roll eyes“');
+  pruefe((await text(p, '#roll')) === 'Roll eyes' && (await text(p, '#nod')) === 'Nod', 'Englisch: „Roll eyes“, „Nod“');
   await p.evaluate(() => { localStorage.setItem('lang', 'fr'); }); await p.reload(); await p.waitForSelector('main', { state: 'visible' });
-  pruefe((await text(p, '#roll')) === 'Rouler des yeux', 'Französisch: „Rouler des yeux“');
+  pruefe((await text(p, '#roll')) === 'Rouler des yeux' && (await text(p, '#nod')) === 'Hocher la tête', 'Französisch: „Rouler des yeux“, „Hocher la tête“');
   await p.context().close();
   // 8. Ton bei Bewegung: Schalter, Modus, fester Titel nur bei „Fest“, Zahlen, Lautstärke, Test; Karte nur mit Pin
   frisch(); etat.reseau.ssid = 'HeimNetz'; etat.reseau.connecte = true; etat.da.sta = 'ok';

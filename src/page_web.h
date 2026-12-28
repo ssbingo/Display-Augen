@@ -106,7 +106,7 @@ input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:line
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 /* boutons */
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}/* DA: drei Knöpfe, Symbol über dem Text */.acts .act{flex-direction:column;gap:5px;padding:12px 4px;font-size:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .act{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:18px;
 padding:15px 8px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
 .act svg{color:var(--acc2)}
@@ -192,7 +192,8 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 </div></div>
 <div class="acts" id="eyesActs"><button class="act" id="blink"><span data-i="blink"></span><span data-t="blink"></span></button>
 <button class="act" id="wink"><span data-i="wink"></span><span data-t="wink"></span></button>
-<button class="act" id="roll"><span data-i="roll"></span><span data-t="roll"></span></button></div><!-- DA: Augenrollen -->
+<button class="act" id="roll"><span data-i="roll"></span><span data-t="roll"></span></button>
+<button class="act" id="nod"><span data-i="nod"></span><span data-t="nod"></span></button></div><!-- DA: Augenrollen, Nicken -->
 </section>
 
 <section class="tab" id="t1">
@@ -304,7 +305,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin:18px 0 4px}foote
 <script>
 // DA: Sprache der App: Standard Deutsch, Englisch und Französisch wählbar (localStorage 'lang')
 const LG=['de','en','fr'].includes(localStorage.getItem('lang'))?localStorage.getItem('lang'):'de',FR=LG=='fr',DP=FR?' : ':': '; /* DA: Doppelpunkt je Sprache (fr mit Leerzeichen davor) */
-const T_FR={eyes:'Yeux',nose:'Nez',color:'Couleur',bright:'Luminosité',blink:'Cligner',wink:"Clin d'œil",roll:'Rouler des yeux',effect:'Effet',custom:'Perso',rainbow:'Arc-en-ciel',
+const T_FR={eyes:'Yeux',nose:'Nez',color:'Couleur',bright:'Luminosité',blink:'Cligner',wink:"Clin d'œil",roll:'Rouler des yeux',nod:'Hocher la tête',effect:'Effet',custom:'Perso',rainbow:'Arc-en-ciel',
 mood:'Caractère',styleL:'Style',stl:{'réaliste':'Réaliste',manga:'Manga',chibi:'Chibi'},who:'Figurine et nom',crea:'Figurine',nomL:'Nom (et WiFi)',wifi:'WiFi de la maison',
 crs:{renne:'Renne',lapin:'Lapin'},on:'Connecté',off:'Hors ligne',lit:'Allumés',unlit:'Éteints',litN:'Allumé',unlitN:'Éteint',
 tabs:['Yeux','Nez','Horaires','Réglages'],prog:"Heures d'allumage",progOn:"Allumé pendant les plages ci-dessous, éteint en dehors. Entre deux, tu peux toujours l'allumer ou l'éteindre à la main.",
@@ -321,7 +322,7 @@ updating:"Mise à jour en cours, suis l'avancement sur les yeux…",done:'Mis à
 batExt:'Sur batterie externe',batHint:'Garde {c} toujours éveillé, sinon la batterie se coupe toute seule.',
 moods:{calme:'Calme',normal:'Normal',vif:'Vif'},
 cr:{renne:['le renne','Le renne'],lapin:['le lapin','Le lapin']}}
-,T_EN={eyes:'Eyes',nose:'Nose',color:'Colour',bright:'Brightness',blink:'Blink',wink:'Wink',roll:'Roll eyes',effect:'Effect',custom:'Custom',rainbow:'Rainbow',
+,T_EN={eyes:'Eyes',nose:'Nose',color:'Colour',bright:'Brightness',blink:'Blink',wink:'Wink',roll:'Roll eyes',nod:'Nod',effect:'Effect',custom:'Custom',rainbow:'Rainbow',
 mood:'Mood',styleL:'Style',stl:{'réaliste':'Realistic',manga:'Manga',chibi:'Chibi'},who:'Figure and name',crea:'Figure',nomL:'Name (and WiFi)',wifi:'Home WiFi',
 crs:{renne:'Reindeer',lapin:'Bunny'},on:'Connected',off:'Offline',lit:'On',unlit:'Off',litN:'On',unlitN:'Off',
 tabs:['Eyes','Nose','Schedule','Settings'],prog:'On hours',progOn:'On during the time slots below, off the rest of the time. In between, you can still switch it on or off by hand.',
@@ -339,7 +340,7 @@ batExt:'On a power bank',batHint:'Keeps {c} awake, otherwise the power bank swit
 moods:{calme:'Calm',normal:'Normal',vif:'Lively'},
 cr:{renne:['the reindeer','The reindeer'],lapin:['the bunny','The bunny']}};
 // DA: deutsche Texte
-const T_DE={eyes:'Augen',nose:'Nase',color:'Farbe',bright:'Helligkeit',blink:'Blinzeln',wink:'Zwinkern',roll:'Augen rollen',effect:'Effekt',custom:'Eigene',rainbow:'Regenbogen',
+const T_DE={eyes:'Augen',nose:'Nase',color:'Farbe',bright:'Helligkeit',blink:'Blinzeln',wink:'Zwinkern',roll:'Augen rollen',nod:'Nicken',effect:'Effekt',custom:'Eigene',rainbow:'Regenbogen',
 mood:'Charakter',styleL:'Stil',stl:{'réaliste':'Realistisch',manga:'Manga',chibi:'Chibi'},who:'Figur und Name',crea:'Figur',nomL:'Name (und WLAN)',wifi:'Heim-WLAN',
 crs:{renne:'Rentier',lapin:'Hase'},on:'Verbunden',off:'Offline',lit:'An',unlit:'Aus',litN:'An',unlitN:'Aus',
 tabs:['Augen','Nase','Zeitplan','Einstellungen'],prog:'Einschaltzeiten',progOn:'An während der Zeitfenster unten, sonst aus. Dazwischen kannst du jederzeit von Hand ein- oder ausschalten.',
@@ -371,6 +372,7 @@ gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><c
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
 blink:'<path d="M3 11c2.6 3.2 5.6 4.8 9 4.8s6.4-1.6 9-4.8M6.2 14.6 4.6 17M12 15.8v2.8M17.8 14.6l1.6 2.4"/>',
 roll:'<circle cx="12" cy="12" r="9"/><path d="M7 11.5a5 5 0 0 1 9.6-2"/><path d="M17.2 6.6l-.6 2.9-2.9-.7"/><circle cx="12" cy="15" r="1.7"/>',/* DA: Augenrollen */
+nod:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 4.8v3M10.4 6.4L12 4.8l1.6 1.6M12 16.2v3M10.4 17.6l1.6 1.6 1.6-1.6"/>',/* DA: Nicken */
 wink:'<circle cx="12" cy="12" r="9"/><path d="M7.5 10.2c.8-.8 2-.8 2.8 0M15 9v2M8.3 14.6c1 1.3 2.3 2 3.7 2s2.7-.7 3.7-2"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
 globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>',
@@ -524,7 +526,7 @@ range('eyesLum','/yeux');range('noseLum','/nez');
 TZ.forEach(([l,v])=>{const o=el('option','',l);o.value=v;$('tz').appendChild(o)});
 $('eyesOn').onchange=e=>post('/yeux',{state:e.target.checked?'ON':'OFF'});
 $('noseOn').onchange=e=>post('/nez',{state:e.target.checked?'ON':'OFF'});
-$('blink').onclick=()=>{post('/cligner');const g=$('logo');g.classList.remove('blink');void g.offsetWidth;g.classList.add('blink')};$('wink').onclick=()=>post('/clin');$('roll').onclick=()=>post('/rollen');/* DA: Augenrollen */
+$('blink').onclick=()=>{post('/cligner');const g=$('logo');g.classList.remove('blink');void g.offsetWidth;g.classList.add('blink')};$('wink').onclick=()=>post('/clin');$('roll').onclick=()=>post('/rollen');$('nod').onclick=()=>post('/nicken');/* DA: Augenrollen, Nicken */
 $('progOn').onchange=e=>post('/prog',{actif:e.target.checked});
 document.querySelectorAll('#lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l==LG);b.onclick=()=>{localStorage.setItem('lang',b.dataset.l);location.reload()}});
 $('plAdd').onclick=()=>{if(PL.length<(S.prog.max||4)){PL.push({j:127,d:16*60,f:23*60});plDirty=true;renderPL()}};
