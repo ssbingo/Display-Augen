@@ -15,6 +15,7 @@ Git-Geschichte (Stand vor PR #21).
 | `fertigung/da_traeger_bom_jlcpcb.csv` | Stückliste mit LCSC-Nummern |
 | `fertigung/da_traeger_cpl_jlcpcb.csv` | Bestückungsliste (Positionen, Drehung) |
 | `doku/` | Schaltplan als PDF, Ansichten oben, unten, seitlich, Bohrbild der Befestigungslöcher (`befestigung.png/.pdf/.svg`), Bestückungszeichnung (`bestueckung.png`), 1:1-Ausdruck (`platine_1zu1.pdf`) |
+| `passprobe/` | Druckteil zum Prüfen des Gehäuses: Platine 1:1 mit Hüllen der Stecker und Module (Creality Print V8 und STL), erzeugt von `werkzeug/passprobe.py` |
 
 ## Anschlüsse
 
