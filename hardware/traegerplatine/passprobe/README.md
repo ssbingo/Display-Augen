@@ -6,11 +6,11 @@ Druckteil zum Prüfen des Gehäuses, bevor die echte Platine da ist: Platine 1:1
 
 | Datei | Inhalt |
 |---|---|
-| `da_traeger_v2.1_passprobe.3mf` | Druckprojekt **Creality Print V8** (8.0.0.7721): K2 Plus, Düse 0,4 mm, Hyper PETG-CF, 0,20 mm Standard, 3 Wände, 15 % Gitter, ohne Stützen |
+| `da_traeger_v2.1_passprobe.3mf` | Druckprojekt **Creality Print V8** (8.0.0.7721): K2 Plus, Düse 0,4 mm, Creality CR-PETG, 0,20 mm Standard, 3 Wände, 15 % Gitter, ohne Stützen |
 | `da_traeger_v2.1_passprobe.stl` | dasselbe Modell für andere Slicer |
 
 Erzeugt mit `python3 werkzeug/passprobe.py passprobe/da_traeger_v2.1_passprobe` (numpy, trimesh, manifold3d);
-geprüft durch Slicen mit der Kommandozeile von Creality Print V8 (rund 33 min, 17 g).
+geprüft durch Slicen mit der Kommandozeile von Creality Print V8 (rund 31 min, 17 g).
 
 ## Maße und Annahmen
 
