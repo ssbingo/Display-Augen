@@ -10,7 +10,7 @@
 # voll gefüllt (dort liegen nur die Bauteile unter dem Modul, für das Gehäuse ohne Bedeutung).
 #
 # Aufruf (Python mit numpy, trimesh, manifold3d):  python3 werkzeug/passprobe.py [ziel ohne Endung]
-# Schreibt <ziel>.stl und <ziel>.3mf (Druckprojekt Creality Print V8, K2 Plus 0,4 mm, Hyper PETG-CF, siehe creality_3mf.py).
+# Schreibt <ziel>.stl und <ziel>.3mf (Druckprojekt Creality Print V8, K2 Plus 0,4 mm, CR-PETG, siehe creality_3mf.py).
 import sys
 
 import numpy as np
@@ -110,6 +110,9 @@ def modell():
     return m
 
 
+# Filament: Creality CR-PETG (Systemprofil von Creality Print V8)
+FILAMENT = 'CR-PETG @Creality K2 Plus 0.4 nozzle'
+
 # Druckeinstellungen: maßhaltig, schnell, ohne Stützen (Platine liegt flach, Module voll gefüllt)
 EINSTELLUNGEN = {
     'wall_loops': '3',
@@ -124,6 +127,7 @@ EINSTELLUNGEN = {
 
 if __name__ == '__main__':
     import creality_3mf
+    creality_3mf.FILAMENT = FILAMENT
     ziel = sys.argv[1] if len(sys.argv) > 1 else 'passprobe'
     m = modell()
     assert m.is_watertight and m.is_volume, 'Netz nicht geschlossen'
